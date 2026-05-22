@@ -1,0 +1,65 @@
+/* Curcible · Design Tokens
+ * Hallmark · genre: modern-minimal · theme: Warm-light-custom
+ * Anchor: warm off-white base oklch(80°) × deep indigo-slate ink oklch(260°) × copper accent oklch(52°)
+ */
+
+:root {
+
+  /* ── COLOUR ── */
+  /* Warm off-white base — not flat white, has paper warmth */
+  --color-paper:    oklch(97%   0.005  80);   /* warm off-white base */
+  --color-paper-2:  oklch(93%   0.007  78);   /* cards, hover surfaces */
+  --color-paper-3:  oklch(89%   0.008  75);   /* active surfaces */
+  --color-rule:     oklch(78%   0.007  240);  /* cool-tinted mid-gray borders */
+  --color-neutral:  oklch(50%   0.008  240);  /* tertiary text — 5.5:1 on paper */
+  --color-muted:    oklch(40%   0.008  240);  /* secondary text — 8.5:1 on paper */
+  --color-ink:      oklch(15%   0.025  260);  /* deep indigo-slate — richer than flat black */
+  --color-accent:   oklch(52%   0.14   52);   /* copper — calibrated for light bg */
+  --color-focus:    oklch(48%   0.20   52);   /* focus rings */
+
+  /* ── TYPOGRAPHY ── */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body:    "Space Grotesk", system-ui, sans-serif;
+  --font-mono:    "IBM Plex Mono", "Courier New", monospace;
+
+  /* Scale — major third (×1.25) from 16px base */
+  --text-xs:       0.64rem;
+  --text-sm:       0.8rem;
+  --text-base:     1rem;
+  --text-md:       1.25rem;
+  --text-lg:       1.5625rem;
+  --text-xl:       1.9531rem;
+  --text-2xl:      2.4414rem;
+  --text-3xl:      3.0518rem;
+  --text-4xl:      3.8147rem;
+  --text-display-s: clamp(2rem,    3.5vw + 0.75rem, 3.2rem);
+  --text-display:   clamp(2.75rem, 5vw   + 1rem,    5rem);
+
+  /* ── SPACING (4pt scale) ── */
+  --space-2xs: 0.25rem;
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --space-4xl: 6.5rem;
+
+  /* ── MOTION ── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-fast:    120ms;
+  --dur-base:    200ms;
+  --dur-slow:    400ms;
+
+  /* ── RADIUS ── */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+
+  /* ── RULES ── */
+  --rule-hairline: 1px solid var(--color-rule);
+  --rule-ink:      1px solid var(--color-ink);
+}

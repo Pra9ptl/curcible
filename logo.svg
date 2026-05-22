@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none" aria-label="Curcible">
+
+  <!-- Logomark: diamond (crucible cross-section) bisected by a horizontal line -->
+  <g id="mark" transform="translate(0, 0)">
+    <path
+      d="M20 4 L36 20 L20 36 L4 20 Z"
+      stroke="oklch(15% 0.025 260)"
+      stroke-width="1.5"
+      stroke-linejoin="miter"
+    />
+    <line
+      x1="4" y1="20" x2="36" y2="20"
+      stroke="oklch(15% 0.025 260)"
+      stroke-width="0.75"
+    />
+  </g>
+
+  <!-- Wordmark: CURCIBLE in IBM Plex Mono register -->
+  <text
+    x="46" y="26"
+    font-family="'IBM Plex Mono', 'Courier New', monospace"
+    font-size="14"
+    font-weight="500"
+    letter-spacing="2.8"
+    fill="oklch(15% 0.025 260)"
+    text-rendering="geometricPrecision"
+  >CURCIBLE</text>
+
+</svg>
