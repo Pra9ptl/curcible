@@ -30,4 +30,4 @@ All visual decisions live in `tokens.css`. Edit tokens there; never hardcode val
 
 ## Contact
 
-hello@curcible.com
+info@curcible.com
