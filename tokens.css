@@ -1,37 +1,57 @@
 /* Curcible · Design Tokens
- * Hallmark · genre: modern-minimal · theme: Warm-light-custom
- * Anchor: warm off-white base oklch(80°) × deep indigo-slate ink oklch(260°) × copper accent oklch(52°)
+ * theme: Dark-first · deep space bg × amber/orange accent × off-white ink
+ * Anchor: near-black bg #07090F × amber #F4A340 × orange #F46B20
  */
 
 :root {
 
-  /* ── COLOUR ── */
-  /* Warm off-white base — not flat white, has paper warmth */
-  --color-paper:    oklch(97%   0.005  80);   /* warm off-white base */
-  --color-paper-2:  oklch(93%   0.007  78);   /* cards, hover surfaces */
-  --color-paper-3:  oklch(89%   0.008  75);   /* active surfaces */
-  --color-rule:     oklch(78%   0.007  240);  /* cool-tinted mid-gray borders */
-  --color-neutral:  oklch(50%   0.008  240);  /* tertiary text — 5.5:1 on paper */
-  --color-muted:    oklch(40%   0.008  240);  /* secondary text — 8.5:1 on paper */
-  --color-ink:      oklch(15%   0.025  260);  /* deep indigo-slate — richer than flat black */
-  --color-accent:   oklch(52%   0.14   52);   /* copper — calibrated for light bg */
-  --color-focus:    oklch(48%   0.20   52);   /* focus rings */
+  /* ── COLOUR — BACKGROUNDS ── */
+  --color-bg:       #07090F;   /* page base — near-black */
+  --color-bg-2:     #0B0E18;   /* cards, panels */
+  --color-bg-3:     #101525;   /* hover, elevated surfaces */
+  --color-bg-4:     #141928;   /* active states */
+
+  /* ── COLOUR — BORDERS ── */
+  --color-border:   rgba(255,255,255,0.06);        /* default hairline */
+  --color-border-hi: rgba(244,163,64,0.28);        /* amber-tinted highlight border */
+
+  /* ── COLOUR — ACCENT ── */
+  --color-amber:       #F4A340;
+  --color-amber-light: #FFD08A;
+  --color-amber-dim:   rgba(244,163,64,0.15);
+  --color-orange:      #F46B20;
+  --color-violet:      #A855F7;
+  --color-violet-dim:  rgba(168,85,247,0.15);
+  --color-green:       #34D399;
+
+  /* ── COLOUR — TEXT ── */
+  --color-ink:     #F4F1EC;   /* primary text — warm off-white */
+  --color-ink-2:   #C8C2B8;   /* secondary text */
+  --color-muted:   #6B7280;   /* tertiary / placeholder */
+  --color-dim:     #374151;   /* disabled / decorative text */
+
+  /* ── COLOUR — FUNCTIONAL (doc use only) ── */
+  --color-paper:   oklch(97% 0.005 80);   /* brand-guidelines.html background */
+  --color-paper-2: oklch(93% 0.007 78);
+  --color-rule:    oklch(78% 0.007 240);
+  --color-accent:  oklch(52% 0.14  52);
+  --color-focus:   oklch(48% 0.20  52);
 
   /* ── TYPOGRAPHY ── */
   --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-body:    "Space Grotesk", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, sans-serif;
   --font-mono:    "IBM Plex Mono", "Courier New", monospace;
 
   /* Scale — major third (×1.25) from 16px base */
-  --text-xs:       0.64rem;
-  --text-sm:       0.8rem;
-  --text-base:     1rem;
-  --text-md:       1.25rem;
-  --text-lg:       1.5625rem;
-  --text-xl:       1.9531rem;
-  --text-2xl:      2.4414rem;
-  --text-3xl:      3.0518rem;
-  --text-4xl:      3.8147rem;
+  --text-xs:        0.64rem;
+  --text-sm:        0.8rem;
+  --text-base:      1rem;
+  --text-md:        1.25rem;
+  --text-lg:        1.5625rem;
+  --text-xl:        1.9531rem;
+  --text-2xl:       2.4414rem;
+  --text-3xl:       3.0518rem;
+  --text-4xl:       3.8147rem;
   --text-display-s: clamp(2rem,    3.5vw + 0.75rem, 3.2rem);
   --text-display:   clamp(2.75rem, 5vw   + 1rem,    5rem);
 
@@ -47,7 +67,8 @@
   --space-4xl: 6.5rem;
 
   /* ── MOTION ── */
-  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease:        cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:    cubic-bezier(0.0, 0.0, 0.2, 1);
   --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
   --dur-fast:    120ms;
@@ -55,11 +76,12 @@
   --dur-slow:    400ms;
 
   /* ── RADIUS ── */
-  --radius-sm: 2px;
-  --radius-md: 6px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl: 16px;
 
-  /* ── RULES ── */
+  /* ── RULES (doc use) ── */
   --rule-hairline: 1px solid var(--color-rule);
-  --rule-ink:      1px solid var(--color-ink);
+  --rule-ink:      1px solid oklch(15% 0.025 260);
 }
