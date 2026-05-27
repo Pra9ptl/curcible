@@ -3,908 +3,791 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curcible — AI Automation Infrastructure</title>
+  <title>Curcible — AI Automation Studio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Curcible builds intelligent automation systems that transform business operations into autonomous AI infrastructure.">
+  <meta name="description" content="Curcible builds AI-powered automation systems that give small businesses the operational leverage of enterprises.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
   <style>
-    /* ── DESIGN TOKENS ── */
     :root {
-      --bg:          #07090F;
-      --bg-2:        #0B0E18;
-      --bg-3:        #101525;
-      --bg-4:        #141928;
-      --border:      rgba(255,255,255,0.06);
-      --border-hi:   rgba(244,163,64,0.28);
-      --amber:       #F4A340;
-      --amber-light: #FFD08A;
-      --amber-dim:   rgba(244,163,64,0.15);
-      --orange:      #F46B20;
-      --violet:      #A855F7;
-      --violet-dim:  rgba(168,85,247,0.15);
-      --ink:         #F4F1EC;
-      --ink-2:       #C8C2B8;
-      --muted:       #6B7280;
-      --dim:         #374151;
-      --f-display:   'Space Grotesk', sans-serif;
-      --f-body:      'Inter', sans-serif;
-      --ease:        cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-out:    cubic-bezier(0.0, 0.0, 0.2, 1);
+      --paper:         #F9F7F8;
+      --warm-paper:    #FDFBFC;
+      --parchment:     #F2EEF0;
+      --ink:           #1C1618;
+      --ink-mid:       #36262C;
+      --stone:         #847278;
+      --ghost:         #CCBEC2;
+      --plum:          #6A4858;
+      --plum-mid:      #7D5569;
+      --plum-pale:     rgba(106,72,88,0.07);
+      --plum-pale2:    rgba(106,72,88,0.13);
+      --border:        rgba(28,22,24,0.10);
+      --border-strong: rgba(28,22,24,0.22);
+      --rule:          rgba(28,22,24,0.06);
+      --serif: 'DM Serif Display', Georgia, serif;
+      --mono:  'DM Mono', 'Courier New', monospace;
+      --sans:  'DM Sans', system-ui, sans-serif;
+      --radius: 3px;
+      --nav-h: 60px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: clip; scroll-behavior: smooth; }
-
+    html { font-size: 16px; scroll-behavior: smooth; overflow-x: clip; }
     body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--f-body);
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.6;
+      background: var(--paper);
+      color: var(--ink-mid);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
-
-    :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
-
-    /* ── AMBIENT ── */
-    .ambient {
-      position: fixed; inset: 0;
-      pointer-events: none; z-index: 0; overflow: hidden;
+    :focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
-    .ambient__noise {
-      position: absolute; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      opacity: 0.35;
-    }
-    .ambient__orb {
-      position: absolute; border-radius: 50%; filter: blur(120px);
-    }
-    .ambient__orb--1 {
-      width: 700px; height: 700px;
-      background: radial-gradient(circle, rgba(244,163,64,0.22) 0%, transparent 70%);
-      top: -250px; left: -200px;
-      animation: drift 26s ease-in-out infinite alternate;
-    }
-    .ambient__orb--2 {
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(168,85,247,0.14) 0%, transparent 70%);
-      top: 20%; right: -150px;
-      animation: drift 32s ease-in-out infinite alternate-reverse;
-    }
-    .ambient__orb--3 {
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(244,107,32,0.1) 0%, transparent 70%);
-      bottom: 10%; left: 40%;
-      animation: drift 20s ease-in-out infinite alternate;
-    }
-    @keyframes drift { to { transform: translate(60px, 80px) scale(1.08); } }
 
     /* ── NAV ── */
-    header { position: sticky; top: 0; z-index: 100; }
-    .nav {
-      background: rgba(7,9,15,0.78);
-      backdrop-filter: blur(28px) saturate(1.6);
-      -webkit-backdrop-filter: blur(28px) saturate(1.6);
-      border-bottom: 1px solid rgba(244,163,64,0.06);
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3.5rem;
+      height: var(--nav-h);
+      background: rgba(249,247,248,0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .nav.--scrolled {
-      box-shadow: 0 1px 0 rgba(244,163,64,0.1), 0 8px 40px rgba(0,0,0,0.6);
+    nav.scrolled {
+      border-bottom-color: var(--border-strong);
+      box-shadow: 0 1px 24px rgba(28,22,24,0.06);
     }
-    .nav__inner {
-      max-width: 80rem; margin: 0 auto;
-      padding: 0 clamp(1.25rem, 5vw, 3rem);
-      height: 68px;
-      display: flex; align-items: center;
-      justify-content: space-between; gap: 2rem;
+    .nav-brand {
+      font-family: var(--serif); font-size: 22px; font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--ink); text-decoration: none; flex-shrink: 0;
     }
-    .nav__wordmark {
-      display: flex; align-items: center; gap: 0.6rem;
-      text-decoration: none; flex-shrink: 0;
+    .nav-center { display: flex; align-items: center; }
+    .nav-links { display: flex; gap: 0; list-style: none; }
+    .nav-links a {
+      font-family: var(--sans); font-size: 13px; font-weight: 500;
+      color: var(--stone); text-decoration: none;
+      padding: 0.4rem 1rem; transition: color 0.15s;
+      cursor: pointer;
     }
-    .nav__mark {
-      width: 28px; height: 28px;
-      background: linear-gradient(135deg, var(--amber), var(--orange));
-      border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 16px rgba(244,163,64,0.35);
-    }
-    .nav__mark svg { width: 16px; height: 16px; }
-    .nav__name {
-      font-family: var(--f-display);
-      font-size: 1rem; font-weight: 700;
-      letter-spacing: -0.03em; color: var(--ink);
-    }
-    .nav__links {
-      display: flex; align-items: center; gap: 0.25rem;
-      flex: 1; justify-content: center;
-    }
-    .nav__links a {
-      font-size: 0.875rem; font-weight: 500;
-      color: var(--muted); text-decoration: none;
-      padding: 0.4rem 0.85rem; border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
-    }
-    .nav__links a:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
-    .nav__cta {
-      display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;
-    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
     .btn-nav-ghost {
-      font-size: 0.875rem; font-weight: 500;
-      color: var(--ink-2); text-decoration: none;
-      padding: 0.45rem 1rem; border-radius: 8px;
+      font-family: var(--sans); font-size: 13px; font-weight: 500;
+      color: var(--stone); text-decoration: none;
+      padding: 0.5rem 1.1rem; border-radius: var(--radius);
       border: 1px solid var(--border);
-      transition: all 0.15s;
+      transition: border-color 0.15s, color 0.15s;
+      cursor: pointer;
     }
-    .btn-nav-ghost:hover { border-color: rgba(255,255,255,0.12); color: var(--ink); }
+    .btn-nav-ghost:hover { border-color: var(--border-strong); color: var(--ink-mid); }
     .btn-nav-primary {
-      font-size: 0.875rem; font-weight: 600;
-      color: #0B0E18; text-decoration: none;
-      padding: 0.5rem 1.1rem; border-radius: 8px;
-      background: linear-gradient(135deg, var(--amber), var(--orange));
-      box-shadow: 0 0 20px rgba(244,163,64,0.25);
-      transition: all 0.2s; white-space: nowrap;
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      color: var(--paper); text-decoration: none;
+      padding: 0.55rem 1.25rem; border-radius: var(--radius);
+      background: var(--plum); border: 1px solid var(--plum);
+      transition: background 0.2s; white-space: nowrap; cursor: pointer;
     }
-    .btn-nav-primary:hover { box-shadow: 0 0 30px rgba(244,163,64,0.45); transform: translateY(-1px); }
+    .btn-nav-primary:hover { background: var(--plum-mid); border-color: var(--plum-mid); }
 
-    /* ── LAYOUT ── */
-    .container { max-width: 80rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
-    section { position: relative; z-index: 1; }
+    /* ── SECTIONS ── */
+    section {
+      padding: 6rem 3.5rem;
+      border-bottom: 1px solid rgba(28,22,24,0.07);
+      position: relative;
+    }
+    section.tinted { background: var(--parchment); }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
 
-    /* ── HERO ── */
-    .hero {
-      position: relative; z-index: 1;
-      padding: clamp(5rem, 12vw, 9rem) 0 clamp(4rem, 8vw, 7rem);
-      overflow: hidden;
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: var(--mono);
+      font-size: 10.5px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 2.5rem;
+      display: flex; align-items: center; gap: 1rem;
     }
-    .hero__inner {
-      max-width: 80rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem);
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 4rem; align-items: center;
+    .section-label::after {
+      content: '';
+      display: block; height: 1px; width: 32px;
+      background: var(--ghost);
     }
-    .hero__badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.75rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--amber); background: var(--amber-dim);
-      border: 1px solid rgba(244,163,64,0.2);
-      padding: 0.35rem 0.85rem; border-radius: 20px; margin-bottom: 1.75rem;
+
+    /* ── HEADINGS ── */
+    .page-title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 40px);
+      letter-spacing: -0.025em; line-height: 1.1;
+      font-weight: 400; color: var(--ink);
+      margin-bottom: 1rem;
     }
-    .hero__badge-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--amber); animation: pulse-dot 2s ease-in-out infinite;
+    .page-title em { font-style: italic; color: var(--plum); }
+    .page-desc {
+      font-family: var(--sans); font-size: 15px;
+      color: var(--stone); font-weight: 400;
+      max-width: 520px; line-height: 1.7;
     }
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(244,163,64,0.5); }
-      50% { opacity: 0.8; box-shadow: 0 0 0 4px rgba(244,163,64,0); }
-    }
-    .hero__headline {
-      font-family: var(--f-display);
-      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
-      font-weight: 700; line-height: 1.07;
-      letter-spacing: -0.04em; color: var(--ink);
-      margin-bottom: 1.5rem;
-    }
-    .hero__headline em {
-      font-style: normal;
-      background: linear-gradient(110deg, var(--amber) 0%, var(--amber-light) 50%, var(--orange) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero__sub {
-      font-size: 1.125rem; font-weight: 400;
-      color: var(--ink-2); line-height: 1.7;
-      max-width: 520px; margin-bottom: 2.5rem;
-    }
-    .hero__actions {
-      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-    }
+
+    /* ── BUTTONS ── */
     .btn-primary {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.9375rem; font-weight: 600;
-      color: #07090F; text-decoration: none;
-      padding: 0.75rem 1.6rem; border-radius: 10px;
-      background: linear-gradient(135deg, var(--amber) 0%, var(--orange) 100%);
-      box-shadow: 0 4px 24px rgba(244,163,64,0.3), 0 1px 0 rgba(255,255,255,0.2) inset;
-      transition: all 0.2s; border: none; cursor: pointer; font-family: var(--f-body);
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      color: var(--paper); text-decoration: none;
+      padding: 0.8rem 1.75rem; border-radius: var(--radius);
+      background: var(--plum); border: 1px solid var(--plum);
+      transition: background 0.2s, border-color 0.2s; cursor: pointer;
+      min-height: 44px;
     }
-    .btn-primary:hover { box-shadow: 0 6px 36px rgba(244,163,64,0.5); transform: translateY(-2px); }
+    .btn-primary:hover { background: var(--plum-mid); border-color: var(--plum-mid); }
     .btn-ghost {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.9375rem; font-weight: 500;
-      color: var(--ink-2); text-decoration: none;
-      padding: 0.75rem 1.5rem; border-radius: 10px;
-      border: 1px solid var(--border); background: transparent;
-      transition: all 0.2s; cursor: pointer; font-family: var(--f-body);
+      font-family: var(--sans); font-size: 13px; font-weight: 500;
+      color: var(--ink-mid); text-decoration: none;
+      padding: 0.8rem 1.6rem; border-radius: var(--radius);
+      border: 1px solid var(--border-strong); background: transparent;
+      transition: border-color 0.2s, background 0.2s; cursor: pointer;
+      min-height: 44px;
     }
-    .btn-ghost:hover { border-color: rgba(255,255,255,0.14); color: var(--ink); background: rgba(255,255,255,0.04); }
-    .hero__trust {
-      margin-top: 2.5rem; display: flex; align-items: center; gap: 1rem;
-    }
-    .hero__trust-text { font-size: 0.8125rem; color: var(--muted); }
-    .hero__trust-avatars { display: flex; }
-    .hero__trust-avatars span {
-      width: 30px; height: 30px; border-radius: 50%;
-      border: 2px solid var(--bg);
-      background: linear-gradient(135deg, var(--bg-3), var(--bg-4));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.6875rem; font-weight: 600; color: var(--amber);
-      margin-left: -8px;
-    }
-    .hero__trust-avatars span:first-child { margin-left: 0; }
+    .btn-ghost:hover { border-color: var(--plum); background: var(--plum-pale); }
 
-    /* ── HERO VISUAL ── */
-    .hero__visual {
-      position: relative; height: 480px;
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 6rem 3.5rem 5rem;
+      padding-top: calc(var(--nav-h) + 5rem);
+      background: var(--parchment);
+      overflow: hidden; border-bottom: 1px solid var(--border);
+      text-align: center; position: relative;
     }
-    .hero__dashboard {
-      position: absolute; inset: 0;
-      background: linear-gradient(140deg, var(--bg-3) 0%, var(--bg-2) 100%);
-      border: 1px solid rgba(244,163,64,0.12);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(244,163,64,0.06);
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--plum); background: var(--plum-pale);
+      border: 1px solid rgba(106,72,88,0.18);
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 2.25rem;
     }
-    .hero__db-header {
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      display: flex; align-items: center; gap: 0.75rem;
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--plum); flex-shrink: 0;
     }
-    .hero__db-dots { display: flex; gap: 0.35rem; }
-    .hero__db-dots span {
-      width: 10px; height: 10px; border-radius: 50%;
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(52px, 7vw, 96px);
+      color: var(--ink);
+      letter-spacing: -0.035em; line-height: 1; font-weight: 400;
+      margin-bottom: 1.5rem;
     }
-    .hero__db-dots span:nth-child(1) { background: #FF5F57; }
-    .hero__db-dots span:nth-child(2) { background: #FEBC2E; }
-    .hero__db-dots span:nth-child(3) { background: #28C840; }
-    .hero__db-title {
-      font-size: 0.75rem; font-weight: 500;
-      color: var(--muted); letter-spacing: 0.02em;
+    .hero-desc {
+      font-family: var(--sans); font-size: clamp(15px, 1.5vw, 17px);
+      color: var(--stone); font-weight: 400;
+      max-width: 520px; line-height: 1.75;
+      margin: 0 auto 2.5rem;
     }
-    .hero__db-status {
-      margin-left: auto; display: flex; align-items: center; gap: 0.35rem;
-      font-size: 0.6875rem; color: #34D399;
-    }
-    .hero__db-status::before {
-      content: ''; width: 5px; height: 5px; border-radius: 50%;
-      background: #34D399; animation: pulse-dot 2s infinite;
-    }
-    .hero__db-body { padding: 1rem 1.25rem; }
-    .hero__db-metrics {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .db-metric {
-      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 10px; padding: 0.75rem;
-    }
-    .db-metric__label { font-size: 0.6875rem; color: var(--muted); margin-bottom: 0.25rem; }
-    .db-metric__val {
-      font-family: var(--f-display); font-size: 1.25rem;
-      font-weight: 700; color: var(--ink);
-    }
-    .db-metric__val.amber { color: var(--amber); }
-    .db-metric__val.green { color: #34D399; }
-    .db-metric__delta {
-      font-size: 0.6875rem; color: #34D399; margin-top: 0.15rem;
-    }
-    .hero__workflow { margin-top: 0.5rem; }
-    .workflow-step {
-      display: flex; align-items: center; gap: 0.6rem;
-      padding: 0.55rem 0.75rem; border-radius: 8px; margin-bottom: 0.35rem;
-      background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04);
-      animation: step-in 0.4s var(--ease) both;
-    }
-    .workflow-step:nth-child(1) { animation-delay: 0.1s; }
-    .workflow-step:nth-child(2) { animation-delay: 0.25s; }
-    .workflow-step:nth-child(3) { animation-delay: 0.4s; }
-    .workflow-step:nth-child(4) { animation-delay: 0.55s; }
-    .workflow-step:nth-child(5) { animation-delay: 0.7s; }
-    @keyframes step-in { from { opacity: 0; transform: translateX(10px); } }
-    .workflow-step.active {
-      background: rgba(244,163,64,0.06); border-color: rgba(244,163,64,0.15);
-    }
-    .ws-icon {
-      width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;
+    .hero-actions {
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 5rem;
     }
-    .ws-icon.amber { background: rgba(244,163,64,0.15); }
-    .ws-icon.violet { background: rgba(168,85,247,0.15); }
-    .ws-icon.green { background: rgba(52,211,153,0.12); }
-    .ws-icon.blue { background: rgba(96,165,250,0.12); }
-    .ws-icon.orange { background: rgba(244,107,32,0.12); }
-    .ws-label { font-size: 0.75rem; font-weight: 500; color: var(--ink-2); }
-    .ws-badge {
-      margin-left: auto; font-size: 0.625rem; font-weight: 600;
-      padding: 0.15rem 0.5rem; border-radius: 4px;
+    .hero-stats {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      background: var(--warm-paper);
     }
-    .ws-badge.active { background: rgba(52,211,153,0.12); color: #34D399; }
-    .ws-badge.running { background: rgba(244,163,64,0.12); color: var(--amber); }
-    .ws-badge.queued { background: rgba(255,255,255,0.04); color: var(--muted); }
-    .ws-line {
-      width: 1px; height: 8px; background: rgba(255,255,255,0.08);
-      margin-left: 13px;
+    .hero-stat {
+      padding: 1rem 2.5rem; text-align: center;
+      border-right: 1px solid var(--border);
     }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat__num {
+      font-family: var(--serif); font-size: 26px;
+      color: var(--ink); letter-spacing: -0.02em; line-height: 1;
+    }
+    .hero-stat__label {
+      font-family: var(--mono); font-size: 9.5px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--stone); margin-top: 4px;
+    }
+    .hero-bg-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--serif);
+      font-size: clamp(120px, 20vw, 280px);
+      color: rgba(28,22,24,0.03);
+      white-space: nowrap; pointer-events: none;
+      letter-spacing: -0.04em; line-height: 1; user-select: none;
+    }
+    .plum-accent { color: var(--plum); }
 
-    /* ── LOGO BAR ── */
-    .logos {
-      padding: 2rem 0 3.5rem;
-      position: relative; z-index: 1;
+    /* ── LOGOS BAND ── */
+    .logos-band {
+      padding: 2rem 3.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--warm-paper);
     }
-    .logos__label {
-      text-align: center; font-size: 0.75rem; font-weight: 500;
-      color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
-      margin-bottom: 1.75rem;
+    .logos-inner { max-width: 1200px; margin: 0 auto; }
+    .logos-label {
+      font-family: var(--mono); font-size: 9px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--ghost); text-align: center; margin-bottom: 18px;
     }
-    .logos__track {
+    .logos-track {
       display: flex; align-items: center; justify-content: center;
-      gap: 0.5rem; flex-wrap: wrap;
+      gap: 6px; flex-wrap: wrap;
     }
     .logo-chip {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.45rem 1rem; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.06);
-      background: rgba(255,255,255,0.02);
-      font-size: 0.8125rem; font-weight: 500; color: var(--muted);
-      transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 16px; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--paper);
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.5px; color: var(--stone);
+      transition: border-color 0.2s, color 0.2s; cursor: default;
     }
-    .logo-chip:hover { border-color: rgba(244,163,64,0.2); color: var(--ink-2); background: rgba(244,163,64,0.04); }
-    .logo-chip span { font-size: 1rem; }
-
-    /* ── SECTION HEADER ── */
-    .s-label {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--amber);
-      margin-bottom: 0.9rem;
-    }
-    .s-label::before {
-      content: ''; width: 16px; height: 1.5px; background: var(--amber);
-    }
-    .s-title {
-      font-family: var(--f-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700; line-height: 1.1;
-      letter-spacing: -0.035em; color: var(--ink);
-      margin-bottom: 1rem;
-    }
-    .s-title em {
-      font-style: normal;
-      background: linear-gradient(110deg, var(--amber), var(--orange));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .s-desc {
-      font-size: 1.0625rem; color: var(--ink-2);
-      line-height: 1.7; max-width: 580px;
-    }
+    .logo-chip:hover { border-color: var(--border-strong); color: var(--ink-mid); }
+    .logo-chip svg { flex-shrink: 0; }
 
     /* ── SERVICES ── */
-    .services { padding: clamp(4rem, 8vw, 7rem) 0; }
-    .services__head {
+    .services-head {
       display: grid; grid-template-columns: 1fr 1fr;
-      gap: 3rem; align-items: end; margin-bottom: 3.5rem;
+      gap: 3rem; align-items: end; margin-bottom: 3rem;
     }
-    .services__grid {
+    .services-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.04);
-      border-radius: 16px; overflow: hidden;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
     }
     .service-card {
-      background: var(--bg-2); padding: 2rem;
-      transition: background 0.2s;
-      position: relative; overflow: hidden;
+      background: var(--paper); padding: 2rem;
+      transition: background 0.2s; cursor: default;
+      display: flex; flex-direction: column;
     }
-    .service-card::after {
-      content: ''; position: absolute;
-      inset: 0; opacity: 0; transition: opacity 0.3s;
-      background: linear-gradient(135deg, rgba(244,163,64,0.05) 0%, transparent 60%);
-    }
-    .service-card:hover { background: var(--bg-3); }
-    .service-card:hover::after { opacity: 1; }
+    .service-card:hover { background: var(--warm-paper); }
     .service-card__icon {
-      width: 44px; height: 44px; border-radius: 10px;
+      width: 40px; height: 40px; border-radius: var(--radius);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.25rem; margin-bottom: 1.25rem;
+      background: var(--plum-pale); border: 1px solid rgba(106,72,88,0.15);
+      margin-bottom: 1.25rem; flex-shrink: 0;
+      color: var(--plum);
     }
-    .service-card__icon.amber { background: rgba(244,163,64,0.12); }
-    .service-card__icon.violet { background: rgba(168,85,247,0.12); }
-    .service-card__icon.orange { background: rgba(244,107,32,0.12); }
-    .service-card__icon.green { background: rgba(52,211,153,0.1); }
-    .service-card__icon.blue { background: rgba(96,165,250,0.1); }
-    .service-card__icon.rose { background: rgba(251,113,133,0.1); }
     .service-card__title {
-      font-family: var(--f-display); font-size: 1rem; font-weight: 600;
-      color: var(--ink); margin-bottom: 0.5rem; letter-spacing: -0.01em;
+      font-family: var(--serif); font-size: 17px;
+      color: var(--ink); margin-bottom: 8px; font-weight: 400;
     }
-    .service-card__desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem; }
-    .service-card__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .service-card__desc {
+      font-size: 13.5px; color: var(--stone); line-height: 1.7;
+      margin-bottom: 1.25rem; font-weight: 400; flex: 1;
+    }
+    .service-card__tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
     .tag {
-      font-size: 0.6875rem; font-weight: 500;
-      padding: 0.2rem 0.55rem; border-radius: 4px;
-      background: rgba(255,255,255,0.04); color: var(--muted);
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-
-    /* ── WORKFLOW SECTION ── */
-    .workflow-section { padding: clamp(4rem, 8vw, 7rem) 0; }
-    .workflow-section__inner {
-      display: grid; grid-template-columns: 5fr 4fr;
-      gap: 4rem; align-items: center;
-    }
-    .flow-diagram {
-      background: var(--bg-2); border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 16px; padding: 2rem; position: relative;
-    }
-    .flow-diagram__title {
-      font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;
-    }
-    .flow-nodes {
-      display: flex; flex-direction: column; gap: 0;
-    }
-    .flow-node {
-      display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem;
-      border-radius: 10px; transition: background 0.2s;
-      position: relative;
-    }
-    .flow-node:hover { background: rgba(255,255,255,0.03); }
-    .flow-node__icon {
-      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-    }
-    .flow-node__info { flex: 1; }
-    .flow-node__name { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
-    .flow-node__sub { font-size: 0.75rem; color: var(--muted); }
-    .flow-node__stat {
-      font-size: 0.75rem; font-weight: 600;
-      padding: 0.2rem 0.6rem; border-radius: 6px;
-    }
-    .flow-node__stat.amber { background: rgba(244,163,64,0.12); color: var(--amber); }
-    .flow-node__stat.green { background: rgba(52,211,153,0.1); color: #34D399; }
-    .flow-node__stat.violet { background: rgba(168,85,247,0.12); color: #C084FC; }
-    .flow-connector {
-      display: flex; align-items: center; padding-left: 1.6rem; height: 20px;
-    }
-    .flow-connector__line {
-      width: 1.5px; height: 100%; background: rgba(244,163,64,0.2);
-      position: relative;
-    }
-    .flow-connector__dot {
-      position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
-      width: 4px; height: 4px; border-radius: 50%; background: var(--amber);
-      animation: flow-travel 2s ease-in-out infinite;
-    }
-    @keyframes flow-travel {
-      0% { top: 0%; opacity: 0; }
-      20% { opacity: 1; }
-      80% { opacity: 1; }
-      100% { top: 100%; opacity: 0; }
+      font-family: var(--mono); font-size: 9px;
+      letter-spacing: 1px; text-transform: uppercase; font-weight: 500;
+      padding: 3px 9px; border-radius: var(--radius);
+      background: var(--parchment); color: var(--stone); border: 1px solid var(--border);
     }
 
     /* ── METRICS ── */
-    .metrics { padding: clamp(4rem, 7vw, 6rem) 0; }
-    .metrics__grid {
+    .metrics-band {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.04); border-radius: 16px; overflow: hidden;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      margin-top: 2.5rem;
     }
     .metric-item {
-      background: var(--bg-2); padding: 2.25rem 2rem;
-      text-align: center;
+      background: var(--paper); padding: clamp(1.75rem, 3vw, 2.5rem) 2rem;
+      text-align: center; position: relative;
+    }
+    .metric-item::before {
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 32px; height: 2px; background: var(--plum);
     }
     .metric-item__num {
-      font-family: var(--f-display); font-size: 2.75rem;
-      font-weight: 700; line-height: 1; letter-spacing: -0.04em;
-      background: linear-gradient(135deg, var(--amber) 0%, var(--amber-light) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text; margin-bottom: 0.5rem;
+      font-family: var(--serif); font-size: clamp(34px, 4vw, 50px);
+      color: var(--ink); line-height: 1; margin-bottom: 8px; margin-top: 1rem;
     }
-    .metric-item__label { font-size: 0.875rem; color: var(--muted); }
-    .metric-item__sub { font-size: 0.75rem; color: var(--dim); margin-top: 0.25rem; }
+    .metric-item__label {
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      color: var(--ink-mid); margin-bottom: 4px;
+    }
+    .metric-item__sub { font-family: var(--mono); font-size: 10px; color: var(--ghost); letter-spacing: 0.04em; }
+
+    /* ── WORKFLOW ── */
+    .workflow-inner {
+      display: grid; grid-template-columns: 5fr 4fr; gap: 5rem; align-items: center;
+    }
+    .flow-diagram {
+      background: var(--warm-paper); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px; overflow: hidden;
+    }
+    .flow-diagram__header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .flow-diagram__title {
+      font-family: var(--mono); font-size: 9px; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--ghost);
+    }
+    .flow-status {
+      display: flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 9px; color: #5a9a6a;
+      letter-spacing: 0.08em;
+    }
+    .flow-status::before {
+      content: ''; width: 5px; height: 5px; border-radius: 50%;
+      background: #5a9a6a; animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .flow-node {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      border-radius: var(--radius); transition: background 0.2s; cursor: default;
+    }
+    .flow-node:hover { background: var(--parchment); }
+    .flow-node__icon {
+      width: 34px; height: 34px; border-radius: var(--radius); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--paper); border: 1px solid var(--border);
+      color: var(--stone);
+    }
+    .flow-node__info { flex: 1; min-width: 0; }
+    .flow-node__name { font-size: 12.5px; font-weight: 600; color: var(--ink-mid); }
+    .flow-node__sub { font-family: var(--mono); font-size: 9.5px; color: var(--ghost); margin-top: 1px; }
+    .flow-node__stat {
+      font-family: var(--mono); font-size: 9.5px; padding: 3px 9px;
+      border-radius: 100px; white-space: nowrap; flex-shrink: 0;
+    }
+    .flow-node__stat.plum { background: var(--plum-pale); color: var(--plum); }
+    .flow-node__stat.muted { background: rgba(28,22,24,0.05); color: var(--stone); }
+    .flow-connector { display: flex; padding-left: 29px; height: 14px; }
+    .flow-connector__line { width: 1.5px; height: 100%; background: rgba(106,72,88,0.18); position: relative; }
+    .flow-connector__dot {
+      position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+      width: 3px; height: 3px; border-radius: 50%; background: var(--plum);
+      animation: flowTravel 2.5s ease-in-out infinite;
+    }
+    @keyframes flowTravel {
+      0%   { top: 0%; opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    .workflow-list {
+      list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 2rem;
+    }
+    .workflow-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 14px; color: var(--stone); font-weight: 400;
+      padding: 10px 0; border-bottom: 1px solid var(--rule);
+    }
+    .workflow-list li:last-child { border-bottom: none; }
+    .workflow-list li svg { flex-shrink: 0; margin-top: 1px; color: var(--plum); }
 
     /* ── INDUSTRIES ── */
-    .industries { padding: clamp(4rem, 8vw, 7rem) 0; }
-    .industries__grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;
-      margin-top: 3rem;
+    .industries-head { max-width: 560px; margin-bottom: 2.5rem; }
+    .industries-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
     }
     .industry-card {
-      background: var(--bg-2); border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 12px; padding: 1.25rem;
-      display: flex; align-items: center; gap: 0.75rem;
-      transition: all 0.2s;
+      background: var(--paper); padding: 1.5rem 1.25rem;
+      display: flex; flex-direction: column; align-items: flex-start;
+      gap: 10px; transition: background 0.2s; cursor: default;
     }
-    .industry-card:hover {
-      border-color: rgba(244,163,64,0.2);
-      background: rgba(244,163,64,0.04);
-      transform: translateY(-2px);
-    }
+    .industry-card:hover { background: var(--warm-paper); }
     .industry-card__icon {
-      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
-      background: rgba(255,255,255,0.04);
+      width: 36px; height: 36px; border-radius: var(--radius);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
+      background: var(--plum-pale); color: var(--plum);
     }
     .industry-card__name {
-      font-size: 0.875rem; font-weight: 500; color: var(--ink-2);
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      color: var(--ink-mid); line-height: 1.3;
+    }
+    .industry-card__sub {
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.04em;
+      color: var(--ghost);
     }
 
-    /* ── TECH STACK ── */
-    .stack { padding: clamp(4rem, 8vw, 7rem) 0; }
-    .stack__inner {
-      display: grid; grid-template-columns: 2fr 3fr; gap: 4rem; align-items: center;
-    }
-    .stack__grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+    /* ── STACK ── */
+    .stack-inner { display: grid; grid-template-columns: 2fr 3fr; gap: 5rem; align-items: center; }
+    .stack-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
     }
     .stack-tile {
-      background: var(--bg-2); border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 10px; padding: 1rem;
+      background: var(--paper); padding: 1.5rem 1rem;
       display: flex; flex-direction: column; align-items: center;
-      gap: 0.5rem; text-align: center;
-      transition: all 0.2s;
+      gap: 8px; text-align: center; transition: background 0.2s; cursor: default;
     }
-    .stack-tile:hover {
-      border-color: rgba(244,163,64,0.18);
-      background: rgba(244,163,64,0.03);
+    .stack-tile:hover { background: var(--warm-paper); }
+    .stack-tile__icon {
+      width: 36px; height: 36px; border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      background: var(--parchment); color: var(--plum);
+      font-family: var(--mono); font-size: 10px; font-weight: 500;
+      letter-spacing: -0.02em;
     }
-    .stack-tile__icon { font-size: 1.5rem; }
-    .stack-tile__name { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+    .stack-tile__name {
+      font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0; color: var(--ink-mid);
+    }
+    .stack-tile__cat {
+      font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--ghost);
+    }
 
     /* ── PROCESS ── */
-    .process { padding: clamp(4rem, 8vw, 7rem) 0; }
-    .process__timeline {
-      position: relative; margin-top: 3.5rem;
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+    .process-head { text-align: center; max-width: 560px; margin: 0 auto 3rem; }
+    .process-timeline {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
     }
-    .process__line {
-      position: absolute; top: 26px; left: calc(100%/12); right: calc(100%/12);
-      height: 1px; background: linear-gradient(90deg, transparent, rgba(244,163,64,0.3) 15%, rgba(244,163,64,0.3) 85%, transparent);
-      z-index: 0;
+    .process-step {
+      background: var(--paper); padding: 2rem 1.25rem;
+      text-align: center; transition: background 0.2s;
+      cursor: default; position: relative;
     }
-    .process-step { position: relative; z-index: 1; padding: 0 0.5rem; text-align: center; }
+    .process-step:hover { background: var(--warm-paper); }
     .process-step__num {
-      width: 52px; height: 52px; border-radius: 50%;
-      background: var(--bg-2); border: 1px solid rgba(244,163,64,0.2);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1rem;
-      font-family: var(--f-display); font-size: 1rem; font-weight: 700;
-      color: var(--amber); transition: all 0.2s;
+      font-family: var(--mono); font-size: 9.5px;
+      letter-spacing: 2px; color: var(--plum);
+      margin-bottom: 14px; display: block;
     }
-    .process-step:hover .process-step__num {
-      background: rgba(244,163,64,0.1); border-color: rgba(244,163,64,0.4);
-      box-shadow: 0 0 20px rgba(244,163,64,0.15);
+    .process-step__icon {
+      width: 36px; height: 36px; border-radius: var(--radius);
+      background: var(--plum-pale); color: var(--plum);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
     }
     .process-step__name {
-      font-size: 0.875rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem;
+      font-family: var(--serif); font-size: 15px;
+      color: var(--ink); margin-bottom: 8px; font-weight: 400;
     }
-    .process-step__desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+    .process-step__desc { font-size: 12px; color: var(--stone); line-height: 1.6; font-weight: 400; }
 
     /* ── CTA ── */
-    .cta-section {
-      padding: clamp(5rem, 10vw, 8rem) 0;
-      position: relative; z-index: 1;
+    #cta { background: var(--ink); border-bottom: none; }
+    .cta-inner {
+      max-width: 700px; margin: 0 auto; text-align: center;
     }
-    .cta-box {
-      background: linear-gradient(135deg, rgba(244,163,64,0.06) 0%, rgba(168,85,247,0.04) 100%);
-      border: 1px solid rgba(244,163,64,0.15);
-      border-radius: 24px; padding: clamp(2.5rem, 6vw, 5rem);
-      text-align: center; position: relative; overflow: hidden;
+    .cta-eyebrow {
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--stone); margin-bottom: 1.5rem;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
     }
-    .cta-box::before {
-      content: ''; position: absolute;
-      top: -60px; left: 50%; transform: translateX(-50%);
-      width: 400px; height: 200px;
-      background: radial-gradient(ellipse, rgba(244,163,64,0.12) 0%, transparent 70%);
-      pointer-events: none;
+    .cta-eyebrow::before, .cta-eyebrow::after {
+      content: ''; display: block; height: 1px; width: 28px; background: rgba(132,114,120,0.4);
     }
-    .cta-box__title {
-      font-family: var(--f-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700; letter-spacing: -0.04em;
-      color: var(--ink); margin-bottom: 1rem;
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 400; color: var(--parchment);
+      margin-bottom: 1.25rem; line-height: 1.1; letter-spacing: -0.03em;
     }
-    .cta-box__title em {
-      font-style: normal;
-      background: linear-gradient(110deg, var(--amber), var(--orange));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .cta-title em { font-style: italic; color: var(--plum-mid); }
+    .cta-desc {
+      font-size: 15px; color: var(--stone);
+      margin-bottom: 2.5rem; line-height: 1.8;
+      font-weight: 400;
     }
-    .cta-box__desc { font-size: 1.0625rem; color: var(--ink-2); margin-bottom: 2rem; }
-    .cta-box__actions { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .cta-actions { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary-inv {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--sans); font-size: 13px; font-weight: 600;
+      color: var(--ink); text-decoration: none;
+      padding: 0.8rem 1.75rem; border-radius: var(--radius);
+      background: var(--parchment); border: 1px solid var(--parchment);
+      transition: background 0.2s; cursor: pointer; min-height: 44px;
+    }
+    .btn-primary-inv:hover { background: var(--paper); }
+    .btn-ghost-inv {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--sans); font-size: 13px; font-weight: 500;
+      color: var(--stone); text-decoration: none;
+      padding: 0.8rem 1.6rem; border-radius: var(--radius);
+      border: 1px solid rgba(132,114,120,0.35); background: transparent;
+      transition: border-color 0.2s, color 0.2s; cursor: pointer; min-height: 44px;
+    }
+    .btn-ghost-inv:hover { border-color: var(--stone); color: var(--ghost); }
 
     /* ── FOOTER ── */
     footer {
-      border-top: 1px solid rgba(255,255,255,0.05);
-      padding: 3rem 0;
-      position: relative; z-index: 1;
+      background: var(--ink);
+      padding: 3rem 3.5rem 2rem;
+      border-top: 1px solid rgba(242,238,240,0.08);
     }
-    .footer__inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem; padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(242,238,240,0.08);
     }
-    .footer__left { display: flex; align-items: center; gap: 0.6rem; }
-    .footer__brand {
-      font-family: var(--f-display); font-size: 0.875rem; font-weight: 700;
-      letter-spacing: -0.02em; color: var(--ink-2);
+    .footer-brand {
+      font-family: var(--serif); font-size: 1.5rem;
+      color: var(--parchment); letter-spacing: -0.02em; font-weight: 400;
+      margin-bottom: 0.75rem; display: block;
     }
-    .footer__copy { font-size: 0.8125rem; color: var(--dim); }
-    .footer__links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-    .footer__links a { font-size: 0.8125rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
-    .footer__links a:hover { color: var(--ink-2); }
-
-    /* ── DIVIDER ── */
-    .divider {
-      height: 1px; background: rgba(255,255,255,0.04);
-      position: relative; z-index: 1;
+    .footer-tagline {
+      font-family: var(--mono); font-size: 10.5px;
+      color: var(--stone); letter-spacing: 0.06em; line-height: 1.7;
     }
+    .footer-col-label {
+      font-family: var(--mono); font-size: 9px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(132,114,120,0.6); margin-bottom: 1rem; display: block;
+    }
+    .footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col-links a {
+      font-family: var(--sans); font-size: 13px; font-weight: 400;
+      color: var(--stone); text-decoration: none; transition: color 0.15s;
+    }
+    .footer-col-links a:hover { color: var(--ghost); }
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-family: var(--sans); font-size: 13px;
+      color: var(--stone); margin-bottom: 0.6rem;
+    }
+    .footer-contact-item a { color: var(--stone); text-decoration: none; transition: color 0.15s; }
+    .footer-contact-item a:hover { color: var(--ghost); }
+    .footer-contact-item svg { flex-shrink: 0; margin-top: 2px; }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 1.5rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy {
+      font-family: var(--mono); font-size: 10px;
+      color: rgba(132,114,120,0.55); letter-spacing: 0.04em;
+    }
+    .footer-bottom-links { display: flex; gap: 1.5rem; }
+    .footer-bottom-links a {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+      color: rgba(132,114,120,0.55); text-decoration: none; transition: color 0.15s;
+    }
+    .footer-bottom-links a:hover { color: var(--stone); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 1024px) {
-      .hero__inner { grid-template-columns: 1fr; gap: 3rem; }
-      .hero__visual { height: 360px; }
-      .services__head { grid-template-columns: 1fr; gap: 1.5rem; }
-      .services__grid { grid-template-columns: repeat(2, 1fr); }
-      .workflow-section__inner { grid-template-columns: 1fr; }
-      .metrics__grid { grid-template-columns: repeat(2, 1fr); }
-      .industries__grid { grid-template-columns: repeat(3, 1fr); }
-      .stack__inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .process__timeline { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-      .process__line { display: none; }
+      nav { padding: 0 2rem; }
+      section { padding: 5rem 2rem; }
+      #hero { padding: 2rem; padding-top: calc(var(--nav-h) + 4rem); }
+      .logos-band { padding: 2rem; }
+      .services-head { grid-template-columns: 1fr; gap: 1.5rem; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .metrics-band { grid-template-columns: repeat(2, 1fr); }
+      .workflow-inner { grid-template-columns: 1fr; }
+      .industries-grid { grid-template-columns: repeat(3, 1fr); }
+      .stack-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .process-timeline { grid-template-columns: repeat(3, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
     }
     @media (max-width: 640px) {
-      .nav__links { display: none; }
-      .services__grid { grid-template-columns: 1fr; }
-      .metrics__grid { grid-template-columns: 1fr; }
-      .industries__grid { grid-template-columns: repeat(2, 1fr); }
-      .stack__grid { grid-template-columns: repeat(3, 1fr); }
-      .process__timeline { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+      nav { padding: 0 1.25rem; }
+      .nav-links, .btn-nav-ghost { display: none; }
+      section { padding: 4rem 1.25rem; }
+      #hero { padding: 1.25rem; padding-top: calc(var(--nav-h) + 3rem); }
+      .logos-band { padding: 1.5rem 1.25rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .metrics-band { grid-template-columns: 1fr; }
+      .industries-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-timeline { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats { flex-direction: column; width: 100%; }
+      .hero-stat { border-right: none; border-bottom: 1px solid var(--border); width: 100%; }
+      .hero-stat:last-child { border-bottom: none; }
+      footer { padding: 3rem 1.25rem 2rem; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--ghost); border-radius: 3px; }
   </style>
 </head>
 <body>
 
-<!-- AMBIENT -->
-<div class="ambient" aria-hidden="true">
-  <div class="ambient__noise"></div>
-  <div class="ambient__orb ambient__orb--1"></div>
-  <div class="ambient__orb ambient__orb--2"></div>
-  <div class="ambient__orb ambient__orb--3"></div>
-</div>
-
 <!-- NAV -->
-<header>
-  <nav class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="#" class="nav__wordmark">
-        <div class="nav__mark">
-          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3 8C3 5.24 5.24 3 8 3C9.45 3 10.76 3.6 11.72 4.56L13.41 2.87C12.01 1.51 10.1 0.666667 8 0.666667C4.0 0.666667 0.666667 4.0 0.666667 8C0.666667 12.0 4.0 15.3333 8 15.3333C10.1 15.3333 12.01 14.4933 13.41 13.1333L11.72 11.44C10.76 12.4 9.45 13 8 13C5.24 13 3 10.76 3 8Z" fill="#07090F"/>
-            <circle cx="11.5" cy="8" r="2.5" fill="#07090F" opacity="0.7"/>
-          </svg>
-        </div>
-        <span class="nav__name">Curcible</span>
-      </a>
-      <div class="nav__links">
-        <a href="#">Services</a>
-        <a href="#">Solutions</a>
-        <a href="#">Workflows</a>
-        <a href="#">AI Stack</a>
-        <a href="#">About</a>
-      </div>
-      <div class="nav__cta">
-        <a href="#" class="btn-nav-ghost">Sign in</a>
-        <a href="#" class="btn-nav-primary">Book Consultation</a>
-      </div>
-    </div>
-  </nav>
-</header>
+<nav id="nav">
+  <a href="#" class="nav-brand">C<span style="color:var(--plum)">ur</span>cible<span style="color:var(--plum)">.</span></a>
+  <div class="nav-center">
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#workflow">Workflow</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#process">Process</a></li>
+    </ul>
+  </div>
+  <div class="nav-cta">
+    <a href="mailto:info@curcible.com" class="btn-nav-ghost">Contact</a>
+    <a href="#cta" class="btn-nav-primary">Book Consultation</a>
+  </div>
+</nav>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero__inner">
-    <div class="hero__left">
-      <div class="hero__badge">
-        <span class="hero__badge-dot"></span>
-        AI Automation Infrastructure
-      </div>
-      <h1 class="hero__headline">
-        Build the<br>
-        <em>AI Operating<br>Layer</em><br>
-        for Your Business
-      </h1>
-      <p class="hero__sub">
-        Curcible designs and deploys intelligent automation systems that eliminate manual operations, orchestrate workflows, and scale your business with AI.
-      </p>
-      <div class="hero__actions">
-        <a href="#" class="btn-primary">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C4.41 1.5 1.5 4.41 1.5 8C1.5 11.59 4.41 14.5 8 14.5C11.59 14.5 14.5 11.59 14.5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 4L14.5 4L14.5 7.5M14.5 4L9.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Book Consultation
-        </a>
-        <a href="#" class="btn-ghost">
-          Explore Systems
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M8 4L11 7L8 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-      <div class="hero__trust">
-        <div class="hero__trust-avatars">
-          <span>JR</span><span>MK</span><span>AP</span><span>SL</span>
-        </div>
-        <p class="hero__trust-text">Trusted by founders &amp; operators worldwide</p>
-      </div>
+<section id="hero">
+  <div class="hero-bg-text" aria-hidden="true">C<span style="color:rgba(106,72,88,0.06)">ur</span>cible</div>
+  <div class="hero-badge">AI Automation Studio</div>
+  <h1 class="hero-title">C<span class="plum-accent">ur</span>cible<span class="plum-accent">.</span></h1>
+  <p class="hero-desc">We build AI-powered automation systems that give small businesses the operational leverage of enterprises.</p>
+  <div class="hero-actions">
+    <a href="#cta" class="btn-primary">
+      Book a Consultation
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#services" class="btn-ghost">Explore Services</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat__num">12,000+</div>
+      <div class="hero-stat__label">Hours Automated</div>
     </div>
-
-    <div class="hero__visual">
-      <div class="hero__dashboard">
-        <div class="hero__db-header">
-          <div class="hero__db-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="hero__db-title">Curcible Orchestrator — Live</span>
-          <span class="hero__db-status">All systems active</span>
-        </div>
-        <div class="hero__db-body">
-          <div class="hero__db-metrics">
-            <div class="db-metric">
-              <div class="db-metric__label">Tasks/hr</div>
-              <div class="db-metric__val amber">2,847</div>
-              <div class="db-metric__delta">↑ 12% today</div>
-            </div>
-            <div class="db-metric">
-              <div class="db-metric__label">Saved Hours</div>
-              <div class="db-metric__val green">340h</div>
-              <div class="db-metric__delta">this month</div>
-            </div>
-            <div class="db-metric">
-              <div class="db-metric__label">Active Flows</div>
-              <div class="db-metric__val">48</div>
-              <div class="db-metric__delta">running now</div>
-            </div>
-          </div>
-          <div class="hero__workflow">
-            <div class="workflow-step active">
-              <div class="ws-icon amber">📥</div>
-              <span class="ws-label">Lead Form Captured</span>
-              <span class="ws-badge active">Done</span>
-            </div>
-            <div class="ws-line"></div>
-            <div class="workflow-step active">
-              <div class="ws-icon violet">🧠</div>
-              <span class="ws-label">AI Agent Processing</span>
-              <span class="ws-badge running">Running</span>
-            </div>
-            <div class="ws-line"></div>
-            <div class="workflow-step">
-              <div class="ws-icon green">📅</div>
-              <span class="ws-label">Calendar Scheduled</span>
-              <span class="ws-badge queued">Queued</span>
-            </div>
-            <div class="ws-line"></div>
-            <div class="workflow-step">
-              <div class="ws-icon blue">💬</div>
-              <span class="ws-label">WhatsApp Notification</span>
-              <span class="ws-badge queued">Queued</span>
-            </div>
-            <div class="ws-line"></div>
-            <div class="workflow-step">
-              <div class="ws-icon orange">📊</div>
-              <span class="ws-label">CRM Updated + Analytics</span>
-              <span class="ws-badge queued">Queued</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="hero-stat">
+      <div class="hero-stat__num">340+</div>
+      <div class="hero-stat__label">Workflows Deployed</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat__num">98.4%</div>
+      <div class="hero-stat__label">System Uptime</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat__num">68%</div>
+      <div class="hero-stat__label">Avg. Cost Reduction</div>
     </div>
   </div>
 </section>
 
 <!-- LOGOS -->
-<div class="divider"></div>
-<section class="logos">
-  <div class="container">
-    <p class="logos__label">Powered by leading AI infrastructure</p>
-    <div class="logos__track">
-      <div class="logo-chip"><span>⚡</span> n8n</div>
-      <div class="logo-chip"><span>🤖</span> OpenAI</div>
-      <div class="logo-chip"><span>📞</span> Vapi.ai</div>
-      <div class="logo-chip"><span>💬</span> Twilio</div>
-      <div class="logo-chip"><span>🐳</span> Docker</div>
-      <div class="logo-chip"><span>☁️</span> Google Cloud</div>
-      <div class="logo-chip"><span>🔧</span> Airtable</div>
-      <div class="logo-chip"><span>💳</span> Stripe</div>
-      <div class="logo-chip"><span>🌐</span> Netlify</div>
+<div class="logos-band">
+  <div class="logos-inner">
+    <p class="logos-label">Powered by leading AI infrastructure</p>
+    <div class="logos-track">
+      <div class="logo-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        n8n
+      </div>
+      <div class="logo-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/></svg>
+        OpenAI
+      </div>
+      <div class="logo-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Vapi.ai
+      </div>
+      <div class="logo-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Twilio
+      </div>
+      <div class="logo-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        Docker
+      </div>
+      <div class="logo-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+        Google Cloud
+      </div>
+      <div class="logo-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+        Airtable
+      </div>
+      <div class="logo-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Stripe
+      </div>
+      <div class="logo-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Netlify
+      </div>
     </div>
   </div>
-</section>
-<div class="divider"></div>
+</div>
 
 <!-- SERVICES -->
-<section class="services">
-  <div class="container">
-    <div class="services__head">
+<section id="services">
+  <div class="section-inner">
+    <p class="section-label">01 — Core Services</p>
+    <div class="services-head">
       <div>
-        <div class="s-label">Core Services</div>
-        <h2 class="s-title">Every System Your<br>Business <em>Needs to Scale</em></h2>
+        <h2 class="page-title">Every system your<br>business needs to <em>scale.</em></h2>
       </div>
-      <p class="s-desc">Six intelligent automation verticals built to eliminate manual work and deploy AI across every touchpoint of your operations.</p>
+      <p class="page-desc">Six automation verticals built to eliminate manual work and deploy AI across every touchpoint of your operations.</p>
     </div>
-    <div class="services__grid">
+    <div class="services-grid">
       <div class="service-card">
-        <div class="service-card__icon amber">📅</div>
+        <div class="service-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
         <div class="service-card__title">AI Scheduling Systems</div>
         <div class="service-card__desc">End-to-end appointment automation with calendar orchestration, WhatsApp reminders, and AI booking assistants.</div>
-        <div class="service-card__tags">
-          <span class="tag">Calendar API</span>
-          <span class="tag">WhatsApp</span>
-          <span class="tag">AI Assistant</span>
-        </div>
+        <div class="service-card__tags"><span class="tag">Calendar API</span><span class="tag">WhatsApp</span><span class="tag">AI Assistant</span></div>
       </div>
       <div class="service-card">
-        <div class="service-card__icon violet">🎙️</div>
+        <div class="service-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        </div>
         <div class="service-card__title">AI Voice Receptionists</div>
         <div class="service-card__desc">24/7 virtual front desk systems powered by Vapi.ai — handling calls, capturing leads, and routing intelligently.</div>
-        <div class="service-card__tags">
-          <span class="tag">Vapi.ai</span>
-          <span class="tag">Lead Capture</span>
-          <span class="tag">24/7</span>
-        </div>
+        <div class="service-card__tags"><span class="tag">Vapi.ai</span><span class="tag">Lead Capture</span><span class="tag">24/7</span></div>
       </div>
       <div class="service-card">
-        <div class="service-card__icon orange">⚙️</div>
+        <div class="service-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
         <div class="service-card__title">Workflow Automation</div>
         <div class="service-card__desc">n8n-powered orchestration pipelines connecting your CRM, Slack, email, and data sources into unified systems.</div>
-        <div class="service-card__tags">
-          <span class="tag">n8n</span>
-          <span class="tag">CRM</span>
-          <span class="tag">Slack</span>
-        </div>
+        <div class="service-card__tags"><span class="tag">n8n</span><span class="tag">CRM</span><span class="tag">Slack</span></div>
       </div>
       <div class="service-card">
-        <div class="service-card__icon green">📱</div>
+        <div class="service-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
         <div class="service-card__title">AI Order Automation</div>
         <div class="service-card__desc">WhatsApp order bots for restaurants and retail — automated confirmations, inventory sync, and customer engagement.</div>
-        <div class="service-card__tags">
-          <span class="tag">WhatsApp Bot</span>
-          <span class="tag">Orders</span>
-          <span class="tag">Retail</span>
-        </div>
+        <div class="service-card__tags"><span class="tag">WhatsApp Bot</span><span class="tag">Orders</span><span class="tag">Retail</span></div>
       </div>
       <div class="service-card">
-        <div class="service-card__icon blue">🎬</div>
+        <div class="service-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </div>
         <div class="service-card__title">AI Video Pipelines</div>
         <div class="service-card__desc">Veo3-powered content automation — intelligent video generation, prompt orchestration, and AI media workflows.</div>
-        <div class="service-card__tags">
-          <span class="tag">Veo3</span>
-          <span class="tag">Content AI</span>
-          <span class="tag">Pipelines</span>
-        </div>
+        <div class="service-card__tags"><span class="tag">Veo3</span><span class="tag">Content AI</span><span class="tag">Pipelines</span></div>
       </div>
       <div class="service-card">
-        <div class="service-card__icon rose">🚀</div>
+        <div class="service-card__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        </div>
         <div class="service-card__title">DevOps Infrastructure</div>
         <div class="service-card__desc">Docker deployment, CI/CD automation, and cloud monitoring infrastructure built for AI-native businesses.</div>
-        <div class="service-card__tags">
-          <span class="tag">Docker</span>
-          <span class="tag">CI/CD</span>
-          <span class="tag">Monitoring</span>
-        </div>
+        <div class="service-card__tags"><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">Monitoring</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
 <!-- METRICS -->
-<section class="metrics">
-  <div class="container">
-    <div class="metrics__grid">
+<section class="tinted">
+  <div class="section-inner">
+    <p class="section-label">02 — Impact</p>
+    <h2 class="page-title">Measurable results,<br>at every deployment.</h2>
+    <div class="metrics-band">
       <div class="metric-item">
         <div class="metric-item__num">12,000+</div>
         <div class="metric-item__label">Hours Automated</div>
@@ -913,7 +796,7 @@
       <div class="metric-item">
         <div class="metric-item__num">340+</div>
         <div class="metric-item__label">Workflows Deployed</div>
-        <div class="metric-item__sub">production systems</div>
+        <div class="metric-item__sub">in production</div>
       </div>
       <div class="metric-item">
         <div class="metric-item__num">98.4%</div>
@@ -929,80 +812,91 @@
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- WORKFLOW SECTION -->
-<section class="workflow-section">
-  <div class="container">
-    <div class="workflow-section__inner">
+<!-- WORKFLOW -->
+<section id="workflow">
+  <div class="section-inner">
+    <p class="section-label">03 — Workflow Intelligence</p>
+    <div class="workflow-inner">
       <div class="flow-diagram">
-        <div class="flow-diagram__title">Live Automation Pipeline</div>
+        <div class="flow-diagram__header">
+          <span class="flow-diagram__title">Live Automation Pipeline</span>
+          <span class="flow-status">Running</span>
+        </div>
         <div class="flow-nodes">
           <div class="flow-node">
-            <div class="flow-node__icon" style="background:rgba(244,163,64,0.1)">📥</div>
+            <div class="flow-node__icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            </div>
             <div class="flow-node__info">
               <div class="flow-node__name">Lead Captured</div>
               <div class="flow-node__sub">Form submit → webhook trigger</div>
             </div>
-            <div class="flow-node__stat amber">+1 lead</div>
+            <div class="flow-node__stat plum">+1 lead</div>
           </div>
           <div class="flow-connector"><div class="flow-connector__line"><div class="flow-connector__dot"></div></div></div>
           <div class="flow-node">
-            <div class="flow-node__icon" style="background:rgba(168,85,247,0.1)">🧠</div>
+            <div class="flow-node__icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/></svg>
+            </div>
             <div class="flow-node__info">
               <div class="flow-node__name">AI Classification</div>
               <div class="flow-node__sub">Intent scoring + routing logic</div>
             </div>
-            <div class="flow-node__stat violet">98% conf.</div>
+            <div class="flow-node__stat muted">98% conf.</div>
           </div>
           <div class="flow-connector"><div class="flow-connector__line"><div class="flow-connector__dot" style="animation-delay:0.5s"></div></div></div>
           <div class="flow-node">
-            <div class="flow-node__icon" style="background:rgba(52,211,153,0.1)">📅</div>
+            <div class="flow-node__icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
             <div class="flow-node__info">
               <div class="flow-node__name">Auto-Scheduled</div>
               <div class="flow-node__sub">Calendar blocked, invite sent</div>
             </div>
-            <div class="flow-node__stat green">Confirmed</div>
+            <div class="flow-node__stat muted">Confirmed</div>
           </div>
           <div class="flow-connector"><div class="flow-connector__line"><div class="flow-connector__dot" style="animation-delay:1s"></div></div></div>
           <div class="flow-node">
-            <div class="flow-node__icon" style="background:rgba(96,165,250,0.1)">💬</div>
+            <div class="flow-node__icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
             <div class="flow-node__info">
               <div class="flow-node__name">WhatsApp Sent</div>
               <div class="flow-node__sub">Confirmation + reminder queued</div>
             </div>
-            <div class="flow-node__stat green">Delivered</div>
+            <div class="flow-node__stat muted">Delivered</div>
           </div>
           <div class="flow-connector"><div class="flow-connector__line"><div class="flow-connector__dot" style="animation-delay:1.5s"></div></div></div>
           <div class="flow-node">
-            <div class="flow-node__icon" style="background:rgba(244,163,64,0.1)">📊</div>
+            <div class="flow-node__icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
             <div class="flow-node__info">
               <div class="flow-node__name">CRM + Analytics</div>
               <div class="flow-node__sub">Record created, pipeline updated</div>
             </div>
-            <div class="flow-node__stat amber">Synced</div>
+            <div class="flow-node__stat plum">Synced</div>
           </div>
         </div>
       </div>
       <div>
-        <div class="s-label">Workflow Intelligence</div>
-        <h2 class="s-title">From Input to<br><em>Outcome</em> — Fully<br>Automated</h2>
-        <p class="s-desc" style="margin-bottom:1.75rem">Every customer touchpoint, business process, and data flow orchestrated by AI — without a single manual step.</p>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem">
-          <li style="display:flex;align-items:flex-start;gap:0.65rem;font-size:0.875rem;color:var(--ink-2)">
-            <span style="color:var(--amber);font-weight:700;margin-top:1px">→</span>
+        <h2 class="page-title">From input to <em>outcome.</em><br>Fully automated.</h2>
+        <p class="page-desc" style="margin-bottom:2rem">Every customer touchpoint, business process, and data flow orchestrated by AI — without a single manual step.</p>
+        <ul class="workflow-list">
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             Zero-latency trigger-to-action pipelines
           </li>
-          <li style="display:flex;align-items:flex-start;gap:0.65rem;font-size:0.875rem;color:var(--ink-2)">
-            <span style="color:var(--amber);font-weight:700;margin-top:1px">→</span>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             Multi-system data synchronization
           </li>
-          <li style="display:flex;align-items:flex-start;gap:0.65rem;font-size:0.875rem;color:var(--ink-2)">
-            <span style="color:var(--amber);font-weight:700;margin-top:1px">→</span>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             AI-powered decision routing at every node
           </li>
-          <li style="display:flex;align-items:flex-start;gap:0.65rem;font-size:0.875rem;color:var(--ink-2)">
-            <span style="color:var(--amber);font-weight:700;margin-top:1px">→</span>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             Real-time monitoring and error recovery
           </li>
         </ul>
@@ -1011,97 +905,200 @@
   </div>
 </section>
 
-<div class="divider"></div>
-
 <!-- INDUSTRIES -->
-<section class="industries">
-  <div class="container">
-    <div style="text-align:center;max-width:600px;margin:0 auto">
-      <div class="s-label">Industry Solutions</div>
-      <h2 class="s-title">Built for<br><em>Real Businesses</em></h2>
-      <p class="s-desc" style="margin:0 auto">Curcible automation adapts to your industry's specific workflows, compliance requirements, and customer patterns.</p>
+<section class="tinted">
+  <div class="section-inner">
+    <p class="section-label">04 — Industry Solutions</p>
+    <div class="industries-head">
+      <h2 class="page-title">Built for <em>real businesses.</em></h2>
+      <p class="page-desc">Curcible automation adapts to your industry's specific workflows, compliance requirements, and customer patterns.</p>
     </div>
-    <div class="industries__grid">
-      <div class="industry-card"><div class="industry-card__icon">🍽️</div><span class="industry-card__name">Restaurants</span></div>
-      <div class="industry-card"><div class="industry-card__icon">✂️</div><span class="industry-card__name">Salons & Spas</span></div>
-      <div class="industry-card"><div class="industry-card__icon">🏥</div><span class="industry-card__name">Clinics</span></div>
-      <div class="industry-card"><div class="industry-card__icon">🏠</div><span class="industry-card__name">Real Estate</span></div>
-      <div class="industry-card"><div class="industry-card__icon">🔧</div><span class="industry-card__name">HVAC Services</span></div>
-      <div class="industry-card"><div class="industry-card__icon">🏢</div><span class="industry-card__name">Agencies</span></div>
-      <div class="industry-card"><div class="industry-card__icon">🚀</div><span class="industry-card__name">SaaS Startups</span></div>
-      <div class="industry-card"><div class="industry-card__icon">💼</div><span class="industry-card__name">Consultants</span></div>
+    <div class="industries-grid">
+      <div class="industry-card">
+        <div class="industry-card__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>
+        </div>
+        <div class="industry-card__name">Restaurants</div>
+        <div class="industry-card__sub">Orders · Bookings</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+        </div>
+        <div class="industry-card__name">Salons &amp; Spas</div>
+        <div class="industry-card__sub">Scheduling · Reminders</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
+        </div>
+        <div class="industry-card__name">Clinics</div>
+        <div class="industry-card__sub">Appointments · Records</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="industry-card__name">Real Estate</div>
+        <div class="industry-card__sub">Leads · Follow-ups</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div class="industry-card__name">HVAC Services</div>
+        <div class="industry-card__sub">Dispatch · Scheduling</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <div class="industry-card__name">Agencies</div>
+        <div class="industry-card__sub">Pipelines · Reporting</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div class="industry-card__name">SaaS Startups</div>
+        <div class="industry-card__sub">Onboarding · Support</div>
+      </div>
+      <div class="industry-card">
+        <div class="industry-card__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="industry-card__name">Consultants</div>
+        <div class="industry-card__sub">Intake · Proposals</div>
+      </div>
     </div>
   </div>
 </section>
-
-<div class="divider"></div>
 
 <!-- STACK -->
-<section class="stack">
-  <div class="container">
-    <div class="stack__inner">
+<section id="stack">
+  <div class="section-inner">
+    <p class="section-label">05 — Technology Stack</p>
+    <div class="stack-inner">
       <div>
-        <div class="s-label">AI Technology Stack</div>
-        <h2 class="s-title">Enterprise-Grade<br><em>Tools. Real</em><br>Results.</h2>
-        <p class="s-desc" style="margin-bottom:1.5rem">We build on the most powerful AI infrastructure available — combining best-in-class platforms into unified intelligent systems.</p>
-        <a href="#" class="btn-ghost" style="font-size:0.875rem">
-          Explore our stack
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M8 4L11 7L8 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 class="page-title">Enterprise-grade tools.<br><em>Real results.</em></h2>
+        <p class="page-desc" style="margin-bottom:2rem">We build on the most powerful AI infrastructure available — combining best-in-class platforms into unified intelligent systems.</p>
+        <a href="mailto:info@curcible.com" class="btn-ghost">
+          Get in touch
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
-      <div class="stack__grid">
-        <div class="stack-tile"><div class="stack-tile__icon">⚡</div><div class="stack-tile__name">n8n</div></div>
-        <div class="stack-tile"><div class="stack-tile__icon">🤖</div><div class="stack-tile__name">OpenAI</div></div>
-        <div class="stack-tile"><div class="stack-tile__icon">📞</div><div class="stack-tile__name">Vapi.ai</div></div>
-        <div class="stack-tile"><div class="stack-tile__icon">🤝</div><div class="stack-tile__name">Botpress</div></div>
-        <div class="stack-tile"><div class="stack-tile__icon">💬</div><div class="stack-tile__name">Twilio</div></div>
-        <div class="stack-tile"><div class="stack-tile__icon">🐳</div><div class="stack-tile__name">Docker</div></div>
-        <div class="stack-tile"><div class="stack-tile__icon">⚙️</div><div class="stack-tile__name">GitHub Actions</div></div>
-        <div class="stack-tile"><div class="stack-tile__icon">☁️</div><div class="stack-tile__name">Google Cloud</div></div>
-        <div class="stack-tile"><div class="stack-tile__icon">📊</div><div class="stack-tile__name">Airtable</div></div>
+      <div class="stack-grid">
+        <div class="stack-tile">
+          <div class="stack-tile__icon">n8n</div>
+          <div class="stack-tile__name">n8n</div>
+          <div class="stack-tile__cat">Orchestration</div>
+        </div>
+        <div class="stack-tile">
+          <div class="stack-tile__icon">GPT</div>
+          <div class="stack-tile__name">OpenAI</div>
+          <div class="stack-tile__cat">AI Models</div>
+        </div>
+        <div class="stack-tile">
+          <div class="stack-tile__icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="stack-tile__name">Vapi.ai</div>
+          <div class="stack-tile__cat">Voice AI</div>
+        </div>
+        <div class="stack-tile">
+          <div class="stack-tile__icon">Bot</div>
+          <div class="stack-tile__name">Botpress</div>
+          <div class="stack-tile__cat">Chatbots</div>
+        </div>
+        <div class="stack-tile">
+          <div class="stack-tile__icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="stack-tile__name">Twilio</div>
+          <div class="stack-tile__cat">Messaging</div>
+        </div>
+        <div class="stack-tile">
+          <div class="stack-tile__icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
+          <div class="stack-tile__name">Docker</div>
+          <div class="stack-tile__cat">Infrastructure</div>
+        </div>
+        <div class="stack-tile">
+          <div class="stack-tile__icon">CI</div>
+          <div class="stack-tile__name">GitHub Actions</div>
+          <div class="stack-tile__cat">Automation</div>
+        </div>
+        <div class="stack-tile">
+          <div class="stack-tile__icon">GCP</div>
+          <div class="stack-tile__name">Google Cloud</div>
+          <div class="stack-tile__cat">Cloud</div>
+        </div>
+        <div class="stack-tile">
+          <div class="stack-tile__icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+          </div>
+          <div class="stack-tile__name">Airtable</div>
+          <div class="stack-tile__cat">Database</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
 <!-- PROCESS -->
-<section class="process">
-  <div class="container">
-    <div style="text-align:center;max-width:560px;margin:0 auto">
-      <div class="s-label">How We Work</div>
-      <h2 class="s-title">From Discovery to<br><em>Autonomous Operations</em></h2>
+<section id="process" class="tinted">
+  <div class="section-inner">
+    <p class="section-label">06 — How We Work</p>
+    <div class="process-head">
+      <h2 class="page-title" style="max-width:none;">From discovery to <em>autonomous operations.</em></h2>
     </div>
-    <div class="process__timeline">
-      <div class="process__line"></div>
+    <div class="process-timeline">
       <div class="process-step">
-        <div class="process-step__num">01</div>
+        <span class="process-step__num">01</span>
+        <div class="process-step__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
         <div class="process-step__name">Discovery</div>
         <div class="process-step__desc">Audit your current workflows, tools, and manual operations</div>
       </div>
       <div class="process-step">
-        <div class="process-step__num">02</div>
+        <span class="process-step__num">02</span>
+        <div class="process-step__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </div>
         <div class="process-step__name">System Design</div>
         <div class="process-step__desc">Architect the automation infrastructure blueprint</div>
       </div>
       <div class="process-step">
-        <div class="process-step__num">03</div>
+        <span class="process-step__num">03</span>
+        <div class="process-step__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/></svg>
+        </div>
         <div class="process-step__name">AI Mapping</div>
         <div class="process-step__desc">Map every workflow node to the right AI and automation layer</div>
       </div>
       <div class="process-step">
-        <div class="process-step__num">04</div>
+        <span class="process-step__num">04</span>
+        <div class="process-step__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
         <div class="process-step__name">Deployment</div>
         <div class="process-step__desc">Build and launch all systems to production</div>
       </div>
       <div class="process-step">
-        <div class="process-step__num">05</div>
+        <span class="process-step__num">05</span>
+        <div class="process-step__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
         <div class="process-step__name">Optimization</div>
         <div class="process-step__desc">Monitor, tune, and improve system performance</div>
       </div>
       <div class="process-step">
-        <div class="process-step__num">06</div>
+        <span class="process-step__num">06</span>
+        <div class="process-step__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        </div>
         <div class="process-step__name">Scaling</div>
         <div class="process-step__desc">Expand automation to every corner of your business</div>
       </div>
@@ -1109,76 +1106,87 @@
   </div>
 </section>
 
-<div class="divider"></div>
-
 <!-- CTA -->
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-box">
-      <h2 class="cta-box__title">
-        Build Your<br><em>AI Operating Layer</em>
-      </h2>
-      <p class="cta-box__desc">
-        Transform your workflows into intelligent autonomous systems.<br>
-        Start with a free consultation.
-      </p>
-      <div class="cta-box__actions">
-        <a href="#" class="btn-primary" style="font-size:1rem;padding:0.875rem 2rem">
-          Schedule Consultation
-        </a>
-        <a href="#" class="btn-ghost" style="font-size:1rem;padding:0.875rem 1.75rem">
-          View Case Studies
-        </a>
-      </div>
+<section id="cta">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Start Today</div>
+    <h2 class="cta-title">Build your <em>AI operating layer.</em></h2>
+    <p class="cta-desc">Transform your workflows into intelligent autonomous systems.<br>Start with a free consultation — no commitment required.</p>
+    <div class="cta-actions">
+      <a href="mailto:info@curcible.com" class="btn-primary-inv">
+        Schedule Consultation
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-ghost-inv">View Services</a>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="container">
-    <div class="footer__inner">
-      <div class="footer__left">
-        <div class="nav__mark" style="width:24px;height:24px">
-          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13">
-            <path d="M3 8C3 5.24 5.24 3 8 3C9.45 3 10.76 3.6 11.72 4.56L13.41 2.87C12.01 1.51 10.1 0.666667 8 0.666667C4.0 0.666667 0.666667 4.0 0.666667 8C0.666667 12.0 4.0 15.3333 8 15.3333C10.1 15.3333 12.01 14.4933 13.41 13.1333L11.72 11.44C10.76 12.4 9.45 13 8 13C5.24 13 3 10.76 3 8Z" fill="#07090F"/>
-            <circle cx="11.5" cy="8" r="2.5" fill="#07090F" opacity="0.7"/>
-          </svg>
-        </div>
-        <span class="footer__brand">Curcible</span>
-        <span class="footer__copy" style="margin-left:0.75rem">© 2025 Curcible. All rights reserved.</span>
-      </div>
-      <div class="footer__links">
-        <a href="#">Services</a>
-        <a href="#">Solutions</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <span class="footer-brand">C<span style="color:var(--plum);">ur</span>cible<span style="color:var(--plum);">.</span></span>
+      <p class="footer-tagline">AI Automation Studio</p>
+    </div>
+    <div>
+      <span class="footer-col-label">Services</span>
+      <ul class="footer-col-links">
+        <li><a href="#services">AI Scheduling</a></li>
+        <li><a href="#services">Voice Receptionists</a></li>
+        <li><a href="#services">Workflow Automation</a></li>
+        <li><a href="#services">Order Automation</a></li>
+        <li><a href="#services">Video Pipelines</a></li>
+        <li><a href="#services">DevOps</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="footer-col-label">Company</span>
+      <ul class="footer-col-links">
+        <li><a href="#workflow">How It Works</a></li>
+        <li><a href="#stack">Technology</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#cta">Book Consultation</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="footer-col-label">Contact</span>
+      <div class="footer-contact-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         <a href="mailto:info@curcible.com">info@curcible.com</a>
       </div>
+      <div class="footer-contact-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>curcible.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Curcible. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
     </div>
   </div>
 </footer>
 
 <script>
-  /* Nav scroll state */
   const nav = document.getElementById('nav');
-  const onScroll = () => {
-    nav.classList.toggle('--scrolled', window.scrollY > 20);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
 
-  /* Animated counters */
-  const counters = document.querySelectorAll('.metric-item__num');
+  const counters = document.querySelectorAll('.metric-item__num, .hero-stat__num');
+  const seen = new Set();
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
+      if (!entry.isIntersecting || seen.has(entry.target)) return;
+      seen.add(entry.target);
       const el = entry.target;
       const raw = el.textContent;
       const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
       const suffix = raw.replace(/[0-9.,]/g, '').trim();
-      const prefix = raw.match(/^[^0-9]*/)?.[0] || '';
-      let start = 0; const dur = 1600;
-      const t0 = performance.now();
+      const dur = 1400; const t0 = performance.now();
       const tick = (now) => {
         const p = Math.min((now - t0) / dur, 1);
         const eased = 1 - Math.pow(1 - p, 3);
@@ -1187,7 +1195,6 @@
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
-      observer.unobserve(el);
     });
   }, { threshold: 0.5 });
   counters.forEach(c => observer.observe(c));
