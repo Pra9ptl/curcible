@@ -577,7 +577,7 @@ footer .fnote em{font-family:var(--serif);font-style:italic;text-transform:none;
         body: payload.toString()
       });
       if(!res.ok) throw new Error('Bad response: ' + res.status);
-      showToast('Saved — Curcible has been notified.');
+      showToast('Saved to Curcible.');
     }catch(err){
       showToast('Could not save right now — check your connection and try again.');
     }
