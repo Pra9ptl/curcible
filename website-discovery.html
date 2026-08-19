@@ -158,6 +158,15 @@ footer .fnote em{font-family:var(--serif);font-style:italic;text-transform:none;
 </head>
 <body>
 
+<!-- Netlify Forms: static declaration so Netlify's build bot registers this
+     form. Hidden — never shown to visitors. Save posts to it via fetch(). -->
+<form name="website-discovery" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="website-discovery">
+  <input type="text" name="bot-field">
+  <input type="text" name="client">
+  <textarea name="details"></textarea>
+</form>
+
 <nav>
   <span class="wordmark">C<span class="p">ur</span>cible<span class="p">.</span></span>
   <div class="nav-actions">
@@ -543,26 +552,35 @@ footer .fnote em{font-family:var(--serif);font-style:italic;text-transform:none;
     return lines.join('\n');
   }
 
-  // Opens a pre-filled email to info@curcible.com with every answered field.
-  // Static page, no backend — this hands the compiled details to the
-  // visitor's own mail client rather than sending silently.
+  // Submits every answered field to Netlify Forms (see the hidden
+  // "website-discovery" form declared right after <body>). Netlify captures
+  // the submission server-side — turn on an email notification to
+  // info@curcible.com from the site's Netlify dashboard under
+  // Forms → Settings → Notifications → Email notification. Only works once
+  // this page is actually deployed on Netlify (fetch has no target on
+  // file:// or on a non-Netlify host).
   async function emailDetails(){
     var clientInput = document.querySelector('.meta .cell input');
     var client = (clientInput && clientInput.value.trim()) || 'New Submission';
-    var subject = 'Website Discovery — ' + client;
-    var body = collectFormData();
+    var details = collectFormData();
 
-    var copied = false;
+    var payload = new URLSearchParams();
+    payload.append('form-name', 'website-discovery');
+    payload.append('bot-field', '');
+    payload.append('client', client);
+    payload.append('details', details);
+
     try{
-      await navigator.clipboard.writeText(body);
-      copied = true;
-    }catch(e){ /* clipboard unavailable — mailto still proceeds */ }
-
-    window.location.href = 'mailto:info@curcible.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-
-    showToast(copied
-      ? 'Opening your mail app to info@curcible.com — full details also copied, paste over the body if anything looks cut off.'
-      : 'Opening your mail app with the entered details addressed to info@curcible.com.');
+      var res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: payload.toString()
+      });
+      if(!res.ok) throw new Error('Bad response: ' + res.status);
+      showToast('Saved — Curcible has been notified.');
+    }catch(err){
+      showToast('Could not save right now — check your connection and try again.');
+    }
   }
 </script>
 
