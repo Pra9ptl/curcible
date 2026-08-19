@@ -41,12 +41,6 @@ nav{
 .wordmark{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .wordmark .p{color:var(--plum)}
 .nav-actions{display:flex;align-items:center;gap:.55rem}
-.btn-nav-ghost{
-  font-family:var(--sans);font-size:.8rem;font-weight:500;color:var(--stone);
-  background:transparent;border:1px solid var(--border);border-radius:var(--radius);
-  padding:.55rem 1rem;cursor:pointer;transition:border-color .15s ease,color .15s ease;
-}
-.btn-nav-ghost:hover{border-color:var(--border-strong);color:var(--ink-mid)}
 .btn-nav-primary{
   font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--paper);
   background:var(--plum);border:1px solid var(--plum);border-radius:var(--radius);
@@ -141,7 +135,7 @@ footer .fnote em{font-family:var(--serif);font-style:italic;text-transform:none;
   .meta,.split{grid-template-columns:1fr}
   section{padding:2.6rem 0}
   .nav-actions{gap:.4rem}
-  .btn-nav-ghost,.btn-nav-primary{padding:.5rem .7rem;font-size:.72rem}
+  .btn-nav-primary{padding:.5rem .7rem;font-size:.72rem}
 }
 
 /* ---- Print ---- */
@@ -170,7 +164,6 @@ footer .fnote em{font-family:var(--serif);font-style:italic;text-transform:none;
 <nav>
   <span class="wordmark">C<span class="p">ur</span>cible<span class="p">.</span></span>
   <div class="nav-actions">
-    <button class="btn-nav-ghost" onclick="window.print()" type="button">Print PDF</button>
     <button class="btn-nav-primary" onclick="emailDetails()" type="button">Save</button>
   </div>
 </nav>
