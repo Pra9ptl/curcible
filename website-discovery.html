@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curcible — Website Discovery</title>
+<meta name="description" content="Curcible client discovery form — scope, priorities, and constraints captured before a line of design is drawn.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F9F7F8; --warm-paper:#FDFBFC; --parchment:#F2EEF0;
+  --ink:#1C1618; --ink-mid:#36262C; --stone:#847278; --ghost:#CCBEC2;
+  --plum:#6A4858; --plum-mid:#7D5569;
+  --plum-pale:rgba(106,72,88,0.07); --plum-pale2:rgba(106,72,88,0.13);
+  --border:rgba(28,22,24,0.10); --border-strong:rgba(28,22,24,0.22);
+  --rule:rgba(28,22,24,0.06);
+  --serif:'DM Serif Display',Georgia,serif;
+  --mono:'DM Mono',monospace;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --radius:3px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--plum-pale2)}
+
+/* ---- Nav ---- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3.5rem;border-bottom:1px solid var(--border);
+  background:rgba(249,247,248,0.72);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.wordmark{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.wordmark .p{color:var(--plum)}
+.nav-actions{display:flex;align-items:center;gap:.55rem}
+.btn-nav-ghost{
+  font-family:var(--sans);font-size:.8rem;font-weight:500;color:var(--stone);
+  background:transparent;border:1px solid var(--border);border-radius:var(--radius);
+  padding:.55rem 1rem;cursor:pointer;transition:border-color .15s ease,color .15s ease;
+}
+.btn-nav-ghost:hover{border-color:var(--border-strong);color:var(--ink-mid)}
+.btn-nav-primary{
+  font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--paper);
+  background:var(--plum);border:1px solid var(--plum);border-radius:var(--radius);
+  padding:.6rem 1.15rem;cursor:pointer;transition:background .18s ease,border-color .18s ease;
+}
+.btn-nav-primary:hover{background:var(--plum-mid);border-color:var(--plum-mid)}
+
+/* ---- Toast ---- */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translateX(-50%) translateY(10px);
+  background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.64rem;
+  text-transform:uppercase;letter-spacing:.08em;padding:.8rem 1.15rem;border-radius:var(--radius);
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:200;
+  max-width:min(92vw,440px);text-align:center;line-height:1.5;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---- Shell ---- */
+.doc{max-width:860px;margin:0 auto;padding:0 3.5rem}
+
+/* ---- Header ---- */
+header.head{background:var(--warm-paper);border-bottom:1px solid var(--border);padding-top:8rem;padding-bottom:4rem}
+.eyebrow{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.16em;color:var(--stone)}
+h1{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1.1;font-size:3rem;margin:.9rem 0 .5rem}
+.lede{color:var(--ink-mid);max-width:46ch;font-size:1.02rem}
+.head-tag{margin-top:1.6rem;font-family:var(--mono);font-size:.68rem;color:var(--stone)}
+.head-tag em{color:var(--plum);font-style:italic;font-family:var(--serif);font-size:.85rem}
+
+/* ---- Meta grid ---- */
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:2.4rem 0 0}
+.meta .cell{background:var(--paper);padding:1rem 1.1rem}
+.meta label{display:block;font-family:var(--mono);font-size:.58rem;text-transform:uppercase;letter-spacing:.16em;color:var(--stone);margin-bottom:.45rem}
+.meta input{width:100%;border:none;background:transparent;font-family:var(--sans);font-size:.95rem;color:var(--ink);padding:.1rem 0}
+.meta input:focus{outline:none}
+
+/* ---- Sections ---- */
+section{padding:3.4rem 0;border-bottom:1px solid var(--rule)}
+.sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:2rem}
+.sec-num{font-family:var(--mono);font-size:.7rem;color:var(--stone);letter-spacing:.1em}
+.sec-title{font-family:var(--serif);font-weight:400;font-size:1.6rem;letter-spacing:-.02em;line-height:1.15}
+.sec-note{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:var(--stone);margin-left:auto;align-self:center}
+
+.field{margin-bottom:1.7rem}
+.field:last-child{margin-bottom:0}
+.q{display:block;font-size:.98rem;color:var(--ink);margin-bottom:.7rem;font-weight:500}
+.q .hint{display:block;font-weight:400;font-size:.8rem;color:var(--stone);margin-top:.15rem}
+
+input[type=text],textarea,select{
+  width:100%;font-family:var(--sans);font-size:.95rem;color:var(--ink);
+  background:var(--warm-paper);border:1px solid var(--border);border-radius:var(--radius);
+  padding:.65rem .8rem;transition:border-color .16s ease;
+}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--plum)}
+textarea{resize:vertical;min-height:74px;line-height:1.6}
+select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%23847278' fill='none' stroke-width='1.3'/></svg>");
+  background-repeat:no-repeat;background-position:right .85rem center;padding-right:2rem}
+
+/* choice groups */
+.choices{display:flex;flex-wrap:wrap;gap:.5rem}
+.choices.stack{flex-direction:column;gap:.55rem}
+.opt{display:flex;align-items:center;gap:.55rem;font-size:.9rem;color:var(--ink-mid);
+  border:1px solid var(--border);border-radius:var(--radius);padding:.5rem .75rem;cursor:pointer;background:var(--paper)}
+.opt:hover{border-color:var(--border-strong)}
+.opt input{accent-color:var(--ink-mid);width:15px;height:15px;cursor:pointer;flex:none}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* studio internal */
+.studio{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:2.2rem;margin:3.4rem 0 0;border-bottom:none}
+.studio .sec-title{color:var(--paper)}
+.studio .sec-num,.studio .sec-note{color:var(--ghost)}
+.studio .q{color:var(--paper)}
+.studio .q .hint{color:var(--ghost)}
+.studio input[type=text],.studio textarea,.studio select{background:var(--ink-mid);border-color:rgba(255,255,255,.14);color:var(--paper)}
+.studio input[type=text]:focus,.studio textarea:focus,.studio select:focus{border-color:var(--plum-mid)}
+.studio .opt{background:var(--ink-mid);border-color:rgba(255,255,255,.14);color:var(--ghost)}
+.studio .opt input{accent-color:var(--ghost)}
+
+/* footer */
+footer{padding:3rem 0 4rem;text-align:center}
+footer .wordmark{font-size:1rem}
+footer .fnote{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:var(--stone);margin-top:.5rem}
+footer .fnote em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--plum);font-size:.8rem}
+
+/* ---- Responsive ---- */
+@media(max-width:680px){
+  nav{padding:.85rem 1.4rem}
+  .doc{padding:0 1.4rem}
+  header.head{padding-top:6.5rem}
+  h1{font-size:2.2rem}
+  .meta,.split{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+  .nav-actions{gap:.4rem}
+  .btn-nav-ghost,.btn-nav-primary{padding:.5rem .7rem;font-size:.72rem}
+}
+
+/* ---- Print ---- */
+@media print{
+  nav{position:static;background:none;backdrop-filter:none;border-bottom:1px solid var(--border)}
+  .nav-actions,.toast{display:none}
+  body{font-size:12px}
+  header.head{padding-top:2rem}
+  section,.studio{break-inside:avoid}
+  .opt:hover,input:focus,textarea:focus{border-color:var(--border)}
+  a[href]:after{content:""}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="wordmark">C<span class="p">ur</span>cible<span class="p">.</span></span>
+  <div class="nav-actions">
+    <button class="btn-nav-ghost" onclick="window.print()" type="button">Print PDF</button>
+    <button class="btn-nav-primary" onclick="emailDetails()" type="button">Save</button>
+  </div>
+</nav>
+
+<header class="head">
+  <div class="doc">
+    <div class="eyebrow">Client Discovery</div>
+    <h1>Website Discovery</h1>
+    <p class="lede">Scope, priorities, and constraints — captured before a line of design is drawn. Complete during the discovery call or send ahead.</p>
+    <div class="head-tag">Automation, <em>forged.</em></div>
+
+    <div class="meta">
+      <div class="cell"><label>Client / Business</label><input type="text" placeholder=""></div>
+      <div class="cell"><label>Primary Contact</label><input type="text" placeholder=""></div>
+      <div class="cell"><label>Email / Phone</label><input type="text" placeholder=""></div>
+      <div class="cell"><label>Current Website</label><input type="text" placeholder="url or none"></div>
+      <div class="cell"><label>Date</label><input type="text" placeholder=""></div>
+      <div class="cell"><label>Prepared By</label><input type="text" placeholder="Curcible"></div>
+    </div>
+  </div>
+</header>
+
+<main class="doc">
+
+  <!-- 01 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Goals &amp; Business</span>
+    </div>
+
+    <div class="field">
+      <span class="q">Primary goal for the site</span>
+      <div class="choices">
+        <label class="opt"><input type="radio" name="goal"> Sell rugs online</label>
+        <label class="opt"><input type="radio" name="goal"> Drive showroom visits</label>
+        <label class="opt"><input type="radio" name="goal"> Generate inquiries / quotes</label>
+        <label class="opt"><input type="radio" name="goal"> Establish credibility</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="q">Where do sales happen today?</span>
+      <div class="choices">
+        <label class="opt"><input type="checkbox"> Showroom</label>
+        <label class="opt"><input type="checkbox"> Phone</label>
+        <label class="opt"><input type="checkbox"> Existing website</label>
+        <label class="opt"><input type="checkbox"> Marketplaces (Amazon/Etsy)</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="q">What isn't working about the current setup?<span class="hint">Old site, no site, low inquiries, hard to update, etc.</span></span>
+      <textarea></textarea>
+    </div>
+
+    <div class="field">
+      <span class="q">Who is the target customer?<span class="hint">Homeowners, designers, trade/wholesale, region.</span></span>
+      <textarea></textarea>
+    </div>
+
+    <div class="field">
+      <span class="q">Competitor or reference sites they admire</span>
+      <textarea></textarea>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Scope &amp; Features</span>
+    </div>
+
+    <div class="field">
+      <span class="q">Site type<span class="hint">Single biggest driver of price and timeline.</span></span>
+      <div class="choices stack">
+        <label class="opt"><input type="radio" name="type"> Catalog only — showcase, no cart</label>
+        <label class="opt"><input type="radio" name="type"> Catalog + inquiry — browse then request/quote</label>
+        <label class="opt"><input type="radio" name="type"> Full e-commerce — buy online, checkout, payment</label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <span class="q">Approx. number of products (SKUs)</span>
+        <input type="text">
+      </div>
+      <div class="field">
+        <span class="q">Catalog growing over time?</span>
+        <select><option value="">Select</option><option>Yes — added regularly</option><option>Mostly static</option><option>Unsure</option></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="q">Filtering / browse needs</span>
+      <div class="choices">
+        <label class="opt"><input type="checkbox"> Size</label>
+        <label class="opt"><input type="checkbox"> Color</label>
+        <label class="opt"><input type="checkbox"> Material</label>
+        <label class="opt"><input type="checkbox"> Room / use</label>
+        <label class="opt"><input type="checkbox"> Style</label>
+        <label class="opt"><input type="checkbox"> Price</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="q">Features requested</span>
+      <div class="choices">
+        <label class="opt"><input type="checkbox"> Custom-rug / quote request</label>
+        <label class="opt"><input type="checkbox"> Appointment booking</label>
+        <label class="opt"><input type="checkbox"> Reviews / testimonials</label>
+        <label class="opt"><input type="checkbox"> Blog</label>
+        <label class="opt"><input type="checkbox"> Newsletter signup</label>
+        <label class="opt"><input type="checkbox"> Wishlist / favorites</label>
+        <label class="opt"><input type="checkbox"> Live chat</label>
+        <label class="opt"><input type="checkbox"> Multi-language</label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <span class="q">Client needs to edit content themselves?</span>
+        <select><option value="">Select</option><option>Yes — self-service CMS</option><option>No — Curcible maintains</option></select>
+      </div>
+      <div class="field">
+        <span class="q">Estimated pages / sections</span>
+        <input type="text">
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Content &amp; Assets</span>
+      <span class="sec-note">Biggest hidden cost</span>
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <span class="q">Product photography</span>
+        <select><option value="">Select</option><option>Have all, high quality</option><option>Have some / mixed quality</option><option>Need photography</option></select>
+      </div>
+      <div class="field">
+        <span class="q">Copywriting</span>
+        <select><option value="">Select</option><option>Client provides</option><option>Curcible writes</option><option>Mix</option></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="q">Existing brand assets</span>
+      <div class="choices">
+        <label class="opt"><input type="checkbox"> Logo</label>
+        <label class="opt"><input type="checkbox"> Color palette</label>
+        <label class="opt"><input type="checkbox"> Fonts</label>
+        <label class="opt"><input type="checkbox"> Brand guidelines</label>
+        <label class="opt"><input type="checkbox"> None — needs branding</label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <span class="q">Domain owned?</span>
+        <input type="text" placeholder="Yes / No — which registrar">
+      </div>
+      <div class="field">
+        <span class="q">Hosting in place?</span>
+        <input type="text" placeholder="Yes / No — where">
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">E-commerce</span>
+      <span class="sec-note">If selling online</span>
+    </div>
+
+    <div class="field">
+      <span class="q">Payment processing</span>
+      <div class="choices">
+        <label class="opt"><input type="checkbox"> Stripe</label>
+        <label class="opt"><input type="checkbox"> PayPal</label>
+        <label class="opt"><input type="checkbox"> Shopify Payments</label>
+        <label class="opt"><input type="checkbox"> Other / undecided</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="q">Shipping model<span class="hint">Rugs are heavy and oversized — this is rarely simple.</span></span>
+      <div class="choices">
+        <label class="opt"><input type="checkbox"> Flat rate</label>
+        <label class="opt"><input type="checkbox"> Calculated by weight/size</label>
+        <label class="opt"><input type="checkbox"> Freight / LTL</label>
+        <label class="opt"><input type="checkbox"> Local delivery</label>
+        <label class="opt"><input type="checkbox"> In-store pickup</label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <span class="q">Existing POS / inventory to integrate</span>
+        <input type="text" placeholder="System name or none">
+      </div>
+      <div class="field">
+        <span class="q">Regions / tax jurisdictions sold to</span>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="q">Returns policy &amp; handling</span>
+      <textarea></textarea>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">Commercial</span>
+    </div>
+
+    <div class="field">
+      <span class="q">Budget range<span class="hint">Ask directly — it anchors the entire scope conversation.</span></span>
+      <div class="choices">
+        <label class="opt"><input type="radio" name="budget"> Under $5k</label>
+        <label class="opt"><input type="radio" name="budget"> $5k–$10k</label>
+        <label class="opt"><input type="radio" name="budget"> $10k–$20k</label>
+        <label class="opt"><input type="radio" name="budget"> $20k+</label>
+        <label class="opt"><input type="radio" name="budget"> Unsure</label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <span class="q">Target launch date</span>
+        <input type="text">
+      </div>
+      <div class="field">
+        <span class="q">Decision maker / approver</span>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="q">Interested in ongoing maintenance / hosting retainer?</span>
+      <select><option value="">Select</option><option>Yes</option><option>No</option><option>Open to discussion</option></select>
+    </div>
+
+    <div class="field">
+      <span class="q">Anything else that matters</span>
+      <textarea></textarea>
+    </div>
+  </section>
+
+  <!-- Studio internal -->
+  <div class="studio">
+    <div class="sec-head">
+      <span class="sec-num">—</span>
+      <span class="sec-title">Studio Notes</span>
+      <span class="sec-note">Internal only</span>
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <span class="q">Scope tier</span>
+        <select><option value="">Select</option><option>Catalog + inquiry ($3k–6k)</option><option>Custom + lead capture ($6k–12k)</option><option>Full e-commerce ($10k–25k+)</option></select>
+      </div>
+      <div class="field">
+        <span class="q">Estimated range</span>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="q">Complexity flags</span>
+      <div class="choices">
+        <label class="opt"><input type="checkbox"> Photography needed</label>
+        <label class="opt"><input type="checkbox"> Freight shipping logic</label>
+        <label class="opt"><input type="checkbox"> POS/inventory integration</label>
+        <label class="opt"><input type="checkbox"> Large / growing SKU count</label>
+        <label class="opt"><input type="checkbox"> Multi-language</label>
+        <label class="opt"><input type="checkbox"> No existing branding</label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <span class="q">Deposit terms</span>
+        <input type="text" placeholder="50% upfront">
+      </div>
+      <div class="field">
+        <span class="q">Retainer pitched</span>
+        <input type="text" placeholder="$/mo">
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="q">Notes / next step</span>
+      <textarea></textarea>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span class="wordmark">C<span style="color:var(--plum)">ur</span>cible<span style="color:var(--plum)">.</span></span>
+  <div class="fnote">Automation, <em>forged.</em></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._hideTimer);
+    t._hideTimer = setTimeout(function(){ t.classList.remove('show'); }, 5000);
+  }
+
+  // Walks the document, pairing each question label with its answer(s).
+  function collectFormData(){
+    var lines = [];
+
+    document.querySelectorAll('.meta .cell').forEach(function(cell){
+      var label = cell.querySelector('label').textContent.trim();
+      var val = cell.querySelector('input').value.trim();
+      lines.push(label + ': ' + (val || '—'));
+    });
+    lines.push('');
+
+    document.querySelectorAll('main.doc > section, main.doc > .studio').forEach(function(group){
+      var titleEl = group.querySelector('.sec-title');
+      if(!titleEl) return;
+      var numEl = group.querySelector('.sec-num');
+      var num = numEl ? numEl.textContent.trim() : '';
+      var heading = (num && num !== '—' ? num + ' — ' : '') + titleEl.textContent.trim();
+      lines.push('— ' + heading.toUpperCase() + ' —');
+
+      group.querySelectorAll('.field').forEach(function(field){
+        var qEl = field.querySelector('.q');
+        if(!qEl) return;
+        var qText = '';
+        qEl.childNodes.forEach(function(node){
+          if(node.nodeType === 3) qText += node.textContent;
+        });
+        qText = qText.trim();
+
+        var answer = '';
+        var radios = field.querySelectorAll('input[type=radio]:checked');
+        var checks = field.querySelectorAll('input[type=checkbox]:checked');
+        var textInput = field.querySelector(':scope > input[type=text]');
+        var textarea = field.querySelector(':scope > textarea');
+        var select = field.querySelector(':scope > select');
+
+        if(radios.length){
+          answer = Array.prototype.map.call(radios, function(r){ return r.closest('.opt').textContent.trim(); }).join(', ');
+        } else if(checks.length){
+          answer = Array.prototype.map.call(checks, function(c){ return c.closest('.opt').textContent.trim(); }).join(', ');
+        } else if(textInput){
+          answer = textInput.value.trim();
+        } else if(textarea){
+          answer = textarea.value.trim();
+        } else if(select){
+          answer = select.value.trim();
+        }
+
+        lines.push(qText + ': ' + (answer || '—'));
+      });
+      lines.push('');
+    });
+
+    return lines.join('\n');
+  }
+
+  // Opens a pre-filled email to info@curcible.com with every answered field.
+  // Static page, no backend — this hands the compiled details to the
+  // visitor's own mail client rather than sending silently.
+  async function emailDetails(){
+    var clientInput = document.querySelector('.meta .cell input');
+    var client = (clientInput && clientInput.value.trim()) || 'New Submission';
+    var subject = 'Website Discovery — ' + client;
+    var body = collectFormData();
+
+    var copied = false;
+    try{
+      await navigator.clipboard.writeText(body);
+      copied = true;
+    }catch(e){ /* clipboard unavailable — mailto still proceeds */ }
+
+    window.location.href = 'mailto:info@curcible.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+    showToast(copied
+      ? 'Opening your mail app to info@curcible.com — full details also copied, paste over the body if anything looks cut off.'
+      : 'Opening your mail app with the entered details addressed to info@curcible.com.');
+  }
+</script>
+
+</body>
+</html>
