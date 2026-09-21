@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curcible — Privacy Policy</title>
+<meta name="description" content="How Curcible handles information: this website, contacting us, the client discovery form, and our use of YouTube API Services.">
+<link rel="canonical" href="https://curcible.com/privacy">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F9F7F8; --warm-paper:#FDFBFC; --parchment:#F2EEF0;
+  --ink:#1C1618; --ink-mid:#36262C; --stone:#847278; --ghost:#CCBEC2;
+  --plum:#6A4858; --plum-mid:#7D5569;
+  --plum-pale:rgba(106,72,88,0.07); --plum-pale2:rgba(106,72,88,0.13);
+  --border:rgba(28,22,24,0.10); --border-strong:rgba(28,22,24,0.22);
+  --rule:rgba(28,22,24,0.06);
+  --serif:'DM Serif Display',Georgia,serif;
+  --mono:'DM Mono',monospace;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --radius:3px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);background:var(--paper);color:var(--ink);
+  line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--plum-pale2)}
+a{color:var(--plum);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--plum-mid)}
+
+/* ---- Nav ---- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3.5rem;border-bottom:1px solid var(--border);
+  background:rgba(249,247,248,0.72);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.wordmark{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.wordmark .p{color:var(--plum)}
+.nav-link{font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-mid);text-decoration:none}
+.nav-link:hover{color:var(--plum)}
+
+/* ---- Shell ---- */
+.doc{max-width:860px;margin:0 auto;padding:0 3.5rem}
+
+/* ---- Header ---- */
+header.head{background:var(--warm-paper);border-bottom:1px solid var(--border);padding-top:8rem;padding-bottom:4rem}
+.eyebrow{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.16em;color:var(--stone)}
+h1{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1.1;font-size:3rem;margin:.9rem 0 .5rem}
+.lede{color:var(--ink-mid);max-width:46ch;font-size:1.02rem}
+.head-tag{margin-top:1.6rem;font-family:var(--mono);font-size:.68rem;color:var(--stone)}
+
+/* ---- Sections ---- */
+section{padding:3rem 0;border-bottom:1px solid var(--rule)}
+.sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.3rem}
+.sec-num{font-family:var(--mono);font-size:.7rem;color:var(--stone);letter-spacing:.1em}
+h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;letter-spacing:-.02em;line-height:1.15}
+.body p{color:var(--ink-mid);max-width:68ch;margin-bottom:1rem}
+.body p:last-child{margin-bottom:0}
+.body ul{list-style:none;max-width:68ch;margin:0 0 1rem}
+.body li{position:relative;padding-left:1.4rem;margin-bottom:.7rem;color:var(--ink-mid)}
+.body li::before{content:"";position:absolute;left:0;top:.78em;width:.7rem;height:1px;background:var(--stone)}
+.body strong{color:var(--ink);font-weight:500}
+.contact{margin-top:1.4rem;padding:1.1rem 1.3rem;background:var(--parchment);border:1px solid var(--border);border-radius:var(--radius);max-width:68ch;color:var(--ink)}
+
+/* ---- Footer ---- */
+footer{padding:3rem 0 4rem;text-align:center}
+footer .wordmark{font-size:1rem}
+footer .fnote{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:var(--stone);margin-top:.5rem}
+footer .fnote em{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--plum);font-size:.8rem}
+
+/* ---- Responsive ---- */
+@media(max-width:680px){
+  nav{padding:.85rem 1.4rem}
+  .doc{padding:0 1.4rem}
+  header.head{padding-top:6.5rem}
+  h1{font-size:2.2rem}
+  section{padding:2.4rem 0}
+}
+@media print{
+  nav{position:static;background:none;backdrop-filter:none}
+  body{font-size:12px}
+  header.head{padding-top:2rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="wordmark" href="/">C<span class="p">ur</span>cible<span class="p">.</span></a>
+  <a class="nav-link" href="/">Back to curcible.com</a>
+</nav>
+
+<header class="head">
+  <div class="doc">
+    <div class="eyebrow">Legal</div>
+    <h1>Privacy Policy</h1>
+    <p class="lede">What we collect, why we collect it, and how to ask us to delete it. Written in plain language.</p>
+    <div class="head-tag">Last updated 20 September 2026</div>
+  </div>
+</header>
+
+<main class="doc">
+
+  <section id="who">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Who we are</h2></div>
+    <div class="body">
+      <p>Curcible is an AI automation studio. In this policy, &ldquo;we&rdquo; and &ldquo;Curcible&rdquo; mean the studio that runs curcible.com.</p>
+      <div class="contact">Questions about this policy or your information: <a href="mailto:info@curcible.com">info@curcible.com</a></div>
+    </div>
+  </section>
+
+  <section id="website">
+    <div class="sec-head"><span class="sec-num">02</span><h2>This website</h2></div>
+    <div class="body">
+      <p>curcible.com is a static marketing site. It has no accounts and no sign-in. The site itself does not set cookies and does not use analytics or advertising tools.</p>
+      <p>Two outside services are involved when you visit:</p>
+      <ul>
+        <li><strong>Netlify</strong> hosts the site. Like any host, it processes standard server logs, such as your IP address, browser type and the pages requested, to deliver the site and keep it secure. See <a href="https://www.netlify.com/privacy/" rel="noopener">Netlify&rsquo;s privacy policy</a>.</li>
+        <li><strong>Google Fonts</strong> supplies our typefaces. Your browser requests them from Google, which receives your IP address. See <a href="https://policies.google.com/privacy" rel="noopener">Google&rsquo;s privacy policy</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><span class="sec-num">03</span><h2>When you contact us</h2></div>
+    <div class="body">
+      <p>If you email us, we receive your email address and whatever you choose to write. We use it to reply and to keep a record of the conversation.</p>
+    </div>
+  </section>
+
+  <section id="discovery">
+    <div class="sec-head"><span class="sec-num">04</span><h2>The client discovery form</h2></div>
+    <div class="body">
+      <p>If we send you our website discovery form, the answers you choose to submit, such as your business name, goals, budget and preferences, are delivered to Curcible through Netlify Forms. We use them only to scope and deliver your project. Netlify stores the submission for us, and we can delete it on request.</p>
+      <p>Please do not put passwords, payment details or other sensitive personal information into the form.</p>
+    </div>
+  </section>
+
+  <section id="youtube">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Curcible Studio and YouTube</h2></div>
+    <div class="body">
+      <p>Curcible Studio is our own production tool. It uploads the videos Curcible makes to Curcible&rsquo;s own YouTube channel, using YouTube API Services.</p>
+      <ul>
+        <li>It signs in through Google with a single permission: to upload videos to our channel. It does not read data about other people, viewers or other YouTube accounts.</li>
+        <li>The sign-in token is stored on Curcible&rsquo;s own computer. We do not share it, sell it, or use information received from Google for advertising.</li>
+        <li>Curcible Studio is used only by Curcible to publish Curcible&rsquo;s own channel. It is not offered to the public and holds no information about anyone else.</li>
+        <li>Our use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>.</li>
+      </ul>
+      <p>By using YouTube API Services, we are bound by the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>, and Google handles information under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. Access can be revoked at any time in your Google account at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</p>
+    </div>
+  </section>
+
+  <section id="use">
+    <div class="sec-head"><span class="sec-num">06</span><h2>How we use and share information</h2></div>
+    <div class="body">
+      <p>We use information only for the purposes described above. We do not sell personal information and we do not use it for advertising. We share it only with the providers that run the tools named in this policy, and where the law requires it.</p>
+    </div>
+  </section>
+
+  <section id="keep">
+    <div class="sec-head"><span class="sec-num">07</span><h2>How long we keep it</h2></div>
+    <div class="body">
+      <p>We keep emails and form answers for as long as we work with you and for as long as we need them for our records, then we delete them. You can ask us to delete yours sooner.</p>
+    </div>
+  </section>
+
+  <section id="choices">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Your choices</h2></div>
+    <div class="body">
+      <p>You can ask what we hold about you, ask us to correct it, or ask us to delete it, by emailing <a href="mailto:info@curcible.com">info@curcible.com</a>. Depending on where you live, the law may give you further rights, and we will respect them.</p>
+    </div>
+  </section>
+
+  <section id="children">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Children</h2></div>
+    <div class="body">
+      <p>Our work is for businesses. We do not knowingly collect personal information from children.</p>
+    </div>
+  </section>
+
+  <section id="changes" style="border-bottom:none">
+    <div class="sec-head"><span class="sec-num">10</span><h2>Changes to this policy</h2></div>
+    <div class="body">
+      <p>If our practices change, we will update this page and the date at the top.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <a class="wordmark" href="/">C<span style="color:var(--plum)">ur</span>cible<span style="color:var(--plum)">.</span></a>
+  <div class="fnote">Automation, <em>forged.</em></div>
+</footer>
+
+</body>
+</html>
