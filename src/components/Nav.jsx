@@ -15,10 +15,7 @@ export default function Nav({ links, actions }) {
   return (
     <nav className={`site-nav${scrolled ? ' scrolled' : ''}`}>
       <Link to="/" className="site-nav__brand">
-        <img src="/assets/curcible-mark-ink.svg" alt="" aria-hidden="true" />
-        <span className="site-nav__wordmark">
-          C<span className="accent">ur</span>cible<span className="accent">.</span>
-        </span>
+        <img src="/assets/curcible-lockup-horizontal-ink.svg" alt="Curcible" />
       </Link>
 
       {links && links.length > 0 && (

@@ -5,7 +5,7 @@ export function SimpleFooter() {
   return (
     <footer className="site-footer--simple">
       <Link className="site-footer__wordmark" to="/">
-        C<span className="accent">ur</span>cible<span className="accent">.</span>
+        <img src="/assets/curcible-lockup-horizontal-ink.svg" alt="Curcible" />
       </Link>
       <div className="site-footer__fnote">
         Automation, <em>forged.</em>
@@ -19,9 +19,9 @@ export function FullFooter({ onBookConsultation }) {
     <footer className="site-footer--full">
       <div className="site-footer__inner">
         <div>
-          <span className="site-footer__brand">
-            C<span className="accent">ur</span>cible<span className="accent">.</span>
-          </span>
+          <Link className="site-footer__brand" to="/">
+            <img src="/assets/curcible-lockup-horizontal-reversed.svg" alt="Curcible" />
+          </Link>
           <p className="site-footer__tagline">AI Automation Studio</p>
         </div>
         <div>
