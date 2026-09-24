@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Nav from '../components/Nav.jsx';
 import { FullFooter } from '../components/Footer.jsx';
 import ConsultationModal from '../components/ConsultationModal.jsx';
+import RunHistoryCard from '../components/RunHistoryCard.jsx';
 import './Home.css';
 
 const NAV_LINKS = [
@@ -20,7 +21,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const counters = rootRef.current.querySelectorAll('.metric-item__num, .hero-stat__num');
+    const counters = rootRef.current.querySelectorAll('.metric-item__num');
     const seen = new Set();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -61,35 +62,27 @@ export default function Home() {
         }
       />
 
-      {/* HERO */}
-      <section id="hero">
-        <div className="hero-bg-text" aria-hidden="true">C<span style={{ color: 'rgba(106,72,88,0.06)' }}>ur</span>cible</div>
-        <div className="hero-badge">AI Automation Studio</div>
-        <h1 className="hero-title">C<span className="plum-accent">ur</span>cible<span className="plum-accent">.</span></h1>
-        <p className="hero-desc">We build AI-powered automation systems that give small businesses the operational leverage of enterprises.</p>
-        <div className="hero-actions">
-          <button type="button" className="btn-primary" onClick={() => setConsultationOpen(true)}>
-            Book a Consultation
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
-          <a href="#services" className="btn-ghost">Explore Services</a>
-        </div>
-        <div className="hero-stats">
-          <div className="hero-stat">
-            <div className="hero-stat__num">12,000+</div>
-            <div className="hero-stat__label">Hours Automated</div>
+      {/* HERO — "Hero C · Ledger" */}
+      <section id="hero" className="hero-ledger">
+        <div className="hero-ledger__grid">
+          <div className="hero-ledger__copy">
+            <div className="hero-ledger__eyebrow">AI Automation Studio</div>
+            <h1 className="hero-ledger__title">Automation for small businesses, with <span className="plum-accent">every step on the record.</span></h1>
+            <p className="hero-ledger__desc">For clinics, salons, restaurants, trades and agencies. Calls answered, bookings made, CRM updated, and every action logged where you can see it.</p>
+            <div className="hero-ledger__actions">
+              <button type="button" className="btn-primary" onClick={() => setConsultationOpen(true)}>
+                Book a Consultation
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <a href="#services" className="btn-ghost">Explore Services</a>
+            </div>
+            <div className="hero-ledger__proof">
+              <div className="hero-ledger__proof-num">26 → 3<span>hrs/wk</span></div>
+              <div className="hero-ledger__proof-caption">Average admin time reclaimed — scheduling, follow-ups, and reporting.</div>
+            </div>
           </div>
-          <div className="hero-stat">
-            <div className="hero-stat__num">340+</div>
-            <div className="hero-stat__label">Workflows Deployed</div>
-          </div>
-          <div className="hero-stat">
-            <div className="hero-stat__num">98.4%</div>
-            <div className="hero-stat__label">System Uptime</div>
-          </div>
-          <div className="hero-stat">
-            <div className="hero-stat__num">68%</div>
-            <div className="hero-stat__label">Avg. Cost Reduction</div>
+          <div className="hero-ledger__card-wrap">
+            <RunHistoryCard />
           </div>
         </div>
       </section>
