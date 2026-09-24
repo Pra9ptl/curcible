@@ -14,7 +14,7 @@ export function SimpleFooter() {
   );
 }
 
-export function FullFooter() {
+export function FullFooter({ onBookConsultation }) {
   return (
     <footer className="site-footer--full">
       <div className="site-footer__inner">
@@ -41,7 +41,7 @@ export function FullFooter() {
             <li><a href="/#workflow">How It Works</a></li>
             <li><a href="/#stack">Technology</a></li>
             <li><a href="/#process">Process</a></li>
-            <li><a href="/#cta">Book Consultation</a></li>
+            <li><button type="button" onClick={onBookConsultation}>Book Consultation</button></li>
           </ul>
         </div>
         <div>

@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Nav from '../components/Nav.jsx';
 import { FullFooter } from '../components/Footer.jsx';
+import ConsultationModal from '../components/ConsultationModal.jsx';
 import './Home.css';
 
 const NAV_LINKS = [
@@ -12,6 +13,7 @@ const NAV_LINKS = [
 
 export default function Home() {
   const rootRef = useRef(null);
+  const [consultationOpen, setConsultationOpen] = useState(false);
 
   useEffect(() => {
     document.title = 'Curcible — AI Automation Studio';
@@ -54,7 +56,7 @@ export default function Home() {
         actions={
           <>
             <a href="mailto:info@curcible.com" className="btn-nav-ghost">Contact</a>
-            <a href="#cta" className="btn-nav-primary">Book Consultation</a>
+            <button type="button" className="btn-nav-primary" onClick={() => setConsultationOpen(true)}>Book Consultation</button>
           </>
         }
       />
@@ -66,10 +68,10 @@ export default function Home() {
         <h1 className="hero-title">C<span className="plum-accent">ur</span>cible<span className="plum-accent">.</span></h1>
         <p className="hero-desc">We build AI-powered automation systems that give small businesses the operational leverage of enterprises.</p>
         <div className="hero-actions">
-          <a href="#cta" className="btn-primary">
+          <button type="button" className="btn-primary" onClick={() => setConsultationOpen(true)}>
             Book a Consultation
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
+          </button>
           <a href="#services" className="btn-ghost">Explore Services</a>
         </div>
         <div className="hero-stats">
@@ -531,16 +533,18 @@ export default function Home() {
           <h2 className="cta-title">Build your <em>AI operating layer.</em></h2>
           <p className="cta-desc">Transform your workflows into intelligent autonomous systems.<br />Start with a free consultation — no commitment required.</p>
           <div className="cta-actions">
-            <a href="mailto:info@curcible.com" className="btn-primary-inv">
+            <button type="button" className="btn-primary-inv" onClick={() => setConsultationOpen(true)}>
               Schedule Consultation
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
+            </button>
             <a href="#services" className="btn-ghost-inv">View Services</a>
           </div>
         </div>
       </section>
 
-      <FullFooter />
+      <FullFooter onBookConsultation={() => setConsultationOpen(true)} />
+
+      <ConsultationModal open={consultationOpen} onClose={() => setConsultationOpen(false)} />
     </div>
   );
 }
