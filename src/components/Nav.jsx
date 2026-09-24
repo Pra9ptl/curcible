@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Wordmark from './Wordmark.jsx';
 import './Nav.css';
 
 export default function Nav({ links, actions }) {
@@ -15,7 +16,7 @@ export default function Nav({ links, actions }) {
   return (
     <nav className={`site-nav${scrolled ? ' scrolled' : ''}`}>
       <Link to="/" className="site-nav__brand">
-        <img src="/assets/curcible-lockup-horizontal-ink.svg" alt="Curcible" />
+        <Wordmark variant="ink" size="md" />
       </Link>
 
       {links && links.length > 0 && (

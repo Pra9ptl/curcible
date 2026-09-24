@@ -1,0 +1,39 @@
+/* Shared brand mark — icon + text wordmark, used anywhere the full
+ * horizontal lockup (which bakes in the "Automation, forged." tagline)
+ * would be too small to read, e.g. Nav and both footers. */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+}
+.wordmark__icon { display: block; width: auto; }
+.wordmark__text {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--color-ink);
+}
+.wordmark--reversed .wordmark__text { color: var(--color-paper); }
+.wordmark__accent { color: var(--color-plum); }
+.wordmark--reversed .wordmark__accent { color: var(--color-plum-mid); }
+
+.wordmark--sm { gap: 7px; }
+.wordmark--sm .wordmark__icon { height: 20px; }
+.wordmark--sm .wordmark__text { font-size: 16px; }
+
+.wordmark--md { gap: 9px; }
+.wordmark--md .wordmark__icon { height: 26px; }
+.wordmark--md .wordmark__text { font-size: 21px; }
+
+.wordmark--lg { gap: 11px; }
+.wordmark--lg .wordmark__icon { height: 32px; }
+.wordmark--lg .wordmark__text { font-size: 26px; }
+
+@media (max-width: 640px) {
+  .wordmark--md { gap: 7px; }
+  .wordmark--md .wordmark__icon { height: 22px; }
+  .wordmark--md .wordmark__text { font-size: 18px; }
+
+  .wordmark--lg { gap: 8px; }
+  .wordmark--lg .wordmark__icon { height: 26px; }
+  .wordmark--lg .wordmark__text { font-size: 20px; }
+}

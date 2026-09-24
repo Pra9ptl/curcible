@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
+import Wordmark from './Wordmark.jsx';
 import './Footer.css';
 
 export function SimpleFooter() {
   return (
     <footer className="site-footer--simple">
       <Link className="site-footer__wordmark" to="/">
-        <img src="/assets/curcible-lockup-horizontal-ink.svg" alt="Curcible" />
+        <Wordmark variant="ink" size="sm" />
       </Link>
       <div className="site-footer__fnote">
         Automation, <em>forged.</em>
@@ -20,7 +21,7 @@ export function FullFooter({ onBookConsultation }) {
       <div className="site-footer__inner">
         <div>
           <Link className="site-footer__brand" to="/">
-            <img src="/assets/curcible-lockup-horizontal-reversed.svg" alt="Curcible" />
+            <Wordmark variant="reversed" size="lg" />
           </Link>
           <p className="site-footer__tagline">AI Automation Studio</p>
         </div>
