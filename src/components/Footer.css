@@ -3,7 +3,7 @@
   padding: 3rem 0 4rem;
   text-align: center;
 }
-.site-footer--simple .site-footer__wordmark { display: inline-flex; }
+.site-footer--simple .site-footer__wordmark { display: inline-flex; text-decoration: none; }
 .site-footer__fnote {
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -36,7 +36,7 @@
   padding-bottom: 2.5rem;
   border-bottom: 1px solid rgba(242, 238, 240, 0.08);
 }
-.site-footer__brand { display: inline-flex; margin-bottom: 0.75rem; }
+.site-footer__brand { display: inline-flex; margin-bottom: 0.75rem; text-decoration: none; }
 .site-footer__tagline {
   font-family: var(--font-mono);
   font-size: 10.5px;
