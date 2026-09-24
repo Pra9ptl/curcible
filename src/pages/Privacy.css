@@ -1,0 +1,20 @@
+@import '../styles/doc.css';
+
+.privacy-page .body p { color: var(--color-ink-soft); max-width: 68ch; margin-bottom: 1rem; }
+.privacy-page .body p:last-child { margin-bottom: 0; }
+.privacy-page .body ul { list-style: none; max-width: 68ch; margin: 0 0 1rem; }
+.privacy-page .body li { position: relative; padding-left: 1.4rem; margin-bottom: 0.7rem; color: var(--color-ink-soft); }
+.privacy-page .body li::before {
+  content: ''; position: absolute; left: 0; top: 0.78em;
+  width: 0.7rem; height: 1px; background: var(--color-muted);
+}
+.privacy-page .body strong { color: var(--color-ink); font-weight: 500; }
+.privacy-page .contact {
+  margin-top: 1.4rem; padding: 1.1rem 1.3rem;
+  background: var(--color-parchment); border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm); max-width: 68ch; color: var(--color-ink);
+}
+
+@media print {
+  .privacy-page { font-size: 12px; }
+}

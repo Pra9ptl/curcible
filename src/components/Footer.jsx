@@ -1,0 +1,68 @@
+import { Link } from 'react-router-dom';
+import './Footer.css';
+
+export function SimpleFooter() {
+  return (
+    <footer className="site-footer--simple">
+      <Link className="site-footer__wordmark" to="/">
+        C<span className="accent">ur</span>cible<span className="accent">.</span>
+      </Link>
+      <div className="site-footer__fnote">
+        Automation, <em>forged.</em>
+      </div>
+    </footer>
+  );
+}
+
+export function FullFooter() {
+  return (
+    <footer className="site-footer--full">
+      <div className="site-footer__inner">
+        <div>
+          <span className="site-footer__brand">
+            C<span className="accent">ur</span>cible<span className="accent">.</span>
+          </span>
+          <p className="site-footer__tagline">AI Automation Studio</p>
+        </div>
+        <div>
+          <span className="site-footer__col-label">Services</span>
+          <ul className="site-footer__col-links">
+            <li><a href="/#services">AI Scheduling</a></li>
+            <li><a href="/#services">Voice Receptionists</a></li>
+            <li><a href="/#services">Workflow Automation</a></li>
+            <li><a href="/#services">Order Automation</a></li>
+            <li><a href="/#services">Video Pipelines</a></li>
+            <li><a href="/#services">DevOps</a></li>
+          </ul>
+        </div>
+        <div>
+          <span className="site-footer__col-label">Company</span>
+          <ul className="site-footer__col-links">
+            <li><a href="/#workflow">How It Works</a></li>
+            <li><a href="/#stack">Technology</a></li>
+            <li><a href="/#process">Process</a></li>
+            <li><a href="/#cta">Book Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <span className="site-footer__col-label">Contact</span>
+          <div className="site-footer__contact-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:info@curcible.com">info@curcible.com</a>
+          </div>
+          <div className="site-footer__contact-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>curcible.com</span>
+          </div>
+        </div>
+      </div>
+      <div className="site-footer__bottom">
+        <span className="site-footer__copy">© 2025 Curcible. All rights reserved.</span>
+        <div className="site-footer__bottom-links">
+          <Link to="/privacy">Privacy Policy</Link>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
