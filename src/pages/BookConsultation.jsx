@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import Nav from '../components/Nav.jsx';
-import { SimpleFooter } from '../components/Footer.jsx';
 import './BookConsultation.css';
 
 const CALENDLY_URL = 'https://calendly.com/curcible/30min';
@@ -31,30 +30,18 @@ export default function BookConsultation() {
   }, []);
 
   return (
-    <div className="doc-page consultation-page">
+    <div className="consultation-page">
       <Nav actions={<a className="site-nav__text-link" href="/">Back to curcible.com</a>} />
 
-      <header className="head">
-        <div className="doc">
-          <div className="eyebrow">Start Today</div>
-          <h1>Book a Consultation</h1>
-          <p className="lede">Pick a time that works — we&rsquo;ll talk through what you want to automate and whether it&rsquo;s a fit. No commitment required.</p>
-        </div>
-      </header>
-
-      <div className="calendly-wrap">
-        <div className="calendly-frame">
-          {scriptError ? (
-            <div className="calendly-fallback">
-              Couldn&rsquo;t load the scheduler. <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Open it directly on Calendly →</a>
-            </div>
-          ) : (
-            <div className="calendly-inline-widget" data-url={EMBED_URL} style={{ minWidth: 320, height: 700 }} />
-          )}
-        </div>
+      <div className="calendly-fullscreen">
+        {scriptError ? (
+          <div className="calendly-fallback">
+            Couldn&rsquo;t load the scheduler. <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">Open it directly on Calendly →</a>
+          </div>
+        ) : (
+          <div className="calendly-inline-widget" data-url={EMBED_URL} style={{ width: '100%', height: '100%' }} />
+        )}
       </div>
-
-      <SimpleFooter />
     </div>
   );
 }
