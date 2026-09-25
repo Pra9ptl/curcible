@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import { FullFooter } from '../components/Footer.jsx';
-import ConsultationModal from '../components/ConsultationModal.jsx';
 import RunHistoryCard from '../components/RunHistoryCard.jsx';
 import './Home.css';
 
@@ -14,7 +14,6 @@ const NAV_LINKS = [
 
 export default function Home() {
   const rootRef = useRef(null);
-  const [consultationOpen, setConsultationOpen] = useState(false);
 
   useEffect(() => {
     document.title = 'Curcible — AI Automation Studio';
@@ -57,7 +56,7 @@ export default function Home() {
         actions={
           <>
             <a href="mailto:info@curcible.com" className="btn-nav-ghost">Contact</a>
-            <button type="button" className="btn-nav-primary" onClick={() => setConsultationOpen(true)}>Book Consultation</button>
+            <Link to="/book-a-consultation" className="btn-nav-primary">Book Consultation</Link>
           </>
         }
       />
@@ -70,10 +69,10 @@ export default function Home() {
             <h1 className="hero-ledger__title">Automation for small businesses, with <span className="plum-accent">every step on the record.</span></h1>
             <p className="hero-ledger__desc">For clinics, salons, restaurants, trades and agencies. Calls answered, bookings made, CRM updated, and every action logged where you can see it.</p>
             <div className="hero-ledger__actions">
-              <button type="button" className="btn-primary" onClick={() => setConsultationOpen(true)}>
+              <Link to="/book-a-consultation" className="btn-primary">
                 Book a Consultation
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </button>
+              </Link>
               <a href="#services" className="btn-ghost">Explore Services</a>
             </div>
             <div className="hero-ledger__proof">
@@ -526,18 +525,16 @@ export default function Home() {
           <h2 className="cta-title">Build your <em>AI operating layer.</em></h2>
           <p className="cta-desc">Transform your workflows into intelligent autonomous systems.<br />Start with a free consultation — no commitment required.</p>
           <div className="cta-actions">
-            <button type="button" className="btn-primary-inv" onClick={() => setConsultationOpen(true)}>
+            <Link to="/book-a-consultation" className="btn-primary-inv">
               Schedule Consultation
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
+            </Link>
             <a href="#services" className="btn-ghost-inv">View Services</a>
           </div>
         </div>
       </section>
 
-      <FullFooter onBookConsultation={() => setConsultationOpen(true)} />
-
-      <ConsultationModal open={consultationOpen} onClose={() => setConsultationOpen(false)} />
+      <FullFooter />
     </div>
   );
 }

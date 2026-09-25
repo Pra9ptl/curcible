@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import Home from './pages/Home.jsx';
 import WebsiteDiscovery from './pages/WebsiteDiscovery.jsx';
+import BookConsultation from './pages/BookConsultation.jsx';
 import Privacy from './pages/Privacy.jsx';
 import BrandGuidelines from './pages/BrandGuidelines.jsx';
 
@@ -21,6 +22,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/website-discovery" element={<WebsiteDiscovery />} />
+        <Route path="/book-a-consultation" element={<BookConsultation />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/brand-guidelines" element={<BrandGuidelines />} />
         <Route path="*" element={<NotFound />} />
