@@ -1,0 +1,94 @@
+import { useState } from 'react';
+import './InquirySection.css';
+
+const initialForm = { name: '', business: '', email: '', phone: '', message: '' };
+
+// Netlify Forms: posts to the hidden "inquiry" form declared as static
+// markup in index.html. That stub is what lets Netlify's build bot
+// register the form; this component just submits to it.
+export default function InquirySection() {
+  const [form, setForm] = useState(initialForm);
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setForm((f) => ({ ...f, [name]: value }));
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setStatus('sending');
+
+    const payload = new URLSearchParams();
+    payload.append('form-name', 'inquiry');
+    payload.append('bot-field', '');
+    payload.append('name', form.name);
+    payload.append('business', form.business);
+    payload.append('email', form.email);
+    payload.append('phone', form.phone);
+    payload.append('message', form.message);
+
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: payload.toString(),
+      });
+      if (!res.ok) throw new Error(`Bad response: ${res.status}`);
+      setStatus('success');
+      setForm(initialForm);
+    } catch (err) {
+      setStatus('error');
+    }
+  }
+
+  return (
+    <section id="contact" className="tinted">
+      <div className="section-inner">
+        <p className="section-label">07 — Get in Touch</p>
+        <h2 className="page-title">We read every message ourselves.</h2>
+        <p className="page-desc inquiry__desc">Tell us what you&rsquo;re trying to automate. We reply from info@curcible.com, usually within one business day.</p>
+
+        {status === 'success' ? (
+          <div className="inquiry__status">Thanks — your message is on its way. We reply within one business day.</div>
+        ) : (
+          <form onSubmit={handleSubmit}>
+            <div className="inquiry__field">
+              <label htmlFor="inquiry-name">Name</label>
+              <input id="inquiry-name" name="name" type="text" required value={form.name} onChange={handleChange} />
+            </div>
+
+            <div className="inquiry__split">
+              <div className="inquiry__field">
+                <label htmlFor="inquiry-business">Business Name</label>
+                <input id="inquiry-business" name="business" type="text" required value={form.business} onChange={handleChange} />
+              </div>
+              <div className="inquiry__field">
+                <label htmlFor="inquiry-phone">Phone</label>
+                <input id="inquiry-phone" name="phone" type="tel" required value={form.phone} onChange={handleChange} />
+              </div>
+            </div>
+
+            <div className="inquiry__field">
+              <label htmlFor="inquiry-email">Email</label>
+              <input id="inquiry-email" name="email" type="email" required value={form.email} onChange={handleChange} />
+            </div>
+
+            <div className="inquiry__field">
+              <label htmlFor="inquiry-message">What can we help with?</label>
+              <textarea id="inquiry-message" name="message" required value={form.message} onChange={handleChange}></textarea>
+            </div>
+
+            {status === 'error' && (
+              <div className="inquiry__status">Could not send right now — check your connection and try again, or email info@curcible.com directly.</div>
+            )}
+
+            <button type="submit" className="btn-primary inquiry__submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send Message'}
+            </button>
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}

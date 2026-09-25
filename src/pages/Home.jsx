@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import { FullFooter } from '../components/Footer.jsx';
 import RunHistoryCard from '../components/RunHistoryCard.jsx';
+import InquirySection from '../components/InquirySection.jsx';
 import './Home.css';
 
 const NAV_LINKS = [
@@ -55,7 +56,7 @@ export default function Home() {
         links={NAV_LINKS}
         actions={
           <>
-            <a href="mailto:info@curcible.com" className="btn-nav-ghost">Contact</a>
+            <a href="#contact" className="btn-nav-ghost">Contact</a>
             <Link to="/book-a-consultation" className="btn-nav-primary">Book Consultation</Link>
           </>
         }
@@ -533,6 +534,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <InquirySection />
 
       <FullFooter />
     </div>
