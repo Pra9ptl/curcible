@@ -337,7 +337,7 @@
 .home .cta-eyebrow {
   font-family: var(--font-mono); font-size: 10px;
   letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--color-muted); margin-bottom: 1.5rem;
+  color: var(--color-mauve); margin-bottom: 1.5rem;
   display: flex; align-items: center; justify-content: center; gap: 1rem;
 }
 .home .cta-eyebrow::before, .home .cta-eyebrow::after {
@@ -351,7 +351,7 @@
 }
 .home .cta-title em { font-style: italic; color: var(--color-plum-mid); }
 .home .cta-desc {
-  font-size: 15px; color: var(--color-muted);
+  font-size: 15px; color: var(--color-mauve);
   margin-bottom: 2.5rem; line-height: 1.8;
   font-weight: 400;
 }
