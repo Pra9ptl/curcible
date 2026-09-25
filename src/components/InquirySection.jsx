@@ -53,9 +53,15 @@ export default function InquirySection() {
           <div className="inquiry__status">Thanks — your message is on its way. We reply within one business day.</div>
         ) : (
           <form onSubmit={handleSubmit}>
-            <div className="inquiry__field">
-              <label htmlFor="inquiry-name">Name</label>
-              <input id="inquiry-name" name="name" type="text" required value={form.name} onChange={handleChange} />
+            <div className="inquiry__split">
+              <div className="inquiry__field">
+                <label htmlFor="inquiry-name">Name</label>
+                <input id="inquiry-name" name="name" type="text" required value={form.name} onChange={handleChange} />
+              </div>
+              <div className="inquiry__field">
+                <label htmlFor="inquiry-email">Email</label>
+                <input id="inquiry-email" name="email" type="email" required value={form.email} onChange={handleChange} />
+              </div>
             </div>
 
             <div className="inquiry__split">
@@ -67,11 +73,6 @@ export default function InquirySection() {
                 <label htmlFor="inquiry-phone">Phone</label>
                 <input id="inquiry-phone" name="phone" type="tel" required value={form.phone} onChange={handleChange} />
               </div>
-            </div>
-
-            <div className="inquiry__field">
-              <label htmlFor="inquiry-email">Email</label>
-              <input id="inquiry-email" name="email" type="email" required value={form.email} onChange={handleChange} />
             </div>
 
             <div className="inquiry__field">
