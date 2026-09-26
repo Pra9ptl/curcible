@@ -114,7 +114,7 @@
   border: 1px solid var(--color-border); border-radius: var(--radius-md);
   box-shadow: var(--shadow-frame);
   transition: box-shadow var(--dur-base), transform var(--dur-base); cursor: default;
-  display: flex; flex-direction: column;
+  display: flex; flex-direction: column; min-width: 0;
 }
 .home .service-card:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
 .home .service-card__icon {
@@ -354,6 +354,8 @@
 @media (max-width: 640px) {
   .home section { padding: 4rem 1.25rem; }
   .home .services-grid { grid-template-columns: 1fr; }
+  .home .service-card:nth-child(1),
+  .home .service-card:nth-child(4) { grid-column: span 1; }
   .home .metrics-band { grid-template-columns: 1fr; }
   .home .industries-grid { grid-template-columns: repeat(2, 1fr); }
   .home .process-timeline { grid-template-columns: repeat(2, 1fr); }
@@ -422,19 +424,41 @@
   }
 }
 
-/* ── SERVICES — bento grid, two featured tiles (desktop only; the existing
-   @media rules below already collapse .services-grid at 1024px/640px, so
-   this is gated to min-width to avoid fighting them) ── */
-@media (min-width: 1025px) {
-  .home .services-grid { grid-template-columns: repeat(4, 1fr); }
-  .home .service-card:nth-child(1),
-  .home .service-card:nth-child(4) { grid-column: span 2; }
-  .home .service-card:nth-child(1) .service-card__icon,
-  .home .service-card:nth-child(4) .service-card__icon { width: 48px; height: 48px; }
-  .home .service-card:nth-child(1) .service-card__title,
-  .home .service-card:nth-child(4) .service-card__title { font-size: 20px; }
-  .home .service-card:nth-child(1) .service-card__desc,
-  .home .service-card:nth-child(4) .service-card__desc { max-width: 42ch; }
+/* ── SERVICES — two featured tiles pairing real content with a decorative
+   preview panel. Unconditional (not viewport-gated): a fractional
+   effective width between two hard breakpoints could satisfy neither
+   and silently fall back to plain columns, which is exactly what
+   happened with an earlier min-width:1025px gate. The @media rules
+   below still collapse column COUNT at 1024px/640px; the mobile one
+   also resets the spans back to 1. ── */
+.home .service-card:nth-child(1),
+.home .service-card:nth-child(4) { grid-column: span 2; }
+.home .service-card--featured {
+  flex-direction: row; align-items: center; gap: 2rem;
+}
+.home .service-card--featured .service-card__content {
+  flex: 1; min-width: 0; display: flex; flex-direction: column;
+}
+.home .service-card__preview {
+  flex: 1; min-width: 0; align-self: stretch;
+  background: var(--color-parchment); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); padding: 1.25rem;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+}
+.home .service-card__preview-label {
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em;
+  color: var(--color-muted-strong);
+}
+.home .service-card__preview-bars { display: flex; flex-direction: column; gap: 8px; }
+.home .preview-bar { height: 6px; border-radius: 3px; background: var(--color-border); }
+.home .preview-bar--accent { background: var(--color-plum-pale2); }
+.home .service-card__preview-fields { display: flex; flex-direction: column; gap: 10px; }
+.home .preview-field {
+  height: 36px; border-radius: var(--radius-sm);
+  background: var(--color-warm-paper); border: 1px solid var(--color-border);
+}
+@media (max-width: 1024px) {
+  .home .service-card--featured { flex-direction: column; align-items: stretch; }
 }
 
 /* ── METRICS — the one deliberate dark section ── */

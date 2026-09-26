@@ -101,13 +101,23 @@ export default function Home() {
           </Reveal>
           <Reveal>
             <div className="services-grid">
-              <div className="service-card">
-                <div className="service-card__icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <div className="service-card service-card--featured">
+                <div className="service-card__content">
+                  <div className="service-card__icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </div>
+                  <div className="service-card__title">AI Scheduling Systems</div>
+                  <div className="service-card__desc">End-to-end appointment automation with calendar orchestration, WhatsApp reminders, and AI booking assistants.</div>
+                  <div className="service-card__tags"><span className="tag">Calendar API</span><span className="tag">WhatsApp</span><span className="tag">AI Assistant</span></div>
                 </div>
-                <div className="service-card__title">AI Scheduling Systems</div>
-                <div className="service-card__desc">End-to-end appointment automation with calendar orchestration, WhatsApp reminders, and AI booking assistants.</div>
-                <div className="service-card__tags"><span className="tag">Calendar API</span><span className="tag">WhatsApp</span><span className="tag">AI Assistant</span></div>
+                <div className="service-card__preview">
+                  <div className="service-card__preview-label">Process_log // Scheduling</div>
+                  <div className="service-card__preview-bars">
+                    <div className="preview-bar" style={{ width: '68%' }}></div>
+                    <div className="preview-bar" style={{ width: '86%' }}></div>
+                    <div className="preview-bar preview-bar--accent" style={{ width: '95%' }}></div>
+                  </div>
+                </div>
               </div>
               <div className="service-card">
                 <div className="service-card__icon">
@@ -115,7 +125,6 @@ export default function Home() {
                 </div>
                 <div className="service-card__title">AI Voice Receptionists</div>
                 <div className="service-card__desc">24/7 virtual front desk systems powered by Vapi.ai — handling calls, capturing leads, and routing intelligently.</div>
-                <div className="service-card__tags"><span className="tag">Vapi.ai</span><span className="tag">Lead Capture</span><span className="tag">24/7</span></div>
               </div>
               <div className="service-card">
                 <div className="service-card__icon">
@@ -123,15 +132,23 @@ export default function Home() {
                 </div>
                 <div className="service-card__title">Workflow Automation</div>
                 <div className="service-card__desc">n8n-powered orchestration pipelines connecting your CRM, Slack, email, and data sources into unified systems.</div>
-                <div className="service-card__tags"><span className="tag">n8n</span><span className="tag">CRM</span><span className="tag">Slack</span></div>
               </div>
-              <div className="service-card">
-                <div className="service-card__icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <div className="service-card service-card--featured">
+                <div className="service-card__preview">
+                  <div className="service-card__preview-label">Transaction_flow</div>
+                  <div className="service-card__preview-fields">
+                    <div className="preview-field"></div>
+                    <div className="preview-field"></div>
+                  </div>
                 </div>
-                <div className="service-card__title">AI Order Automation</div>
-                <div className="service-card__desc">WhatsApp order bots for restaurants and retail — automated confirmations, inventory sync, and customer engagement.</div>
-                <div className="service-card__tags"><span className="tag">WhatsApp Bot</span><span className="tag">Orders</span><span className="tag">Retail</span></div>
+                <div className="service-card__content">
+                  <div className="service-card__icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </div>
+                  <div className="service-card__title">AI Order Automation</div>
+                  <div className="service-card__desc">WhatsApp order bots for restaurants and retail — automated confirmations, inventory sync, and customer engagement.</div>
+                  <div className="service-card__tags"><span className="tag">WhatsApp Bot</span><span className="tag">Orders</span><span className="tag">Retail</span></div>
+                </div>
               </div>
               <div className="service-card">
                 <div className="service-card__icon">
