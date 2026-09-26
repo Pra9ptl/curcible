@@ -260,18 +260,18 @@
 /* ── INDUSTRIES ── */
 .home .industries-head { max-width: 560px; margin-bottom: 2.5rem; }
 .home .industries-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-  background: var(--color-border); border: 1px solid var(--color-border);
-  border-radius: var(--radius-md); overflow: hidden;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
 }
 .home .industry-card {
-  background: var(--color-paper); padding: 1.5rem 1.25rem;
+  background: var(--color-warm-paper); padding: 2rem 1.5rem;
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-frame);
   display: flex; flex-direction: column; align-items: flex-start;
-  gap: 10px; transition: background var(--dur-base); cursor: default;
+  gap: 14px; transition: box-shadow var(--dur-base), transform var(--dur-base); cursor: default;
 }
-.home .industry-card:hover { background: var(--color-warm-paper); }
+.home .industry-card:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
 .home .industry-card__icon {
-  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  width: 40px; height: 40px; border-radius: var(--radius-sm);
   display: flex; align-items: center; justify-content: center;
   background: var(--color-plum-pale); color: var(--color-plum);
 }
@@ -505,10 +505,10 @@
 .home .dark-proof .section-label::after { background: rgba(183, 154, 165, 0.3); }
 .home .dark-proof .page-title { color: var(--color-parchment); }
 .home .dark-proof .page-title em { color: var(--color-plum-mid); }
-.home .dark-proof .metrics-band { background: rgba(249, 247, 248, 0.08); border-color: rgba(249, 247, 248, 0.08); }
-.home .dark-proof .metric-item { background: rgba(249, 247, 248, 0.04); }
-.home .dark-proof .metric-item::before { background: var(--color-plum-mid); }
-.home .dark-proof .metric-item__num { color: var(--color-parchment); }
+.home .dark-proof .metrics-band { background: none; border: none; border-radius: 0; gap: 2.5rem; }
+.home .dark-proof .metric-item { background: none; padding: 0; text-align: left; }
+.home .dark-proof .metric-item::before { display: none; }
+.home .dark-proof .metric-item__num { color: var(--color-parchment); margin-top: 0; }
 .home .dark-proof .metric-item__label { color: var(--color-mauve); }
 .home .dark-proof .metric-item__sub { color: var(--color-mauve); }
 
