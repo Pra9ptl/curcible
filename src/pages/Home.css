@@ -450,3 +450,88 @@
     opacity: 1; transform: none; transition: none;
   }
 }
+
+/* ── HERO STICKER — one off-grid editorial moment, real data only ── */
+.home .hero-ledger__card-wrap { position: relative; }
+.home .hero-sticker {
+  position: absolute;
+  top: -14px;
+  right: 8%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background: var(--color-warm-paper);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  padding: 8px 15px;
+  box-shadow: var(--shadow-lift);
+  transform: rotate(-6deg);
+  z-index: 2;
+  white-space: nowrap;
+}
+.home .hero-sticker__dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--color-plum);
+  animation: pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .home .hero-sticker { top: -10px; right: 4%; font-size: 9px; padding: 6px 12px; }
+}
+
+/* ── SERVICES — bento grid, two featured tiles (desktop only; the existing
+   @media rules below already collapse .services-grid at 1024px/640px, so
+   this is gated to min-width to avoid fighting them) ── */
+@media (min-width: 1025px) {
+  .home .services-grid { grid-template-columns: repeat(4, 1fr); }
+  .home .service-card:nth-child(1),
+  .home .service-card:nth-child(4) { grid-column: span 2; }
+  .home .service-card:nth-child(1) .service-card__icon,
+  .home .service-card:nth-child(4) .service-card__icon { width: 48px; height: 48px; }
+  .home .service-card:nth-child(1) .service-card__title,
+  .home .service-card:nth-child(4) .service-card__title { font-size: 20px; }
+  .home .service-card:nth-child(1) .service-card__desc,
+  .home .service-card:nth-child(4) .service-card__desc { max-width: 42ch; }
+}
+
+/* ── METRICS — the one deliberate dark section ── */
+.home .dark-proof.tinted { background: var(--color-ink); border-bottom-color: rgba(249, 247, 248, 0.08); }
+.home .dark-proof .section-label { color: var(--color-mauve); }
+.home .dark-proof .section-label::after { background: rgba(183, 154, 165, 0.3); }
+.home .dark-proof .page-title { color: var(--color-parchment); }
+.home .dark-proof .page-title em { color: var(--color-plum-mid); }
+.home .dark-proof .metrics-band { background: rgba(249, 247, 248, 0.08); border-color: rgba(249, 247, 248, 0.08); }
+.home .dark-proof .metric-item { background: rgba(249, 247, 248, 0.04); }
+.home .dark-proof .metric-item::before { background: var(--color-plum-mid); }
+.home .dark-proof .metric-item__num { color: var(--color-parchment); }
+.home .dark-proof .metric-item__label { color: var(--color-mauve); }
+.home .dark-proof .metric-item__sub { color: var(--color-mauve); }
+
+/* ── LOGOS — continuous marquee ── */
+.home .logos-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.home .logos-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: max-content;
+  animation: logosMarquee 32s linear infinite;
+}
+.home .logos-marquee:hover .logos-track { animation-play-state: paused; }
+@keyframes logosMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .logos-track { animation: none; }
+}
