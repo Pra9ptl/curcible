@@ -420,12 +420,16 @@ export default function Home() {
             <Reveal>
               <div className="stack-grid">
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">n8n</div>
+                  <div className="stack-tile__icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.7 10.5 15M15.5 7.7 13.5 15"/></svg>
+                  </div>
                   <div className="stack-tile__name">n8n</div>
                   <div className="stack-tile__cat">Orchestration</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">GPT</div>
+                  <div className="stack-tile__icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 14.4 9.2 22 12 14.4 14.8 12 22 9.6 14.8 2 12 9.6 9.2 12 2Z"/></svg>
+                  </div>
                   <div className="stack-tile__name">OpenAI</div>
                   <div className="stack-tile__cat">AI Models</div>
                 </div>
@@ -437,7 +441,9 @@ export default function Home() {
                   <div className="stack-tile__cat">Voice AI</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">Bot</div>
+                  <div className="stack-tile__icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="8" width="14" height="10" rx="3"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M12 8V5M9.5 5h5"/></svg>
+                  </div>
                   <div className="stack-tile__name">Botpress</div>
                   <div className="stack-tile__cat">Chatbots</div>
                 </div>
@@ -456,12 +462,16 @@ export default function Home() {
                   <div className="stack-tile__cat">Infrastructure</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">CI</div>
+                  <div className="stack-tile__icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                  </div>
                   <div className="stack-tile__name">GitHub Actions</div>
                   <div className="stack-tile__cat">Automation</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">GCP</div>
+                  <div className="stack-tile__icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M17.5 19H6a4 4 0 0 1-.7-7.94 5.5 5.5 0 0 1 10.6-2.35A4.5 4.5 0 0 1 17.5 19Z"/></svg>
+                  </div>
                   <div className="stack-tile__name">Google Cloud</div>
                   <div className="stack-tile__cat">Cloud</div>
                 </div>

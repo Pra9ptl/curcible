@@ -79,12 +79,12 @@ a:hover { color: var(--color-plum-mid); }
 
 .btn-ghost-inv {
   font-weight: 500;
-  color: var(--color-muted);
+  color: var(--color-mauve);
   background: transparent;
   border: 1px solid rgba(183, 154, 165, 0.35);
   padding: 0.8rem 1.6rem;
 }
-.btn-ghost-inv:hover { border-color: var(--color-muted); color: var(--color-ghost); }
+.btn-ghost-inv:hover { border-color: var(--color-mauve); color: var(--color-ghost); }
 
 .tag {
   display: inline-block;
@@ -96,6 +96,6 @@ a:hover { color: var(--color-plum-mid); }
   padding: 3px 9px;
   border-radius: var(--radius-pill);
   background: var(--color-parchment);
-  color: var(--color-muted);
+  color: var(--color-muted-strong);
   border: 1px solid var(--color-border);
 }

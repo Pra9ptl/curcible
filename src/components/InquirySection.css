@@ -21,7 +21,7 @@
   font-size: 0.62rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--color-muted);
+  color: var(--color-muted-strong);
   margin-bottom: 0.5rem;
 }
 .inquiry__field input,

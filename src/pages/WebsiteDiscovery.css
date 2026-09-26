@@ -23,7 +23,7 @@
 .discovery-page .meta .cell { background: var(--color-paper); padding: 1rem 1.1rem; }
 .discovery-page .meta label {
   display: block; font-family: var(--font-mono); font-size: 0.58rem;
-  text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-muted); margin-bottom: 0.45rem;
+  text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-muted-strong); margin-bottom: 0.45rem;
 }
 .discovery-page .meta input {
   width: 100%; border: none; background: transparent;
@@ -40,13 +40,13 @@
 }
 .discovery-page .sec-note {
   font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase;
-  letter-spacing: 0.14em; color: var(--color-muted); margin-left: auto; align-self: center;
+  letter-spacing: 0.14em; color: var(--color-muted-strong); margin-left: auto; align-self: center;
 }
 
 .discovery-page .field { margin-bottom: 1.7rem; }
 .discovery-page .field:last-child { margin-bottom: 0; }
 .discovery-page .q { display: block; font-size: 0.98rem; color: var(--color-ink); margin-bottom: 0.7rem; font-weight: 500; }
-.discovery-page .q .hint { display: block; font-weight: 400; font-size: 0.8rem; color: var(--color-muted); margin-top: 0.15rem; }
+.discovery-page .q .hint { display: block; font-weight: 400; font-size: 0.8rem; color: var(--color-muted-strong); margin-top: 0.15rem; }
 
 .discovery-page input[type="text"],
 .discovery-page textarea,

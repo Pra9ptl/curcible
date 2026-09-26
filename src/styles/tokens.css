@@ -11,6 +11,7 @@
   --color-warm-paper: #FDFBFC;   /* cards, elevated panels */
   --color-parchment:  #F2EEF0;   /* callouts, secondary panels, tinted sections */
   --color-muted:      #847278;   /* secondary text, labels */
+  --color-muted-strong: #6F6065; /* muted text that must clear WCAG AA (4.5:1) on paper/parchment */
   --color-mauve:      #B79AA5;   /* decorative text on ink, quiet accents */
   --color-ghost:      #CCBEC2;   /* faint decorative text on paper */
   --color-line:       #DCD4D7;   /* borders on parchment/ink-adjacent surfaces */
