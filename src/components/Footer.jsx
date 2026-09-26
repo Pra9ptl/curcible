@@ -32,8 +32,6 @@ export function FullFooter() {
             <li><a href="/#services">Voice Receptionists</a></li>
             <li><a href="/#services">Workflow Automation</a></li>
             <li><a href="/#services">Order Automation</a></li>
-            <li><a href="/#services">Video Pipelines</a></li>
-            <li><a href="/#services">DevOps</a></li>
           </ul>
         </div>
         <div>

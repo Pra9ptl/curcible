@@ -96,7 +96,7 @@ export default function Home() {
               <div>
                 <h2 className="page-title">Every system your<br />business needs to <em>scale.</em></h2>
               </div>
-              <p className="page-desc">Six automation verticals built to eliminate manual work and deploy AI across every touchpoint of your operations.</p>
+              <p className="page-desc">Four automation verticals built to eliminate manual work and deploy AI across every touchpoint of your operations.</p>
             </div>
           </Reveal>
           <Reveal>
@@ -149,22 +149,6 @@ export default function Home() {
                   <div className="service-card__desc">WhatsApp order bots for restaurants and retail — automated confirmations, inventory sync, and customer engagement.</div>
                   <div className="service-card__tags"><span className="tag">WhatsApp Bot</span><span className="tag">Orders</span><span className="tag">Retail</span></div>
                 </div>
-              </div>
-              <div className="service-card">
-                <div className="service-card__icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-                </div>
-                <div className="service-card__title">AI Video Pipelines</div>
-                <div className="service-card__desc">Veo3-powered content automation — intelligent video generation, prompt orchestration, and AI media workflows.</div>
-                <div className="service-card__tags"><span className="tag">Veo3</span><span className="tag">Content AI</span><span className="tag">Pipelines</span></div>
-              </div>
-              <div className="service-card">
-                <div className="service-card__icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-                </div>
-                <div className="service-card__title">DevOps Infrastructure</div>
-                <div className="service-card__desc">Docker deployment, CI/CD automation, and cloud monitoring infrastructure built for AI-native businesses.</div>
-                <div className="service-card__tags"><span className="tag">Docker</span><span className="tag">CI/CD</span><span className="tag">Monitoring</span></div>
               </div>
             </div>
           </Reveal>
