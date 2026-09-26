@@ -24,12 +24,12 @@ export default function RunHistoryCard() {
   const [rows, setRows] = useState([]);
   const [count, setCount] = useState(1284);
   const nextId = useRef(0);
-  const nextEvent = useRef(7);
+  const nextEvent = useRef(3);
 
   useEffect(() => {
     const now = new Date();
     const initial = [];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 3; i++) {
       const e = EVENTS[i % EVENTS.length];
       initial.push({
         id: nextId.current++,
@@ -47,7 +47,7 @@ export default function RunHistoryCard() {
       setRows((prev) => [
         { id: nextId.current++, time: formatTime(new Date()), action: e[0], detail: e[1], status: e[2] },
         ...prev,
-      ].slice(0, 7));
+      ].slice(0, 3));
     }, 2600);
 
     return () => clearInterval(interval);
@@ -56,25 +56,18 @@ export default function RunHistoryCard() {
   return (
     <div className="run-history">
       <div className="run-history__header">
-        <div>
-          <div className="run-history__title">Run history</div>
-          <div className="run-history__subtitle">Your business · all systems</div>
-        </div>
-        <div className="run-history__live"><span className="run-history__dot" />Live</div>
+        <div className="run-history__title"><span className="run-history__dot" />Live Systems Ledger</div>
+        <div className="run-history__version">v.2.06.8</div>
       </div>
 
-      <div className="run-history__cols">
-        <span>Time</span><span>Action</span><span>Status</span>
-      </div>
-
-      {rows.map((r) => (
+      {rows.map((r, i) => (
         <div key={r.id} className="run-history__row">
           <span className="run-history__time">{r.time}</span>
           <span className="run-history__action">
             <span className="run-history__action-name">{r.action}</span>
             <span className="run-history__action-detail">{r.detail}</span>
           </span>
-          <span className="run-history__status">{r.status}</span>
+          <span className={`run-history__status${i === 0 ? ' run-history__status--pill' : ''}`}>{r.status}</span>
         </div>
       ))}
 

@@ -110,15 +110,14 @@ export default function Home() {
       <section id="hero" className="hero-ledger">
         <div className="hero-ledger__grid">
           <div className="hero-ledger__copy">
-            <div className="hero-ledger__eyebrow">AI Automation Studio</div>
             <h1 className="hero-ledger__title">Automation for small businesses, with <span className="plum-accent">every step on the record.</span></h1>
-            <p className="hero-ledger__desc">For clinics, salons, restaurants, trades and agencies. Calls answered, bookings made, CRM updated, and every action logged where you can see it.</p>
+            <p className="hero-ledger__desc">We build transparent, reliable AI systems that handle scheduling, orders, and support — so your team focuses on growth, not busywork.</p>
             <div className="hero-ledger__actions">
-              <Link to="/book-a-consultation" className="btn-primary">
-                Book a Consultation
+              <Link to="/book-a-consultation" className="btn-primary hero-ledger__cta">
+                Get Started
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </Link>
-              <a href="#services" className="btn-ghost">Explore Services</a>
+              <a href="#services" className="btn-ghost">See How It Works</a>
             </div>
             <div className="hero-ledger__proof">
               <div className="hero-ledger__proof-num">26 → 3<span>hrs/wk</span></div>
@@ -127,9 +126,6 @@ export default function Home() {
           </div>
           <div className="hero-ledger__card-wrap">
             <RunHistoryCard />
-            <div className="hero-sticker" aria-hidden="true">
-              <span className="hero-sticker__dot"></span> Live · updating now
-            </div>
           </div>
         </div>
       </section>
