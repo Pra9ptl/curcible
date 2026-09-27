@@ -63,7 +63,7 @@ export function FullFooter() {
         <span className="site-footer__copy">© 2025 Curcible. All rights reserved.</span>
         <div className="site-footer__bottom-links">
           <Link to="/privacy">Privacy Policy</Link>
-          <a href="#">Terms of Service</a>
+          <Link to="/terms">Terms of Service</Link>
         </div>
       </div>
     </footer>

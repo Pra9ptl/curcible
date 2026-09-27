@@ -4,6 +4,7 @@ import Home from './pages/Home.jsx';
 import WebsiteDiscovery from './pages/WebsiteDiscovery.jsx';
 import BookConsultation from './pages/BookConsultation.jsx';
 import Privacy from './pages/Privacy.jsx';
+import Terms from './pages/Terms.jsx';
 
 function NotFound() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/website-discovery" element={<WebsiteDiscovery />} />
         <Route path="/book-a-consultation" element={<BookConsultation />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
