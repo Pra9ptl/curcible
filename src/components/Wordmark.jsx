@@ -2,8 +2,8 @@ import './Wordmark.css';
 
 // The icon + text brand mark, for compact spots where the full horizontal
 // lockup SVG (mark + wordmark + tagline) reads as illegible mush — Nav,
-// footers. The full lockup is still used where it has room, e.g. the
-// Brand Guidelines hero.
+// footers. The full lockup is still used where it has room, e.g. hero
+// sections.
 export default function Wordmark({ variant = 'ink', size = 'md' }) {
   const markSrc = variant === 'reversed' ? '/assets/curcible-mark-reversed.svg' : '/assets/curcible-mark-ink.svg';
 
