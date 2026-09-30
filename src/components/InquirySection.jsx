@@ -1,7 +1,17 @@
 import { useState } from 'react';
+import { UTM_FIELDS, readCampaign } from '../attribution.js';
 import './InquirySection.css';
 
-const initialForm = { name: '', business: '', email: '', phone: '', message: '' };
+const initialForm = { name: '', business: '', email: '', phone: '', message: '', heard_about: '' };
+
+const HEARD_ABOUT = [
+  'Instagram',
+  'Facebook',
+  'YouTube',
+  'Google or another search engine',
+  'A friend or colleague',
+  'Somewhere else',
+];
 
 // Netlify Forms: posts to the hidden "inquiry" form declared as static
 // markup in index.html. That stub is what lets Netlify's build bot
@@ -27,6 +37,11 @@ export default function InquirySection() {
     payload.append('email', form.email);
     payload.append('phone', form.phone);
     payload.append('message', form.message);
+    payload.append('heard_about', form.heard_about);
+    const campaign = readCampaign();
+    for (const field of UTM_FIELDS) {
+      if (campaign[field]) payload.append(field, campaign[field]);
+    }
 
     try {
       const res = await fetch('/', {
@@ -86,6 +101,16 @@ export default function InquirySection() {
                 <div className="inquiry__field">
                   <label htmlFor="inquiry-message">What can we help with?</label>
                   <textarea id="inquiry-message" name="message" required value={form.message} onChange={handleChange}></textarea>
+                </div>
+
+                <div className="inquiry__field">
+                  <label htmlFor="inquiry-heard">How did you hear about us?</label>
+                  <select id="inquiry-heard" name="heard_about" value={form.heard_about} onChange={handleChange}>
+                    <option value="">Choose one (optional)</option>
+                    {HEARD_ABOUT.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
+                  </select>
                 </div>
 
                 {status === 'error' && (

@@ -22,7 +22,10 @@
     <textarea name="details"></textarea>
   </form>
 
-  <!-- Netlify Forms: same pattern, for the inquiry section above the footer. -->
+  <!-- Netlify Forms: same pattern, for the inquiry section above the footer.
+       Every field the component sends must be declared here, or Netlify
+       drops it: heard_about is the "How did you hear about us?" answer, and
+       the utm_* fields carry the campaign tags the visitor arrived with. -->
   <form name="inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
     <input type="hidden" name="form-name" value="inquiry" />
     <input type="text" name="bot-field" />
@@ -31,6 +34,12 @@
     <input type="email" name="email" />
     <input type="text" name="phone" />
     <textarea name="message"></textarea>
+    <select name="heard_about"><option value=""></option></select>
+    <input type="hidden" name="utm_source" />
+    <input type="hidden" name="utm_medium" />
+    <input type="hidden" name="utm_campaign" />
+    <input type="hidden" name="utm_content" />
+    <input type="hidden" name="utm_term" />
   </form>
 
   <div id="root"></div>
