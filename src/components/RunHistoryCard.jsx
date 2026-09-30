@@ -18,11 +18,12 @@ function formatTime(d) {
   return d.toTimeString().slice(0, 8);
 }
 
-// A staged "proof" widget for the hero — fakes a live feed of automation
-// events on an even cadence, mirroring the Hero C - Ledger design.
+// An illustration for the hero: a staged feed of the kind of events a
+// Curcible system records, on an even cadence (Hero C - Ledger design).
+// It is labelled as an example, and it shows no counts, because none of
+// these events are real.
 export default function RunHistoryCard() {
   const [rows, setRows] = useState([]);
-  const [count, setCount] = useState(1284);
   const nextId = useRef(0);
   const nextEvent = useRef(3);
 
@@ -43,7 +44,6 @@ export default function RunHistoryCard() {
 
     const interval = setInterval(() => {
       const e = EVENTS[nextEvent.current++ % EVENTS.length];
-      setCount((n) => n + 1);
       setRows((prev) => [
         { id: nextId.current++, time: formatTime(new Date()), action: e[0], detail: e[1], status: e[2] },
         ...prev,
@@ -56,8 +56,8 @@ export default function RunHistoryCard() {
   return (
     <div className="run-history">
       <div className="run-history__header">
-        <div className="run-history__title"><span className="run-history__dot" />Live Systems Ledger</div>
-        <div className="run-history__version">v.2.06.8</div>
+        <div className="run-history__title"><span className="run-history__dot" />Systems Ledger</div>
+        <div className="run-history__version">Example</div>
       </div>
 
       {rows.map((r, i) => (
@@ -72,8 +72,8 @@ export default function RunHistoryCard() {
       ))}
 
       <div className="run-history__footer">
-        <span>{count.toLocaleString()} actions this month</span>
-        <span>0 manual steps</span>
+        <span>Every step on the record</span>
+        <span>Example events</span>
       </div>
     </div>
   );

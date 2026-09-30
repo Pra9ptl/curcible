@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import { FullFooter } from '../components/Footer.jsx';
@@ -15,44 +15,12 @@ const NAV_LINKS = [
 ];
 
 export default function Home() {
-  const rootRef = useRef(null);
-
   useEffect(() => {
     document.title = 'Curcible — AI Automation Studio';
   }, []);
 
-  useEffect(() => {
-    const counters = rootRef.current.querySelectorAll('.metric-item__num');
-    const seen = new Set();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting || seen.has(entry.target)) return;
-          seen.add(entry.target);
-          const el = entry.target;
-          const raw = el.textContent;
-          const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
-          const suffix = raw.replace(/[0-9.,]/g, '').trim();
-          const dur = 1400;
-          const t0 = performance.now();
-          const tick = (now) => {
-            const p = Math.min((now - t0) / dur, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            const val = eased * num;
-            el.textContent = (num >= 100 ? Math.round(val).toLocaleString() : val.toFixed(val < 10 ? 1 : 0)) + suffix;
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        });
-      },
-      { threshold: 0.5 }
-    );
-    counters.forEach((c) => observer.observe(c));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div className="home" ref={rootRef}>
+    <div className="home">
       <Nav
         links={NAV_LINKS}
         actions={
@@ -75,10 +43,6 @@ export default function Home() {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </Link>
               <a href="#services" className="btn-ghost">See How It Works</a>
-            </div>
-            <div className="hero-ledger__proof">
-              <div className="hero-ledger__proof-num">26 → 3<span>hrs/wk</span></div>
-              <div className="hero-ledger__proof-caption">Average admin time reclaimed — scheduling, follow-ups, and reporting.</div>
             </div>
           </div>
           <div className="hero-ledger__card-wrap">
@@ -155,38 +119,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* METRICS — the one deliberate dark moment */}
-      <section className="tinted dark-proof">
-        <div className="section-inner">
-          <Reveal><p className="section-label">02 — Impact</p></Reveal>
-          <Reveal><h2 className="page-title">Measurable results,<br />at every deployment.</h2></Reveal>
-          <Reveal>
-            <div className="metrics-band">
-              <div className="metric-item">
-                <div className="metric-item__num">12,000+</div>
-                <div className="metric-item__label">Hours Automated</div>
-                <div className="metric-item__sub">across all deployments</div>
-              </div>
-              <div className="metric-item">
-                <div className="metric-item__num">340+</div>
-                <div className="metric-item__label">Workflows Deployed</div>
-                <div className="metric-item__sub">in production</div>
-              </div>
-              <div className="metric-item">
-                <div className="metric-item__num">98.4%</div>
-                <div className="metric-item__label">System Uptime</div>
-                <div className="metric-item__sub">enterprise reliability</div>
-              </div>
-              <div className="metric-item">
-                <div className="metric-item__num">68%</div>
-                <div className="metric-item__label">Cost Reduction</div>
-                <div className="metric-item__sub">avg. operational savings</div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* WORKFLOW */}
       <section id="workflow">
         <div className="section-inner">
@@ -195,8 +127,8 @@ export default function Home() {
             <Reveal>
               <div className="flow-diagram">
                 <div className="flow-diagram__header">
-                  <span className="flow-diagram__title">Live Automation Pipeline</span>
-                  <span className="flow-status">Running</span>
+                  <span className="flow-diagram__title">Example Automation Pipeline</span>
+                  <span className="flow-status flow-status--example">Example</span>
                 </div>
                 <div className="flow-nodes">
                   <div className="flow-node">
