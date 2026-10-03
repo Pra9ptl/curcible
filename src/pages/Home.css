@@ -81,16 +81,6 @@
   max-width: 44ch; text-wrap: pretty;
 }
 .home .hero-ledger__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-.home .hero-ledger__proof {
-  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
-  border-top: 1px solid var(--color-border); padding-top: 1rem;
-}
-.home .hero-ledger__proof-num {
-  font-family: var(--font-display); font-size: 40px;
-  line-height: 1; letter-spacing: -0.02em; white-space: nowrap; color: var(--color-ink);
-}
-.home .hero-ledger__proof-num span { font-size: 18px; color: var(--color-muted-strong); margin-left: 4px; }
-.home .hero-ledger__proof-caption { font-size: 14px; color: var(--color-ink-soft); max-width: 30ch; }
 .home .hero-ledger__card-wrap {
   perspective: 1600px;
   display: flex; justify-content: center;
@@ -130,48 +120,6 @@
   margin-bottom: 1.25rem; font-weight: 400; flex: 1;
 }
 .home .service-card__tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
-
-/* ── PLANS ── */
-.home .plans-head { max-width: 600px; margin-bottom: 2.5rem; }
-.home .plans-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: stretch;
-}
-.home .plan-card {
-  background: var(--color-warm-paper); padding: 2rem;
-  border: 1px solid var(--color-border); border-radius: var(--radius-md);
-  box-shadow: var(--shadow-frame);
-  display: flex; flex-direction: column; min-width: 0;
-}
-.home .plan-card--featured { border-color: var(--color-plum); box-shadow: var(--shadow-lift); }
-.home .plan-card__name {
-  font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-plum);
-  margin-bottom: 1rem;
-}
-.home .plan-card__price {
-  font-family: var(--font-display); font-size: clamp(36px, 4vw, 48px);
-  line-height: 1; letter-spacing: -0.02em; color: var(--color-ink);
-}
-.home .plan-card__price span {
-  font-family: var(--font-body); font-size: 15px; letter-spacing: 0;
-  color: var(--color-muted-strong); margin-left: 4px;
-}
-.home .plan-card__setup {
-  font-family: var(--font-mono); font-size: 11px; color: var(--color-muted-strong);
-  margin: 0.6rem 0 1.5rem;
-}
-.home .plan-card__list {
-  list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1;
-  border-top: 1px solid var(--color-rule); padding-top: 1.25rem; margin-bottom: 1.75rem;
-}
-.home .plan-card__list li {
-  display: flex; gap: 10px; align-items: flex-start;
-  font-size: 13.5px; line-height: 1.6; color: var(--color-muted-strong);
-}
-.home .plan-card__list li strong { font-weight: 600; color: var(--color-ink-soft); }
-.home .plan-card__list svg { flex-shrink: 0; margin-top: 4px; color: var(--color-plum); }
-.home .plan-card__cta { justify-content: center; }
-.home .plans-note { margin-top: 1.5rem; font-size: 13.5px; color: var(--color-muted-strong); }
 
 /* ── WORKFLOW ── */
 .home .workflow-inner {
@@ -362,7 +310,6 @@
 @media (max-width: 1024px) {
   .home section { padding: 5rem 2rem; }
   .home .services-grid { grid-template-columns: repeat(2, 1fr); }
-  .home .plans-grid { grid-template-columns: 1fr; max-width: 560px; }
   .home .workflow-inner { grid-template-columns: 1fr; }
   .home .industries-grid { grid-template-columns: repeat(3, 1fr); }
   .home .stack-inner { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -384,7 +331,6 @@
 .reveal--visible { opacity: 1; transform: none; }
 
 .home .service-card,
-.home .plan-card,
 .home .industry-card,
 .home .stack-tile,
 .home .process-step {
@@ -393,7 +339,6 @@
   transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
 .reveal--visible .service-card,
-.reveal--visible .plan-card,
 .reveal--visible .industry-card,
 .reveal--visible .stack-tile,
 .reveal--visible .process-step {
@@ -401,12 +346,10 @@
   transform: none;
 }
 .home .services-grid > :nth-child(2),
-.home .plans-grid > :nth-child(2),
 .home .industries-grid > :nth-child(2),
 .home .stack-grid > :nth-child(2),
 .home .process-timeline > :nth-child(2) { transition-delay: 70ms; }
 .home .services-grid > :nth-child(3),
-.home .plans-grid > :nth-child(3),
 .home .industries-grid > :nth-child(3),
 .home .stack-grid > :nth-child(3),
 .home .process-timeline > :nth-child(3) { transition-delay: 140ms; }
@@ -429,7 +372,6 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .home .service-card,
-  .home .plan-card,
   .home .industry-card,
   .home .stack-tile,
   .home .process-step {

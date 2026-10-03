@@ -9,50 +9,9 @@ import './Home.css';
 
 const NAV_LINKS = [
   { href: '#services', label: 'Services' },
-  { href: '#plans', label: 'Plans' },
   { href: '#workflow', label: 'Workflow' },
   { href: '#stack', label: 'Stack' },
   { href: '#process', label: 'Process' },
-];
-
-// The three tiers sold through the client onboarding app (app.curcible.com).
-// Prices are in US dollars: a monthly fee plus a one-time setup fee.
-const PLANS = [
-  {
-    name: 'Starter',
-    monthly: 99,
-    setup: 299,
-    items: [
-      { title: 'MeetCore™', desc: 'notes and follow-ups from your Zoom meetings' },
-      { title: 'InboxCore™', desc: 'an AI assistant for your Gmail inbox' },
-      { title: 'Email support' },
-    ],
-  },
-  {
-    name: 'Growth',
-    monthly: 249,
-    setup: 499,
-    featured: true,
-    items: [
-      { title: 'Everything in Starter' },
-      { title: 'LeadCore™', desc: 'website leads captured, scored and added to HubSpot' },
-      { title: 'PostCore™', desc: 'social posts planned and scheduled' },
-      { title: 'ContentCore™', desc: 'researched articles published to WordPress' },
-      { title: 'Email and chat support' },
-    ],
-  },
-  {
-    name: 'Scale',
-    monthly: 499,
-    setup: 999,
-    items: [
-      { title: 'Everything in Growth' },
-      { title: 'ReportCore™', desc: 'plain-language reports from Google Analytics' },
-      { title: 'KnowCore™', desc: 'answers to customer questions on WhatsApp, from your own information' },
-      { title: 'SchedCore™', desc: 'Calendly bookings handled for you' },
-      { title: 'Priority support and calls' },
-    ],
-  },
 ];
 
 export default function Home() {
@@ -84,10 +43,6 @@ export default function Home() {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </Link>
               <a href="#services" className="btn-ghost">See How It Works</a>
-            </div>
-            <div className="hero-ledger__proof">
-              <div className="hero-ledger__proof-num">$99<span>/month</span></div>
-              <div className="hero-ledger__proof-caption">The Starter plan, plus a one-time setup fee. <a href="#plans">Compare all three plans</a></div>
             </div>
           </div>
           <div className="hero-ledger__card-wrap">
@@ -164,46 +119,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PLANS */}
-      <section id="plans" className="tinted">
-        <div className="section-inner">
-          <Reveal><p className="section-label">02 — Plans</p></Reveal>
-          <Reveal>
-            <div className="plans-head">
-              <h2 className="page-title">Start small. <em>Add as you grow.</em></h2>
-              <p className="page-desc">Each plan is a monthly fee plus a one-time setup fee, in US dollars. Every plan starts with a free consultation, so we can check it fits before anything is built.</p>
-            </div>
-          </Reveal>
-          <Reveal>
-            <div className="plans-grid">
-              {PLANS.map((plan) => (
-                <div key={plan.name} className={`plan-card${plan.featured ? ' plan-card--featured' : ''}`}>
-                  <div className="plan-card__name">{plan.name}</div>
-                  <div className="plan-card__price">${plan.monthly}<span>/month</span></div>
-                  <div className="plan-card__setup">+ ${plan.setup} one-time setup</div>
-                  <ul className="plan-card__list">
-                    {plan.items.map((item) => (
-                      <li key={item.title}>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                        <span><strong>{item.title}</strong>{item.desc && <> — {item.desc}</>}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link to="/book-a-consultation" className={`${plan.featured ? 'btn-primary' : 'btn-ghost'} plan-card__cta`}>
-                    Book a free consultation
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal><p className="plans-note">Voice receptionists, WhatsApp ordering and other custom builds are scoped on a free call.</p></Reveal>
-        </div>
-      </section>
-
       {/* WORKFLOW */}
       <section id="workflow">
         <div className="section-inner">
-          <Reveal><p className="section-label">03 — Workflow Intelligence</p></Reveal>
+          <Reveal><p className="section-label">02 — Workflow Intelligence</p></Reveal>
           <div className="workflow-inner">
             <Reveal>
               <div className="flow-diagram">
@@ -300,7 +219,7 @@ export default function Home() {
       {/* INDUSTRIES */}
       <section className="tinted">
         <div className="section-inner">
-          <Reveal><p className="section-label">04 — Industry Solutions</p></Reveal>
+          <Reveal><p className="section-label">03 — Industry Solutions</p></Reveal>
           <Reveal>
             <div className="industries-head">
               <h2 className="page-title">Built for <em>real businesses.</em></h2>
@@ -376,7 +295,7 @@ export default function Home() {
           <div className="stack-inner">
             <Reveal>
               <div>
-                <p className="section-label">05 — Technology Stack</p>
+                <p className="section-label">04 — Technology Stack</p>
                 <h2 className="page-title">Enterprise-grade tools.<br /><em>Real results.</em></h2>
                 <p className="page-desc" style={{ marginBottom: '2rem' }}>We build on the most powerful AI infrastructure available — combining best-in-class platforms into unified intelligent systems.</p>
                 <a href="mailto:info@curcible.com" className="btn-ghost">
@@ -459,7 +378,7 @@ export default function Home() {
       {/* PROCESS */}
       <section id="process" className="tinted">
         <div className="section-inner">
-          <Reveal><p className="section-label">06 — How We Work</p></Reveal>
+          <Reveal><p className="section-label">05 — How We Work</p></Reveal>
           <Reveal>
             <div className="process-head">
               <h2 className="page-title" style={{ maxWidth: 'none' }}>From discovery to <em>autonomous operations.</em></h2>

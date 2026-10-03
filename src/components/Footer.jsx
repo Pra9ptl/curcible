@@ -37,7 +37,6 @@ export function FullFooter() {
         <div>
           <span className="site-footer__col-label">Company</span>
           <ul className="site-footer__col-links">
-            <li><a href="/#plans">Plans</a></li>
             <li><a href="/#workflow">How It Works</a></li>
             <li><a href="/#stack">Technology</a></li>
             <li><a href="/#process">Process</a></li>
