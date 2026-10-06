@@ -1,2 +1,2 @@
-# Single-page app — client-side routing (React Router) handles every path.
+﻿/media/*  /media/:splat  200
 /*    /index.html   200

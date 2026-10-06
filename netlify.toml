@@ -1,6 +1,13 @@
-[build]
+﻿[build]
   command = "npm run build"
   publish = "dist"
+
+# Static files in /media are served as-is (no force). SPA fallback last.
+[[redirects]]
+  from = "/media/*"
+  to = "/media/:splat"
+  status = 200
+  force = false
 
 [[redirects]]
   from = "/*"
