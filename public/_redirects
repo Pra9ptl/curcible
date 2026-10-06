@@ -1,2 +1,2 @@
-﻿/media/*  /media/:splat  200
+# SPA fallback. Static files (including /media/*) are served first.
 /*    /index.html   200
