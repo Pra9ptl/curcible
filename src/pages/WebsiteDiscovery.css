@@ -7,7 +7,7 @@
 /* ---- Toast ---- */
 .discovery-page .toast {
   position: fixed; left: 50%; bottom: 1.6rem; transform: translateX(-50%) translateY(10px);
-  background: var(--color-ink); color: var(--color-paper); font-family: var(--font-mono); font-size: 0.64rem;
+  background: var(--color-ink); color: var(--color-paper); font-family: var(--font-mono); font-size: 0.6875rem;
   text-transform: uppercase; letter-spacing: 0.08em; padding: 0.8rem 1.15rem; border-radius: var(--radius-pill);
   opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 200;
   max-width: min(92vw, 440px); text-align: center; line-height: 1.5;
@@ -22,14 +22,14 @@
 }
 .discovery-page .meta .cell { background: var(--color-paper); padding: 1rem 1.1rem; }
 .discovery-page .meta label {
-  display: block; font-family: var(--font-mono); font-size: 0.58rem;
+  display: block; font-family: var(--font-mono); font-size: 0.6875rem;
   text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-muted-strong); margin-bottom: 0.45rem;
 }
 .discovery-page .meta input {
   width: 100%; border: none; background: transparent;
   font-family: var(--font-body); font-size: 0.95rem; color: var(--color-ink); padding: 0.1rem 0;
 }
-.discovery-page .meta input:focus { outline: none; }
+.discovery-page .meta input:focus-visible { outline: 2px solid var(--color-plum); outline-offset: -2px; }
 
 /* ---- Sections (form uses slightly roomier rhythm than doc) ---- */
 .discovery-page section { padding: 3.4rem 0; }
@@ -39,7 +39,7 @@
   letter-spacing: -0.01em; line-height: 1.15;
 }
 .discovery-page .sec-note {
-  font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase;
   letter-spacing: 0.14em; color: var(--color-muted-strong); margin-left: auto; align-self: center;
 }
 
@@ -55,9 +55,9 @@
   background: var(--color-warm-paper); border: 1px solid var(--color-border); border-radius: var(--radius-sm);
   padding: 0.65rem 0.8rem; transition: border-color 0.16s ease;
 }
-.discovery-page input[type="text"]:focus,
-.discovery-page textarea:focus,
-.discovery-page select:focus { outline: none; border-color: var(--color-plum); }
+.discovery-page input[type="text"]:focus-visible,
+.discovery-page textarea:focus-visible,
+.discovery-page select:focus-visible { outline: 2px solid var(--color-plum); outline-offset: 2px; border-color: var(--color-plum); }
 .discovery-page textarea { resize: vertical; min-height: 74px; line-height: 1.6; }
 .discovery-page select {
   appearance: none; cursor: pointer;
@@ -91,13 +91,13 @@
 .discovery-page .studio input[type="text"],
 .discovery-page .studio textarea,
 .discovery-page .studio select { background: var(--color-ink-soft); border-color: rgba(255, 255, 255, 0.14); color: var(--color-paper); }
-.discovery-page .studio input[type="text"]:focus,
-.discovery-page .studio textarea:focus,
-.discovery-page .studio select:focus { border-color: var(--color-plum-mid); }
+.discovery-page .studio input[type="text"]:focus-visible,
+.discovery-page .studio textarea:focus-visible,
+.discovery-page .studio select:focus-visible { outline-color: var(--color-mauve); border-color: var(--color-plum-mid); }
 .discovery-page .studio .opt { background: var(--color-ink-soft); border-color: rgba(255, 255, 255, 0.14); color: var(--color-ghost); }
 .discovery-page .studio .opt input { accent-color: var(--color-ghost); }
 
-@media (max-width: 680px) {
+@media (max-width: 640px) {
   .discovery-page .meta,
   .discovery-page .split { grid-template-columns: 1fr; }
   .discovery-page section { padding: 2.6rem 0; }

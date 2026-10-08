@@ -60,7 +60,6 @@ export default function InquirySection() {
   return (
     <section id="contact" className="tinted">
       <div className="section-inner">
-        <p className="section-label">07 — Get in Touch</p>
         <div className="inquiry-inner">
           <div>
             <h2 className="page-title">We read every message ourselves.</h2>

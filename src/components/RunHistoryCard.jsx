@@ -43,9 +43,10 @@ export default function RunHistoryCard() {
     setRows(initial);
 
     const interval = setInterval(() => {
+      if (document.hidden) return;
       const e = EVENTS[nextEvent.current++ % EVENTS.length];
       setRows((prev) => [
-        { id: nextId.current++, time: formatTime(new Date()), action: e[0], detail: e[1], status: e[2] },
+        { id: nextId.current++, time: formatTime(new Date()), action: e[0], detail: e[1], status: e[2], fresh: true },
         ...prev,
       ].slice(0, 3));
     }, 2600);
@@ -61,7 +62,7 @@ export default function RunHistoryCard() {
       </div>
 
       {rows.map((r, i) => (
-        <div key={r.id} className="run-history__row">
+        <div key={r.id} className={`run-history__row${r.fresh ? ' run-history__row--new' : ''}`}>
           <span className="run-history__time">{r.time}</span>
           <span className="run-history__action">
             <span className="run-history__action-name">{r.action}</span>

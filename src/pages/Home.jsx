@@ -54,11 +54,10 @@ export default function Home() {
       {/* SERVICES */}
       <section id="services">
         <div className="section-inner">
-          <Reveal><p className="section-label">01 — Core Services</p></Reveal>
           <Reveal>
             <div className="services-head">
               <div>
-                <h2 className="page-title">Every system your<br />business needs to <em>scale.</em></h2>
+                <h2 className="page-title">Every system your<br />business needs to scale.</h2>
               </div>
               <p className="page-desc">Four automation verticals built to eliminate manual work and deploy AI across every touchpoint of your operations.</p>
             </div>
@@ -122,7 +121,6 @@ export default function Home() {
       {/* WORKFLOW */}
       <section id="workflow">
         <div className="section-inner">
-          <Reveal><p className="section-label">02 — Workflow Intelligence</p></Reveal>
           <div className="workflow-inner">
             <Reveal>
               <div className="flow-diagram">
@@ -190,7 +188,7 @@ export default function Home() {
             </Reveal>
             <Reveal>
               <div>
-                <h2 className="page-title">From input to <em>outcome.</em><br />Fully automated.</h2>
+                <h2 className="page-title">From input to outcome.<br />Fully automated.</h2>
                 <p className="page-desc" style={{ marginBottom: '2rem' }}>Every customer touchpoint, business process, and data flow orchestrated by AI — without a single manual step.</p>
                 <ul className="workflow-list">
                   <li>
@@ -219,72 +217,23 @@ export default function Home() {
       {/* INDUSTRIES */}
       <section className="tinted">
         <div className="section-inner">
-          <Reveal><p className="section-label">03 — Industry Solutions</p></Reveal>
           <Reveal>
             <div className="industries-head">
-              <h2 className="page-title">Built for <em>real businesses.</em></h2>
+              <h2 className="page-title">Built for real businesses.</h2>
               <p className="page-desc">Curcible automation adapts to your industry's specific workflows, compliance requirements, and customer patterns.</p>
             </div>
           </Reveal>
           <Reveal>
-            <div className="industries-grid">
-              <div className="industry-card">
-                <div className="industry-card__icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>
-                </div>
-                <div className="industry-card__name">Restaurants</div>
-                <div className="industry-card__sub">Orders · Bookings</div>
-              </div>
-              <div className="industry-card">
-                <div className="industry-card__icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
-                </div>
-                <div className="industry-card__name">Salons &amp; Spas</div>
-                <div className="industry-card__sub">Scheduling · Reminders</div>
-              </div>
-              <div className="industry-card">
-                <div className="industry-card__icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
-                </div>
-                <div className="industry-card__name">Clinics</div>
-                <div className="industry-card__sub">Appointments · Records</div>
-              </div>
-              <div className="industry-card">
-                <div className="industry-card__icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                </div>
-                <div className="industry-card__name">Real Estate</div>
-                <div className="industry-card__sub">Leads · Follow-ups</div>
-              </div>
-              <div className="industry-card">
-                <div className="industry-card__icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-                </div>
-                <div className="industry-card__name">HVAC Services</div>
-                <div className="industry-card__sub">Dispatch · Scheduling</div>
-              </div>
-              <div className="industry-card">
-                <div className="industry-card__icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                </div>
-                <div className="industry-card__name">Agencies</div>
-                <div className="industry-card__sub">Pipelines · Reporting</div>
-              </div>
-              <div className="industry-card">
-                <div className="industry-card__icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-                </div>
-                <div className="industry-card__name">SaaS Startups</div>
-                <div className="industry-card__sub">Onboarding · Support</div>
-              </div>
-              <div className="industry-card">
-                <div className="industry-card__icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </div>
-                <div className="industry-card__name">Consultants</div>
-                <div className="industry-card__sub">Intake · Proposals</div>
-              </div>
-            </div>
+            <ul className="industries-list">
+              <li className="industry"><span className="industry__name">Restaurants</span><span className="industry__sub">Orders · Bookings</span></li>
+              <li className="industry"><span className="industry__name">Salons &amp; Spas</span><span className="industry__sub">Scheduling · Reminders</span></li>
+              <li className="industry"><span className="industry__name">Clinics</span><span className="industry__sub">Appointments · Records</span></li>
+              <li className="industry"><span className="industry__name">Real Estate</span><span className="industry__sub">Leads · Follow-ups</span></li>
+              <li className="industry"><span className="industry__name">HVAC Services</span><span className="industry__sub">Dispatch · Scheduling</span></li>
+              <li className="industry"><span className="industry__name">Agencies</span><span className="industry__sub">Pipelines · Reporting</span></li>
+              <li className="industry"><span className="industry__name">SaaS Startups</span><span className="industry__sub">Onboarding · Support</span></li>
+              <li className="industry"><span className="industry__name">Consultants</span><span className="industry__sub">Intake · Proposals</span></li>
+            </ul>
           </Reveal>
         </div>
       </section>
@@ -295,8 +244,7 @@ export default function Home() {
           <div className="stack-inner">
             <Reveal>
               <div>
-                <p className="section-label">04 — Technology Stack</p>
-                <h2 className="page-title">Enterprise-grade tools.<br /><em>Real results.</em></h2>
+                <h2 className="page-title">Enterprise-grade tools.<br />Real results.</h2>
                 <p className="page-desc" style={{ marginBottom: '2rem' }}>We build on the most powerful AI infrastructure available — combining best-in-class platforms into unified intelligent systems.</p>
                 <a href="mailto:info@curcible.com" className="btn-ghost">
                   Get in touch
@@ -307,65 +255,38 @@ export default function Home() {
             <Reveal>
               <div className="stack-grid">
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.7 10.5 15M15.5 7.7 13.5 15"/></svg>
-                  </div>
                   <div className="stack-tile__name">n8n</div>
                   <div className="stack-tile__cat">Orchestration</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2 14.4 9.2 22 12 14.4 14.8 12 22 9.6 14.8 2 12 9.6 9.2 12 2Z"/></svg>
-                  </div>
                   <div className="stack-tile__name">OpenAI</div>
                   <div className="stack-tile__cat">AI Models</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  </div>
                   <div className="stack-tile__name">Vapi.ai</div>
                   <div className="stack-tile__cat">Voice AI</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="8" width="14" height="10" rx="3"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M12 8V5M9.5 5h5"/></svg>
-                  </div>
                   <div className="stack-tile__name">Botpress</div>
                   <div className="stack-tile__cat">Chatbots</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                  </div>
                   <div className="stack-tile__name">Twilio</div>
                   <div className="stack-tile__cat">Messaging</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-                  </div>
                   <div className="stack-tile__name">Docker</div>
                   <div className="stack-tile__cat">Infrastructure</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-                  </div>
                   <div className="stack-tile__name">GitHub Actions</div>
                   <div className="stack-tile__cat">Automation</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M17.5 19H6a4 4 0 0 1-.7-7.94 5.5 5.5 0 0 1 10.6-2.35A4.5 4.5 0 0 1 17.5 19Z"/></svg>
-                  </div>
                   <div className="stack-tile__name">Google Cloud</div>
                   <div className="stack-tile__cat">Cloud</div>
                 </div>
                 <div className="stack-tile">
-                  <div className="stack-tile__icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
-                  </div>
                   <div className="stack-tile__name">Airtable</div>
                   <div className="stack-tile__cat">Database</div>
                 </div>
@@ -378,10 +299,9 @@ export default function Home() {
       {/* PROCESS */}
       <section id="process" className="tinted">
         <div className="section-inner">
-          <Reveal><p className="section-label">05 — How We Work</p></Reveal>
           <Reveal>
             <div className="process-head">
-              <h2 className="page-title" style={{ maxWidth: 'none' }}>From discovery to <em>autonomous operations.</em></h2>
+              <h2 className="page-title" style={{ maxWidth: 'none' }}>From discovery to autonomous operations.</h2>
             </div>
           </Reveal>
           <Reveal>

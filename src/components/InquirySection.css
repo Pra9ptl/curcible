@@ -18,7 +18,7 @@
 .inquiry__field label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--color-muted-strong);
@@ -37,9 +37,9 @@
   padding: 0.75rem 0.9rem;
   transition: border-color var(--dur-fast);
 }
-.inquiry__field input:focus,
-.inquiry__field select:focus,
-.inquiry__field textarea:focus { outline: none; border-color: var(--color-plum); }
+.inquiry__field input:focus-visible,
+.inquiry__field select:focus-visible,
+.inquiry__field textarea:focus-visible { outline: 2px solid var(--color-plum); outline-offset: 2px; border-color: var(--color-plum); }
 .inquiry__field select { cursor: pointer; }
 .inquiry__field textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
 
