@@ -1,12 +1,15 @@
-import { useEffect } from 'react';
+import { usePageMeta } from '../seo.js';
+import { GA_ID } from '../analytics.js';
 import Nav from '../components/Nav.jsx';
 import { SimpleFooter } from '../components/Footer.jsx';
 import './Privacy.css';
 
 export default function Privacy() {
-  useEffect(() => {
-    document.title = 'Curcible — Privacy Policy';
-  }, []);
+  usePageMeta({
+    title: 'Curcible — Privacy Policy',
+    description: 'What Curcible collects, why, and how to ask us to delete it. Written in plain language.',
+    path: '/privacy',
+  });
 
   return (
     <div className="doc-page privacy-page">
@@ -33,10 +36,16 @@ export default function Privacy() {
         <section id="website">
           <div className="sec-head"><span className="sec-num">02</span><h2>This website</h2></div>
           <div className="body">
-            <p>curcible.com is a static marketing site. It has no accounts and no sign-in. The site itself does not set cookies and does not use analytics or advertising tools.</p>
-            <p>Two outside services are involved when you visit:</p>
+            <p>curcible.com is a static marketing site. It has no accounts and no sign-in. We do not use advertising tools.</p>
+            {GA_ID ? (
+              <p>We use Google Analytics 4 to count visits and see which pages are read. It sets cookies in your browser and sends Google your page views and approximate location. We do not turn on advertising personalisation, and it is skipped if your browser sends a Do Not Track signal. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from sites that use its services</a>.</p>
+            ) : (
+              <p>The site itself does not set cookies and does not use analytics.</p>
+            )}
+            <p>These outside services are involved when you visit:</p>
             <ul>
               <li><strong>Netlify</strong> hosts the site. Like any host, it processes standard server logs, such as your IP address, browser type and the pages requested, to deliver the site and keep it secure. See <a href="https://www.netlify.com/privacy/" rel="noopener">Netlify&rsquo;s privacy policy</a>.</li>
+              {GA_ID && <li><strong>Google Analytics</strong> measures how the site is used, as described above.</li>}
               <li><strong>Google Fonts</strong> supplies our typefaces. Your browser requests them from Google, which receives your IP address. See <a href="https://policies.google.com/privacy" rel="noopener">Google&rsquo;s privacy policy</a>.</li>
             </ul>
           </div>

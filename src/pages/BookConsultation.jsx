@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { usePageMeta } from '../seo.js';
 import Nav from '../components/Nav.jsx';
 import './BookConsultation.css';
 
@@ -9,9 +10,11 @@ const EMBED_URL = `${CALENDLY_URL}?background_color=f9f7f8&text_color=1c1618&pri
 export default function BookConsultation() {
   const [scriptError, setScriptError] = useState(false);
 
-  useEffect(() => {
-    document.title = 'Curcible — Book a Consultation';
-  }, []);
+  usePageMeta({
+    title: 'Curcible — Book a Free Consultation',
+    description: 'Book a free 30-minute call with Curcible to talk through what you want to automate in your business.',
+    path: '/book-a-consultation',
+  });
 
   useEffect(() => {
     // Force a fresh init on every visit to this route: Calendly's widget.js

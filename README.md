@@ -16,7 +16,7 @@ The site is a single-page React app (Vite + React Router) so every route shares 
 |---|---|
 | `index.html` | Vite entry shell — fonts, favicon, and the hidden Netlify Forms stub (must stay static HTML here for Netlify's form-detection bot) |
 | `src/main.jsx` | React root, wraps `<App />` in `<BrowserRouter>` |
-| `src/App.jsx` | Route table: `/`, `/website-discovery`, `/privacy`, `/brand-guidelines` |
+| `src/App.jsx` | Route table: `/`, `/website-discovery`, `/book-a-consultation`, `/privacy`, `/terms`, `/thank-you`. New routes also need an entry in `netlify.toml` and `public/sitemap.xml`; unknown URLs get a real 404 (`public/404.html`) |
 | `src/styles/tokens.css` | Design tokens — single source of truth for colour, type, shape, motion |
 | `src/styles/global.css` | Resets + shared button/chip primitives |
 | `src/components/` | `Nav`, `Footer` (shared across every route), `ScrollToTop` |

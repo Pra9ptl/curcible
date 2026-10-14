@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { usePageMeta } from '../seo.js';
 import Nav from '../components/Nav.jsx';
 import { SimpleFooter } from '../components/Footer.jsx';
 import './WebsiteDiscovery.css';
@@ -13,9 +14,12 @@ export default function WebsiteDiscovery() {
   const [toast, setToast] = useState({ message: '', show: false });
   const hideTimer = useRef(null);
 
-  useEffect(() => {
-    document.title = 'Curcible — Website Discovery';
-  }, []);
+  usePageMeta({
+    title: 'Curcible — Website Discovery',
+    description: 'Curcible client questionnaire for scoping a website project.',
+    path: '/website-discovery',
+    noindex: true,
+  });
 
   function showToast(message) {
     setToast({ message, show: true });

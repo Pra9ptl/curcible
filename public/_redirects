@@ -1,2 +1,2 @@
-# SPA fallback. Static files (including /media/*) are served first.
-/*    /index.html   200
+# Routing lives in netlify.toml (explicit page routes + a real 404).
+# Netlify reads this file first, so it is intentionally empty of rules.

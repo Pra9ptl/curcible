@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { UTM_FIELDS, readCampaign } from '../attribution.js';
 import './InquirySection.css';
 
-const initialForm = { name: '', business: '', email: '', phone: '', message: '', heard_about: '' };
+const initialForm = { name: '', business: '', email: '', phone: '', message: '', heard_about: '', 'bot-field': '' };
 
 const HEARD_ABOUT = [
   'Instagram',
@@ -18,7 +19,8 @@ const HEARD_ABOUT = [
 // register the form; this component just submits to it.
 export default function InquirySection() {
   const [form, setForm] = useState(initialForm);
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [status, setStatus] = useState('idle'); // idle | sending | error
+  const navigate = useNavigate();
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -31,7 +33,8 @@ export default function InquirySection() {
 
     const payload = new URLSearchParams();
     payload.append('form-name', 'inquiry');
-    payload.append('bot-field', '');
+    // Honeypot: people never see this field, so anything in it is a bot.
+    payload.append('bot-field', form['bot-field']);
     payload.append('name', form.name);
     payload.append('business', form.business);
     payload.append('email', form.email);
@@ -50,8 +53,8 @@ export default function InquirySection() {
         body: payload.toString(),
       });
       if (!res.ok) throw new Error(`Bad response: ${res.status}`);
-      setStatus('success');
       setForm(initialForm);
+      navigate('/thank-you');
     } catch (err) {
       setStatus('error');
     }
@@ -71,56 +74,55 @@ export default function InquirySection() {
           </div>
 
           <div className="inquiry-card">
-            {status === 'success' ? (
-              <div className="inquiry__status">Thanks — your message is on its way. We reply within one business day.</div>
-            ) : (
-              <form onSubmit={handleSubmit}>
-                <div className="inquiry__split">
-                  <div className="inquiry__field">
-                    <label htmlFor="inquiry-name">Name</label>
-                    <input id="inquiry-name" name="name" type="text" required value={form.name} onChange={handleChange} />
-                  </div>
-                  <div className="inquiry__field">
-                    <label htmlFor="inquiry-email">Email</label>
-                    <input id="inquiry-email" name="email" type="email" required value={form.email} onChange={handleChange} />
-                  </div>
-                </div>
-
-                <div className="inquiry__split">
-                  <div className="inquiry__field">
-                    <label htmlFor="inquiry-business">Business Name</label>
-                    <input id="inquiry-business" name="business" type="text" required value={form.business} onChange={handleChange} />
-                  </div>
-                  <div className="inquiry__field">
-                    <label htmlFor="inquiry-phone">Phone</label>
-                    <input id="inquiry-phone" name="phone" type="tel" required value={form.phone} onChange={handleChange} />
-                  </div>
-                </div>
-
+            <form onSubmit={handleSubmit}>
+              <p className="inquiry__trap" aria-hidden="true">
+                <label>Leave this empty <input name="bot-field" type="text" tabIndex={-1} autoComplete="off" value={form['bot-field']} onChange={handleChange} /></label>
+              </p>
+              <div className="inquiry__split">
                 <div className="inquiry__field">
-                  <label htmlFor="inquiry-message">What can we help with?</label>
-                  <textarea id="inquiry-message" name="message" required value={form.message} onChange={handleChange}></textarea>
+                  <label htmlFor="inquiry-name">Name</label>
+                  <input id="inquiry-name" name="name" type="text" required value={form.name} onChange={handleChange} />
                 </div>
-
                 <div className="inquiry__field">
-                  <label htmlFor="inquiry-heard">How did you hear about us?</label>
-                  <select id="inquiry-heard" name="heard_about" value={form.heard_about} onChange={handleChange}>
-                    <option value="">Choose one (optional)</option>
-                    {HEARD_ABOUT.map((option) => (
-                      <option key={option} value={option}>{option}</option>
-                    ))}
-                  </select>
+                  <label htmlFor="inquiry-email">Email</label>
+                  <input id="inquiry-email" name="email" type="email" required value={form.email} onChange={handleChange} />
                 </div>
+              </div>
 
-                {status === 'error' && (
-                  <div className="inquiry__status">Could not send right now — check your connection and try again, or email info@curcible.com directly.</div>
-                )}
+              <div className="inquiry__split">
+                <div className="inquiry__field">
+                  <label htmlFor="inquiry-business">Business Name</label>
+                  <input id="inquiry-business" name="business" type="text" required value={form.business} onChange={handleChange} />
+                </div>
+                <div className="inquiry__field">
+                  <label htmlFor="inquiry-phone">Phone</label>
+                  <input id="inquiry-phone" name="phone" type="tel" required value={form.phone} onChange={handleChange} />
+                </div>
+              </div>
 
-                <button type="submit" className="btn-primary inquiry__submit" disabled={status === 'sending'}>
-                  {status === 'sending' ? 'Sending…' : 'Send Message'}
-                </button>
-              </form>
-            )}
+              <div className="inquiry__field">
+                <label htmlFor="inquiry-message">What can we help with?</label>
+                <textarea id="inquiry-message" name="message" required value={form.message} onChange={handleChange}></textarea>
+              </div>
+
+              <div className="inquiry__field">
+                <label htmlFor="inquiry-heard">How did you hear about us?</label>
+                <select id="inquiry-heard" name="heard_about" value={form.heard_about} onChange={handleChange}>
+                  <option value="">Choose one (optional)</option>
+                  {HEARD_ABOUT.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
+
+              {status === 'error' && (
+                <div className="inquiry__status">Could not send right now — check your connection and try again, or email info@curcible.com directly.</div>
+              )}
+
+              <button type="submit" className="btn-primary inquiry__submit" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Send Message'}
+              </button>
+            </form>
           </div>
         </div>
       </div>

@@ -1,13 +1,15 @@
-import { useEffect } from 'react';
+import { usePageMeta } from '../seo.js';
 import { Link } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import { SimpleFooter } from '../components/Footer.jsx';
 import './Terms.css';
 
 export default function Terms() {
-  useEffect(() => {
-    document.title = 'Curcible — Terms of Service';
-  }, []);
+  usePageMeta({
+    title: 'Curcible — Terms of Service',
+    description: 'The terms that apply when you use curcible.com and work with Curcible.',
+    path: '/terms',
+  });
 
   return (
     <div className="doc-page terms-page">

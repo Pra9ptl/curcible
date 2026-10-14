@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Nav from '../components/Nav.jsx';
 import { FullFooter } from '../components/Footer.jsx';
 import RunHistoryCard from '../components/RunHistoryCard.jsx';
 import InquirySection from '../components/InquirySection.jsx';
 import Reveal from '../components/Reveal.jsx';
+import FaqSection from '../components/FaqSection.jsx';
+import { usePageMeta } from '../seo.js';
 import './Home.css';
 
 const NAV_LINKS = [
@@ -12,12 +13,15 @@ const NAV_LINKS = [
   { href: '#workflow', label: 'Workflow' },
   { href: '#stack', label: 'Stack' },
   { href: '#process', label: 'Process' },
+  { href: '#faq', label: 'FAQ' },
 ];
 
 export default function Home() {
-  useEffect(() => {
-    document.title = 'Curcible — AI Automation Studio';
-  }, []);
+  usePageMeta({
+    title: 'Curcible — AI Automation Studio',
+    description: 'Curcible builds AI-powered automation systems that give small businesses the operational leverage of enterprises. Scheduling, voice receptionists, workflows and orders.',
+    path: '/',
+  });
 
   return (
     <div className="home">
@@ -374,6 +378,8 @@ export default function Home() {
           </div>
         </Reveal>
       </section>
+
+      <FaqSection />
 
       <InquirySection />
 

@@ -65,3 +65,12 @@
   .inquiry-card { padding: 1.5rem; }
   .inquiry__split { grid-template-columns: 1fr; }
 }
+
+/* Honeypot field: off-screen rather than display:none so bots still fill it. */
+.inquiry__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
