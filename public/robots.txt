@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /thank-you
-Disallow: /website-discovery
 
 Sitemap: https://curcible.com/sitemap.xml

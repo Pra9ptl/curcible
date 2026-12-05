@@ -1,42 +1,36 @@
+# Plain static site: no build step, Netlify serves the public folder as it is.
 [build]
-  command = "npm run build"
-  publish = "dist"
+  command = "echo static site, no build"
+  publish = "public"
 
-# Real pages get the SPA shell. Anything else gets a true 404 status with the
-# branded 404.html, so search engines do not index mistyped URLs as pages.
-# Static files (including /assets, /media, robots.txt, sitemap.xml) are served
-# before any rule here (no force).
-# When you add a route in src/App.jsx, add it here and in public/sitemap.xml.
-[[redirects]]
-  from = "/"
-  to = "/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/book-a-consultation"
-  to = "/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/website-discovery"
-  to = "/index.html"
-  status = 200
-
+# Clean URLs for the two legal pages.
 [[redirects]]
   from = "/privacy"
-  to = "/index.html"
+  to = "/privacy.html"
   status = 200
 
 [[redirects]]
   from = "/terms"
-  to = "/index.html"
+  to = "/terms.html"
   status = 200
+
+# Links from the old site keep working.
+[[redirects]]
+  from = "/book-a-consultation"
+  to = "/#book"
+  status = 301
+
+[[redirects]]
+  from = "/website-discovery"
+  to = "/#book"
+  status = 301
 
 [[redirects]]
   from = "/thank-you"
-  to = "/index.html"
-  status = 200
+  to = "/"
+  status = 301
 
+# Real files (including /assets and /media) are served before this rule.
 [[redirects]]
   from = "/*"
   to = "/404.html"
