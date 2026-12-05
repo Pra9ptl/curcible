@@ -55,35 +55,45 @@
   if (calm) document.querySelector('.card').style.transition = 'none';
 
   const NAME = Object.fromEntries(SITES.map(([n, name]) => [n, name]));
-  // What each site's opening, middle and closing section shows; a site is offered for a row only if it has a clip for it.
-  const LOOK = {
-    top: {
-      stillvik: 'a large light title over a drawn purple fjord with a glowing cabin', ridgeway: 'a centred title over a farmhouse at dusk with a morning and night toggle',
-      quillon: 'a centred title over a curved strip of room photos', moth: 'a poster-scale wordmark behind a portrait on electric blue',
-      fennec: 'a 3D red panda beside a handwritten-style title', saltwake: 'an engraved-style title beside a drawn sailing ship',
-      haywell: 'a centred serif title over a floating blossom tree', melli: 'a heavy black title over a bee on a purple flower',
-      vell: 'a runway look beside a column of products', pellharrow: 'a serif title beside a drawn building with three question tabs',
-    },
-    mid: {
-      stillvik: 'cabin cards beside a misty photo', quillon: 'three dark cards with lit icons, one per hour of the day',
-      moth: 'a list of names on a navy panel beside a large rope photo', saltwake: 'a dark menu list beside one large photo',
-      haywell: 'one large statement over a blossom close-up', melli: 'a numbered story that follows the bee from flower to flower',
-      pellharrow: 'dark floor-by-floor cards from ground floor to attic',
-    },
-    end: {
-      stillvik: 'a rounded photo card asking for dates above a three-column footer', ridgeway: 'a dark closing box over a giant faded wordmark',
-      quillon: 'a dark closing box above a large wordmark', fennec: 'a dark photo panel for ordering ahead over a pale footer',
-      saltwake: 'house-rule cards over a dark footer with a large wordmark', melli: 'a dark closing box over a faded wordmark',
-      vell: 'a snowy mountain photo behind the footer and a large wordmark',
-    },
+  // Curcible Sites demo: pick a header, a feature and a footer from different designs. The preview sketches them as ONE site:
+  // each pick sets its section's layout, the header's design sets colours and type for all three, and photos are tinted to match.
+  // A section is offered for a row only if that site has a picture of it.
+  const KIND = {
+    top: { stillvik: 'center', ridgeway: 'center', quillon: 'center', haywell: 'center', moth: 'poster', melli: 'poster', fennec: 'split', saltwake: 'split', vell: 'split', pellharrow: 'split' },
+    mid: { stillvik: 'cards', quillon: 'cards', pellharrow: 'cards', moth: 'list', saltwake: 'list', haywell: 'statement', melli: 'steps' },
+    end: { ridgeway: 'box', quillon: 'box', melli: 'box', stillvik: 'photo', fennec: 'photo', vell: 'photo', saltwake: 'rules' },
   };
-  const lab = $('#lab'), said = $('#said'), parts = { top: $('.part.top'), mid: $('.part.mid'), end: $('.part.end') };
-  // Each row offers three different sites, drawn at random on every visit, each shown by that row's own section.
+  const SERIF = ['"Young Serif",Georgia,serif', 400, '100%'];
+  const FACE = { stillvik: ['Archivo', 400, '100%'], ridgeway: ['Archivo', 700, '100%'], moth: ['Archivo', 800, '125%'], melli: ['Archivo', 800, '115%'], vell: ['Archivo', 500, '100%'], quillon: SERIF, fennec: SERIF, saltwake: SERIF, haywell: SERIF, pellharrow: SERIF };
+  const PAL = Object.fromEntries(SITES.map((s) => [s[0], s[4]]));
+  const L = (w) => `<i class="ln" style="width:${w}%"></i>`;
+  const pic = (n, k) => `<span class="mi"><img src="/assets/${n}-${k}.webp" alt=""></span>`;
+  const nav = '<nav class="mn"><b>Your name</b><i></i><i></i><i></i><u></u></nav>';
+  const cols = `<div class="mcol"><div>${L(80)}${L(55)}${L(70)}</div><div>${L(70)}${L(85)}</div><div>${L(60)}${L(75)}</div></div>`;
+  const TOP = {
+    center: (n) => `${nav}<div class="mh mh-c">${pic(n, 'top')}<h4>Made for the way you work</h4>${L(46)}<u></u></div>`,
+    poster: (n) => `${nav}<div class="mh mh-p"><h4>Your name</h4>${pic(n, 'top')}${L(42)}${L(28)}</div>`,
+    split: (n) => `${nav}<div class="mh mh-s"><div><h4>Made for the way you work</h4>${L(90)}${L(70)}<u></u></div>${pic(n, 'top')}</div>`,
+  };
+  const MID = {
+    cards: () => `<h5>What you offer</h5><div class="mc">${`<div><s></s>${L(80)}${L(55)}</div>`.repeat(3)}</div>`,
+    list: (n) => `<div class="ml"><div><h5>What you offer</h5>${`<p>${L(65)}</p>`.repeat(4)}</div>${pic(n, 'mid')}</div>`,
+    statement: (n) => `<h4 class="ms">One clear promise, said plainly.</h4>${pic(n, 'mid')}`,
+    steps: (n) => `<div class="mp"><div><h5>How it works</h5>${[1, 2, 3].map((i) => `<p><b>0${i}</b>${L(70)}</p>`).join('')}</div>${pic(n, 'mid')}</div>`,
+  };
+  const END = {
+    box: () => `<div class="mb"><h5>Come and say hello</h5><u></u></div>${cols}<h4 class="mw">Your name</h4>`,
+    photo: (n) => `<div class="mpc">${pic(n, 'end')}<h5>Come and say hello</h5><u></u></div>${cols}`,
+    rules: () => `<div class="mr">${`<div>${L(75)}${L(50)}</div>`.repeat(3)}</div><div class="mdk"><h4 class="mw">Your name</h4>${cols}</div>`,
+  };
+  const tag = (t, n) => `<em class="mt">${t} · ${NAME[n]}</em>`;
+  const lab = $('#lab'), said = $('#said'), frame = $('#frame');
+  // Each row offers three different sites, drawn at random on every visit.
   const draw = (list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, 3); };
   lab.querySelectorAll('fieldset').forEach((f) => {
     const k = f.querySelector('input').name;
     f.querySelectorAll('label').forEach((l) => l.remove());
-    draw(Object.keys(LOOK[k])).forEach((n, i) => {
+    draw(Object.keys(KIND[k])).forEach((n, i) => {
       const l = document.createElement('label');
       l.innerHTML = `<input type="radio" name="${k}" value="${n}"${i ? '' : ' checked'}><img src="/assets/${n}-${k}.webp" alt="" width="512" height="320"><span></span>`;
       l.lastChild.textContent = NAME[n];
@@ -92,11 +102,12 @@
   });
   const pick = () => Object.fromEntries(new FormData(lab));
   const show = () => {
-    const c = pick();
-    for (const k in parts) {
-      parts[k].style.backgroundImage = `url(/assets/${c[k]}-${k}.webp)`;
-    }
-    said.textContent = `Top from ${NAME[c.top]}, middle from ${NAME[c.mid]}, end from ${NAME[c.end]}. Three finished designs, one page. Curcible Sites then draws them into one look.`;
+    const c = pick(), p = PAL[c.top], f = FACE[c.top], m = KIND.mid[c.mid], e = KIND.end[c.end];
+    frame.innerHTML = `<div class="mini" style="--bg:${p[1]};--ink:${p[0]};--acc:${p[4]};--hf:${f[0]};--hw:${f[1]};--hs:${f[2]}">`
+      + `<header class="m1">${TOP[KIND.top[c.top]](c.top)}${tag('Header', c.top)}</header>`
+      + `<section class="m2 m2-${m}">${MID[m](c.mid)}${tag('Feature', c.mid)}</section>`
+      + `<footer class="m3 m3-${e}">${END[e](c.end)}${tag('Footer', c.end)}</footer></div>`;
+    said.textContent = `Header from ${NAME[c.top]}, feature from ${NAME[c.mid]}, footer from ${NAME[c.end]}, drawn as one site: ${NAME[c.top]}'s colours and type carry through all three. A rough sketch of the idea, not the finished page.`;
   };
   lab.addEventListener('change', show);
   lab.addEventListener('submit', (e) => e.preventDefault());

@@ -99,6 +99,8 @@ let t0 = 0; // when the scene first showed: the slab settles into place over the
 const place = () => {
   const turn = span(p, .25, 1.15), near = span(p, 1, 1.5), out = span(p, 1.6, 2.15);
   gOut = out;
+  // Outside the gallery, wind it back to the hero (nearest turn) and reset the pause, so every entry starts centred on it.
+  if (out < .9) { sel = Math.round(gal / N) * N; holdUntil = performance.now() + 2500; }
   const side = narrow ? 0 : mix(2.85, -2.5, turn) * (1 - out);
   hero.position.set(side, narrow ? mix(-.1, .0, out) : 0, 0);
   hero.position.y += Math.sin(time * .8) * .04 + .12;
