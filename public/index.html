@@ -18,6 +18,7 @@
 <meta name="twitter:image" content="https://curcible.com/assets/curcible-og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Curcible","url":"https://curcible.com","logo":"https://curcible.com/assets/curcible-mark-email.png","email":"info@curcible.com","telephone":"+1-469-905-2472","sameAs":["https://www.instagram.com/cur.cible","https://www.facebook.com/cur.cible","https://www.youtube.com/@c-ur-cible"]}</script>
 <script src="/ga.js" defer></script>
+<script>/* hold the hero back until the 3D is ready, so nothing jumps; show it anyway after 3s */document.documentElement.classList.add('boot');setTimeout(function(){document.documentElement.classList.replace('boot','ready')},3000)</script>
 <link rel="icon" href="/assets/curcible-mark-ink.svg">
 <title>Curcible: websites and the work behind them</title>
 <meta name="description" content="Curcible builds websites and the automations behind them for small businesses: answering, booking, following up, WhatsApp orders and connecting tools.">
@@ -44,16 +45,24 @@ html:not(.gl) .right{justify-content:flex-start}
 html:not(.gl) .beats section{min-height:0;padding-block:72px}html:not(.gl) .beats section:first-of-type{min-height:100vh;min-height:100svh}
 .wrap{width:min(1360px,100% - 48px);margin-inline:auto}
 .head{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
-.head h2,.how h2{font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:.96;font-size:clamp(36px,4.6vw,76px);max-width:9em}
+.head h2{font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:.96;font-size:clamp(36px,4.6vw,76px);max-width:9em}
 .head p{max-width:32em}
-.behind,.sites,.fusion,.how{position:relative;z-index:3;padding:clamp(88px,11vw,160px) 0}
+.behind,.sites,.fusion{position:relative;z-index:3;padding:clamp(88px,11vw,160px) 0}
 .behind{background:var(--ink);color:var(--white)}
-.rack{list-style:none;padding:0;display:grid;gap:12px}
-.rack li{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:12px 32px;align-items:center;background:var(--white);color:var(--ink);border-radius:14px;padding:22px 26px}
-.rack li:nth-child(odd){background:var(--ink2);color:var(--white)}
-.rack h3{font-weight:700;font-stretch:108%;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em}
-.rack p{font-size:17px}
-.master{margin-top:28px;font-size:17px}
+.rack{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.rack li{background:var(--ink2);border-radius:18px;padding:0 22px 26px}
+.rack img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.rack li:hover img{transform:translateY(-6px) rotate(-3deg)}
+.rack h3{font-weight:700;font-stretch:108%;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.02em;margin-bottom:8px}
+.rack p,.steps p{font-size:16px;color:var(--mute-d)}
+.how{margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--ink2);scroll-margin-top:96px}
+.how h3{font-weight:700;font-stretch:108%;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;margin-bottom:28px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:58px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--acc-ink);display:grid;place-items:center;font-weight:700}
+.steps li:last-child::before{background:#3DF59A}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:54px;right:-26px;height:1px;background:var(--mute)}
+.steps h4{font-weight:700;font-stretch:108%;font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
 .behind :focus-visible{outline-color:var(--white)}
 .sites{background:var(--studio)}
 .sites{padding:clamp(84px,9vh,120px) 0 clamp(48px,6vh,80px);min-height:100vh;min-height:100svh;display:flex;align-items:center}
@@ -105,18 +114,20 @@ fieldset input:focus-visible+img{outline:3px solid var(--acc-t);outline-offset:3
 .part{aspect-ratio:16/10;background-size:100% auto;background-repeat:no-repeat;transition:background-image .3s}
 .said{margin:0;font-size:16px;background:var(--studio);border-radius:12px;padding:16px 18px;min-height:3.2em}
 .said q{font-family:ui-monospace,Consolas,monospace;font-size:14.5px;quotes:none}
-.how{background:var(--studio)}
-.how h2{margin-bottom:clamp(40px,5vw,72px)}
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.steps svg{width:160px;height:auto;margin-bottom:18px}
-.steps h3{font-weight:700;font-stretch:108%;font-size:28px;letter-spacing:-.02em;margin-bottom:10px}
 .solo{max-width:26em;margin-top:24px;color:var(--mute-d)}
+.tag{display:inline-block;margin-bottom:16px;padding:5px 12px;border-radius:999px;border:1px solid var(--acc-t);color:var(--acc-t);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:clamp(40px,5vw,64px);counter-reset:f}
+.flow li{counter-increment:f;background:var(--studio);border-radius:18px;padding:22px 24px 24px}
+.flow li::before{content:"0" counter(f);display:block;font-weight:700;font-size:14px;color:var(--acc-t);margin-bottom:18px}
+.flow h3{font-weight:700;font-stretch:108%;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.02em;margin-bottom:6px}.flow p{font-size:16px;color:var(--mute)}
+.me,.wave{display:block;height:auto;background:radial-gradient(closest-side at 50% 46%,rgba(185,163,255,.2),rgba(185,163,255,.07) 60%,transparent)}
+.how{display:grid;grid-template-columns:clamp(120px,12vw,170px) 1fr;column-gap:clamp(28px,4vw,56px);align-items:end}.how .me{grid-row:1/3;width:100%}.how h3{align-self:end}
+.hi{display:grid;grid-template-columns:1fr auto;column-gap:32px;align-items:end}.hi h2{grid-column:1/-1}.wave{width:clamp(120px,12vw,170px);margin-top:24px}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}.foot nav a{margin:0}
 .brand{display:flex;gap:10px;align-items:center;text-decoration:none;font:400 23px/1 "Young Serif",Georgia,serif;letter-spacing:-.02em}
 .brand svg{height:30px;width:auto}.brand i{font-style:normal;color:var(--acc-t)}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--accent);color:var(--acc-ink);font-weight:600;text-decoration:none;border:0;font-size:17px;transition:background-color .2s,color .2s}
 .btn:hover{background:var(--ink);color:var(--white)}
-.bar .book{transition:opacity .3s,visibility 0s}.atcontact .bar .book{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .bar .btn{min-height:44px;font-size:15px;padding:0 20px}
 .beats{position:relative}
 .beats section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px max(24px,calc((100vw - 1360px)/2)) 70px}
@@ -126,18 +137,18 @@ h2{font-size:clamp(36px,4.6vw,76px);max-width:8em}
 .beats p{max-width:27em;margin:24px 0 30px}
 .beats .in{position:relative;z-index:2}
 #c,.still{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-#c{opacity:0;transition:opacity .8s}
+#c{opacity:0;transition:opacity 1.6s ease .1s}
 .still{object-fit:cover;object-position:70% 50%;width:52vw;height:auto;left:auto;right:4vw;top:24vh;position:absolute;inset:24vh 4vw auto auto}
 .gl #c{opacity:1}.gl .still{display:none}
 .gl .beats section{min-height:150vh;min-height:150svh}
 .gl .beats .in{opacity:0;transition:opacity .35s}.gl .beats .in.on{opacity:1}
 .gl .beats .in:not(.on){visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .gl .beats .in{position:sticky;top:26vh;align-self:flex-start}
-.right{justify-content:flex-end}
+.right{justify-content:flex-end}.right p{max-width:20em}
 .dark{color:var(--white)}
 .top{top:13vh!important}
 .gl .beats,.gl .beats section{pointer-events:none}.gl .beats .in{pointer-events:auto}
-.contact{position:relative;z-index:3;background:var(--ink);color:var(--white);padding:clamp(80px,11vw,160px) max(24px,calc((100vw - 1360px)/2));display:grid;grid-template-columns:1.1fr 1fr;gap:40px 64px;align-items:end}
+.contact{position:relative;z-index:3;background:var(--ink);color:var(--white);padding:clamp(80px,11vw,160px) max(24px,calc((100vw - 1360px)/2)) clamp(40px,4vw,56px);display:grid;grid-template-columns:1.1fr 1fr;gap:40px 64px;align-items:end}
 .contact h2{font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:.96;font-size:clamp(36px,4.6vw,76px);max-width:8em}
 .contact ul{list-style:none;padding:0;font-size:clamp(20px,1.8vw,28px)}
 .contact li{display:flex;gap:24px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--ink2)}
@@ -147,18 +158,27 @@ h2{font-size:clamp(36px,4.6vw,76px);max-width:8em}
 .contact h2+p{font-size:17px}
 .contact .btn:hover,.night .btn:hover{background:var(--white);color:var(--ink)}
 .contact :focus-visible{outline-color:var(--accent)}
-.cal{grid-column:1/-1;scroll-margin-top:96px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 64px;align-items:start;padding:clamp(22px,3.4vw,44px);border:1px solid var(--ink2);border-radius:20px;color-scheme:dark;background:radial-gradient(120% 160% at 0 0,rgba(185,163,255,.12),transparent 60%)}.cal [hidden]{display:none!important}.nw{white-space:nowrap}.cal .nw{display:inline;margin:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cal h3{margin:0 0 8px;font-size:clamp(24px,2.4vw,30px);font-weight:750;font-stretch:108%;letter-spacing:-.01em}.cal .tz{margin:0;font-size:16px;color:var(--mute-d)}.chosen{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:20px 0 0;font-size:18px}.chosen b{font-weight:650}.more,.change{justify-self:start;padding:6px 0;border:0;background:none;font:inherit;font-size:15px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.step{display:grid;gap:14px}.soon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.soon button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:0 18px;border-radius:14px;border:1px solid #8A789C;background:none;color:var(--white);font:inherit;font-size:16px;text-align:left;cursor:pointer;transition:background-color .2s,border-color .2s}.soon button span{color:var(--mute-d)}.soon button b{font-weight:600;white-space:nowrap}.soon button:hover{border-color:var(--accent);background:var(--ink2)}.soon p{grid-column:1/-1;margin:0;min-height:56px;display:flex;align-items:center;color:var(--mute-d)}.alt{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.cal label{display:grid;gap:6px;font-size:15px;color:var(--mute-d)}.cal input,.cal select,.cal textarea{font:inherit;font-size:17px;color:var(--white);background:var(--ink2);border:1px solid #9C8BAE;border-radius:10px;padding:11px 14px;min-height:48px;width:100%}.cal select{appearance:none;padding-right:40px;cursor:pointer;background:var(--ink2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2B5CC' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/18px}.cal textarea{resize:vertical;min-height:84px}.cal [aria-invalid=true]{border-color:#FFB8C6}.go{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--accent);background:none;color:var(--accent);font:inherit;font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap}.go:hover{background:var(--accent);color:var(--acc-ink)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cal .btn{grid-column:auto;justify-self:start;justify-content:center;min-width:200px}.cal .btn:disabled{opacity:.6;cursor:progress}.msg{margin:12px 0 0;min-height:1.5em;font-size:15px;color:var(--mute-d)}.msg:empty{margin:0}.msg.bad{color:#FFB8C6}.hp{position:absolute;left:-9999px;width:1px;overflow:hidden}.nojs{grid-column:1/-1;margin:0;font-size:17px;color:var(--mute-d)}.contact .cal a{color:var(--accent)}.js .cal:not(.off) .nojs,html:not(.js) .cal>:not(.nojs),.cal.off>:not(.nojs){display:none}.done{grid-column:1/-1;display:grid;gap:10px}.done h3{font-size:clamp(28px,3vw,40px);margin:0}.done p{margin:0;font-size:18px;color:var(--mute-d)}.done:focus{outline:none}
+.cal{grid-column:1/-1;scroll-margin-top:96px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 64px;align-items:start;padding:clamp(22px,3.4vw,44px);border:1px solid var(--ink2);border-radius:20px;color-scheme:dark;background:radial-gradient(120% 160% at 0 0,rgba(185,163,255,.12),transparent 60%)}.cal [hidden]{display:none!important}.nw{white-space:nowrap}.cal .nw{display:inline;margin:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cal h3{margin:0 0 8px;font-size:clamp(24px,2.4vw,30px);font-weight:750;font-stretch:108%;letter-spacing:-.01em}.cal .tz{margin:0;font-size:16px;color:var(--mute-d)}.chosen{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:20px 0 0;font-size:18px}.chosen b{font-weight:650}.more,.change{justify-self:start;padding:6px 0;border:0;background:none;font:inherit;font-size:15px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.step{display:grid;gap:14px}.soon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.soon button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:0 18px;border-radius:14px;border:1px solid #8A789C;background:none;color:var(--white);font:inherit;font-size:16px;text-align:left;cursor:pointer;transition:background-color .2s,border-color .2s}.soon button span{color:var(--mute-d)}.soon button b{font-weight:600;white-space:nowrap}.soon button:hover{border-color:var(--accent);background:var(--ink2)}.soon p{grid-column:1/-1;margin:0;min-height:56px;display:flex;align-items:center;color:var(--mute-d)}.alt{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.cal label{display:grid;gap:6px;font-size:15px;color:var(--mute-d)}.cal input,.cal select,.cal textarea{font:inherit;font-size:17px;color:var(--white);background:var(--ink2);border:1px solid #9C8BAE;border-radius:10px;padding:11px 14px;min-height:48px;width:100%}.cal select{appearance:none;padding-right:40px;cursor:pointer;background:var(--ink2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2B5CC' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/18px}.cal textarea{resize:vertical;min-height:84px}.cal [aria-invalid=true]{border-color:#FFB8C6}.go{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--accent);background:none;color:var(--accent);font:inherit;font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap}.go:hover{background:var(--accent);color:var(--acc-ink)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cal .btn{grid-column:auto;justify-self:start;justify-content:center;min-width:200px}.cal .btn:disabled{opacity:.6;cursor:progress}.msg{margin:12px 0 0;min-height:1.5em;font-size:15px;color:var(--mute-d)}.msg:empty{margin:0;min-height:0}.msg.bad{color:#FFB8C6}.hp{position:absolute;left:-9999px;width:1px;overflow:hidden}.nojs{grid-column:1/-1;margin:0;font-size:17px;color:var(--mute-d)}.contact .cal a{color:var(--accent)}.js .cal:not(.off) .nojs,html:not(.js) .cal>:not(.nojs),.cal.off>:not(.nojs){display:none}.done{grid-column:1/-1;display:grid;gap:10px}.done h3{font-size:clamp(28px,3vw,40px);margin:0}.done p{margin:0;font-size:18px;color:var(--mute-d)}.done:focus{outline:none}
 .foot{position:relative;z-index:3;background:var(--ink);color:var(--mute-d);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:24px max(24px,calc((100vw - 1360px)/2)) 32px;font-size:15px;border-top:1px solid var(--ink2)}
 .foot a{color:var(--mute-d)}
+@media(min-width:821px) and (max-width:1180px){.rack{grid-template-columns:repeat(6,1fr)}.rack li{grid-column:span 2}.rack li:nth-child(n+4){grid-column:span 3;display:grid;grid-template-columns:160px 1fr;column-gap:20px;align-content:center;padding:10px 22px 10px 10px}.rack li:nth-child(n+4) img{grid-row:1/3}.rack li:nth-child(n+4) h3{align-self:end}}
 @media(max-width:1080px){.links{display:none}.menu{display:block}}
 @media(max-width:820px){
- .head,.lab,.steps,.show{grid-template-columns:1fr}.out{position:static}.frame{width:min(100%,400px)}.stage{width:100%}.sites{min-height:0;display:block}.rack li{grid-template-columns:1fr;padding:18px 20px}
+ .head,.lab,.steps,.show{grid-template-columns:1fr}.out{position:static}.frame{width:min(100%,400px)}.stage{width:100%}.sites{min-height:0;display:block}.rack{grid-template-columns:1fr}.rack li{display:grid;grid-template-columns:104px 1fr;column-gap:16px;align-content:center;padding:14px 18px 14px 10px}.rack img{grid-row:1/3}.rack h3{align-self:end;margin-bottom:4px}.steps li::after{display:none}
  .bar .brand span{font-size:21px}.bar{gap:8px}
+ .flow{grid-template-columns:1fr}.how{grid-template-columns:96px 1fr;align-items:center}.how .me{grid-row:1}.how .steps{grid-column:1/-1}.wave{width:110px}
  .contact{grid-template-columns:1fr}.contact .btn{grid-column:1}.cal{grid-template-columns:1fr}.alt{grid-template-columns:1fr 1fr}.alt .go{grid-column:1/-1;justify-self:start}.pair{grid-template-columns:1fr}.cal .btn{justify-self:stretch}.contact li{display:block}.contact li span{display:flex;margin-bottom:4px}
  .gl .beats .in{top:86px}.beats section{align-items:flex-start}.right{justify-content:flex-start}
  .beats p{margin:14px 0 18px;font-size:17px}.still{width:90vw;inset:62vh 5vw auto auto}
 }
 @media(max-width:520px){.soon,.alt{grid-template-columns:1fr}.alt .go{justify-self:stretch}}
+.rv{opacity:0;transform:translateY(24px);filter:blur(4px);transition:opacity 1s cubic-bezier(.2,.7,.2,1) var(--d),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d),filter 1s ease var(--d)}.rv.seen{opacity:1;transform:none;filter:none}
+.boot .bar,.boot .still,.boot .beats section:first-of-type .in>*{opacity:0}
+.ready .bar{animation:drop 1s cubic-bezier(.2,.7,.2,1) .1s both}
+.ready .beats section:first-of-type .in>*{animation:rise 1.3s cubic-bezier(.2,.7,.2,1) .25s both}.ready .beats section:first-of-type .in>p{animation-delay:.42s}
+.ready .still{animation:fade 1.4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}@keyframes drop{from{opacity:0;transform:translateY(-14px)}}@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ready .bar,.ready .beats .in>*,.ready .still{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -166,31 +186,35 @@ h2{font-size:clamp(36px,4.6vw,76px);max-width:8em}
 <body>
 <a class="skip" href="#behind">Skip the 3D story</a>
 <header class="bar"><a class="brand" href="#top"><svg viewBox="80 40 990 985" aria-hidden="true"><path fill="currentColor" d="M172 150C200 84 390 48 580 48C770 48 960 84 990 150Q950 176 910 184C820 142 700 125 580 125C460 125 340 142 255 184Q215 176 172 150Z"/><path fill="currentColor" d="M172 166L255 196C340 222 430 255 478 320C515 390 548 560 563 775C540 670 522 520 500 432C470 392 430 378 385 378C335 380 312 460 312 560C312 690 400 800 513.5 843.5A87 87 0 1 0 636.5 843.5C730 838 830 790 900 700L1055 695C990 880 800 1015 575 1015C330 1015 110 830 95 600C90 480 120 360 172 292Z"/><path fill="currentColor" d="M990 166L910 196C830 222 740 255 695 310C660 380 628 540 598 775C612 660 645 520 662 440C675 398 705 388 770 384C880 378 985 350 990 300Z"/><path style="fill:var(--accent)" d="M578 845C600 865 612 880 610 895C608 912 594 924 578 924C562 924 546 912 545 895C544 878 558 865 578 845Z"/></svg><span>C<i>ur</i>cible</span></a>
-<nav class="links" aria-label="Main"><a href="#behind">Automations</a><a href="#websites">Websites</a><a href="#fusion">Prompt Fusion</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+<nav class="links" aria-label="Main"><a href="#behind">Automations</a><a href="#websites">Websites</a><a href="#curcible-sites">Curcible Sites</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
 <a class="btn book" href="#book">Book a call</a>
-<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></summary><nav aria-label="Mobile"><a href="#behind">Automations</a><a href="#websites">Websites</a><a href="#fusion">Prompt Fusion</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav></details></header>
+<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></summary><nav aria-label="Mobile"><a href="#behind">Automations</a><a href="#websites">Websites</a><a href="#curcible-sites">Curcible Sites</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav></details></header>
 <canvas id="c" aria-hidden="true"></canvas>
 <main class="beats" id="top">
  <img class="still" src="/assets/stillvik.webp" alt="" width="1200" height="750">
  <section><div class="in on"><h1>Every website has a back.</h1><p>Curcible builds both sides: the page your customers see, and the work that runs behind it.</p></div></section>
- <section class="right"><div class="in"><h2>Turn it round.</h2><p>Behind the page sit the jobs that usually land on you: the missed call, the order, the booking, the reminder.</p></div></section>
- <section><div class="in"><h2>A call comes in. It goes somewhere.</h2><p>It is answered, put on your calendar and followed up. This is an example we wrote, not a client record.</p></div></section>
- <section class="right"><div class="in"><h2>You hold the switch.</h2><p>It sends nothing to anyone until you switch that on yourself.</p></div></section>
+ <section class="right"><div class="in"><h2>Behind each one, five jobs.</h2><p>Answering, booking, following up, WhatsApp orders and connecting your tools. We set them up and join them to your page, so they stop landing on you.</p></div></section>
  <section><div class="in top"><h2>No two fronts alike.</h2><p>Ten finished pages we built for invented businesses, from a roofer to a fjord cabin. Concepts, not client work. Click one to bring it forward.</p></div></section>
- <section><div class="in top"><h2>Or one front, made from three.</h2><p>Prompt Fusion is our own product, still in development. It takes the top of one design, the middle of another and the end of a third.</p></div></section>
 </main>
 
 <section class="behind" id="behind" aria-labelledby="h-behind">
   <div class="wrap">
-    <div class="head"><h2 id="h-behind">What runs on the back</h2><p>Five jobs we set up for small businesses. Each one is written for yours, tried with you first, and joined to the page your customers use.</p></div>
+    <div class="head"><h2 id="h-behind">What runs on the back</h2><p>Five jobs we set up behind your page. Each one is written for your business and tried with you first.</p></div>
     <ul class="rack">
-      <li><h3>Answering</h3><p>Calls, web chat and texts get a reply in words you approved. Anything it should not handle comes straight to you.</p></li>
-      <li><h3>Booking</h3><p>Free times come from the calendar you already use, and the slot is held the moment someone picks it.</p></li>
-      <li><h3>Following up</h3><p>Quotes, reminders and review requests go out on the day, once, then stop.</p></li>
-      <li><h3>WhatsApp orders</h3><p>Orders are taken, read back to the customer and passed to whoever makes them.</p></li>
-      <li><h3>Connecting tools</h3><p>Your forms, calendar and spreadsheet share one record, so nobody types the same thing twice.</p></li>
+      <li><img src="/assets/job-answering.webp" alt="" width="512" height="512" loading="lazy"><h3>Answering</h3><p>Calls, chats and texts get a reply in words you approved.</p></li>
+      <li><img src="/assets/job-booking.webp" alt="" width="512" height="512" loading="lazy"><h3>Booking</h3><p>Free times come from your calendar. The slot is held at once.</p></li>
+      <li><img src="/assets/job-following-up.webp" alt="" width="512" height="512" loading="lazy"><h3>Following up</h3><p>Quotes, reminders and review requests go out on the day.</p></li>
+      <li><img src="/assets/job-orders.webp" alt="" width="512" height="512" loading="lazy"><h3>WhatsApp orders</h3><p>Orders are taken, read back and passed to whoever makes them.</p></li>
+      <li><img src="/assets/job-connecting.webp" alt="" width="512" height="512" loading="lazy"><h3>Connecting tools</h3><p>Your forms, calendar and spreadsheet share one record.</p></li>
     </ul>
-    <p class="master">It sends nothing to anyone until you switch that on yourself.</p>
+    <div class="how" id="how">
+      <img class="me" src="/assets/mascot-front.webp?v=2" alt="" width="489" height="940" loading="lazy"><h3>Three steps, start to switch</h3>
+      <ol class="steps">
+        <li><h4>You tell us</h4><p>A 30-minute call about where things get dropped: the calls, the quotes, the page nobody updates.</p></li>
+        <li><h4>We build both sides</h4><p>The page and the work behind it, one piece at a time. You try each piece before it touches a customer.</p></li>
+        <li><h4>You switch it on</h4><p>It sends nothing to anyone until you switch that on yourself. Switching it off is one tap.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -223,16 +247,20 @@ h2{font-size:clamp(36px,4.6vw,76px);max-width:8em}
   </div>
 </section>
 
-<section class="fusion" id="fusion" aria-labelledby="h-fusion">
+<section class="fusion" id="curcible-sites" aria-labelledby="h-fusion">
   <div class="wrap">
-    <div class="head"><h2 id="h-fusion">Prompt Fusion</h2><p>Our own product, still in development. You pick the part you like from each design and it writes one prompt that a website builder can follow. Try it here. It runs in your browser and sends nothing.</p></div>
+    <div class="head"><div><p class="tag">In development</p><h2 id="h-fusion">Curcible Sites</h2></div><p>Our own website maker for small businesses. It gives you the front. We build the back and put it live.</p></div>
+    <ol class="flow">
+      <li><h3>Talk it through</h3><p>Say what you sell and who buys it. It asks what a designer would ask.</p></li>
+      <li><h3>Pick a look for each part</h3><p>One style for the top, another for the middle, another for the end. Try it below.</p></li>
+      <li><h3>Keep the one you like</h3><p>Change the words and pictures, then take the finished page.</p></li>
+    </ol>
     <form class="lab" id="lab">
       <div class="picks">
         <fieldset><legend>Top of the page from</legend><label><input type="radio" name="top" value="stillvik" checked><img src="/assets/stillvik-top.webp" alt="" width="512" height="320"><span>Stillvik</span></label><label><input type="radio" name="top" value="moth"><img src="/assets/moth-top.webp" alt="" width="512" height="320"><span>Moth</span></label><label><input type="radio" name="top" value="fennec"><img src="/assets/fennec-top.webp" alt="" width="512" height="320"><span>Fennec</span></label></fieldset>
         <fieldset><legend>Middle from</legend><label><input type="radio" name="mid" value="quillon" checked><img src="/assets/quillon-mid.webp" alt="" width="512" height="320"><span>Quillon Homes</span></label><label><input type="radio" name="mid" value="haywell"><img src="/assets/haywell-mid.webp" alt="" width="512" height="320"><span>Haywell</span></label><label><input type="radio" name="mid" value="pellharrow"><img src="/assets/pellharrow-mid.webp" alt="" width="512" height="320"><span>Pellharrow</span></label></fieldset>
         <fieldset><legend>End from</legend><label><input type="radio" name="end" value="saltwake" checked><img src="/assets/saltwake-end.webp" alt="" width="512" height="320"><span>Saltwake</span></label><label><input type="radio" name="end" value="vell"><img src="/assets/vell-end.webp" alt="" width="512" height="320"><span>Vell</span></label><label><input type="radio" name="end" value="ridgeway"><img src="/assets/ridgeway-end.webp" alt="" width="512" height="320"><span>Ridgeway</span></label></fieldset>
-        <button class="btn" type="submit">Write the prompt</button>
-        <p class="said" id="said" role="status">Top from Stillvik, middle from Quillon Homes, end from Saltwake. The demonstration needs JavaScript to change.</p>
+        <p class="said" id="said" role="status">Top from Stillvik, middle from Quillon Homes, end from Saltwake. Try other parts once the page has loaded. Nothing you pick is sent anywhere.</p>
       </div>
       <div class="out">
         <div class="frame" id="frame" aria-hidden="true"><div class="part top" style="background-image:url(/assets/stillvik-top.webp)"></div><div class="part mid" style="background-image:url(/assets/quillon-mid.webp)"></div><div class="part end" style="background-image:url(/assets/saltwake-end.webp)"></div></div>
@@ -241,19 +269,8 @@ h2{font-size:clamp(36px,4.6vw,76px);max-width:8em}
   </div>
 </section>
 
-<section class="how" id="how" aria-labelledby="h-how">
-  <div class="wrap">
-    <h2 id="h-how">Three steps, start to switch</h2>
-    <ol class="steps">
-      <li><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="20" y="14" width="120" height="74" rx="6" fill="#FBFCFA" stroke="#14161A" stroke-width="3"/><path d="M36 34h60M36 48h88M36 62h44" stroke="#14161A" stroke-width="6" stroke-linecap="round"/></svg><h3>You tell us</h3><p>A 30-minute call about where things get dropped: the calls, the quotes, the page nobody updates.</p></li>
-      <li><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="20" y="14" width="120" height="74" rx="6" style="fill:var(--accent)"/><rect x="32" y="26" width="34" height="20" rx="3" fill="#14161A"/><rect x="94" y="26" width="34" height="20" rx="3" fill="#FBFCFA"/><rect x="94" y="58" width="34" height="20" rx="3" fill="#FBFCFA"/><path d="M66 36h28M111 46v12" stroke="#14161A" stroke-width="4"/></svg><h3>We build both sides</h3><p>The page and the work behind it, one piece at a time. You try each piece before it touches a customer.</p></li>
-      <li><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="40" y="34" width="80" height="34" rx="17" fill="#18B66A"/><circle cx="103" cy="51" r="12" fill="#FBFCFA"/></svg><h3>You switch it on</h3><p>It runs when you say so. Switching it off is one tap, and any change comes back to us.</p></li>
-    </ol>
-  </div>
-</section>
-
 <section class="contact" id="contact" aria-labelledby="h-contact">
-  <div><h2 id="h-contact">Talk to the person who builds it.</h2><p class="solo">Curcible is a one-person studio. The first call is with the person who will do the work, so nothing gets lost on the way.</p></div>
+  <div class="hi"><h2 id="h-contact">Talk to the person who builds it.</h2><p class="solo">Curcible is a one-person studio. The first call is with the person who will do the work, so nothing gets lost on the way.</p><img class="wave" src="/assets/mascot-wave.webp?v=2" alt="Pranav, who runs Curcible, drawn as a figure in a Curcible hoodie, waving" width="549" height="940" loading="lazy"></div>
   <ul>
     <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>Email</span><a href="mailto:info@curcible.com">info@curcible.com</a></li>
     <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Phone</span><a href="tel:+14699052472">+1 (469) 905-2472</a></li>
@@ -292,8 +309,8 @@ h2{font-size:clamp(36px,4.6vw,76px);max-width:8em}
     </div>
   </form>
 </section>
-<footer class="foot"><p>Websites, automations and Prompt Fusion. &copy; 2026 Curcible</p><nav aria-label="Footer"><a href="https://www.instagram.com/cur.cible">Instagram</a><a href="https://www.youtube.com/@c-ur-cible">YouTube</a><a href="https://www.facebook.com/cur.cible">Facebook</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></footer>
-<script src="app.js?v=27" defer></script>
+<footer class="foot"><p>&copy; 2026 Curcible</p><nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></footer>
+<script src="app.js?v=30" defer></script>
 <script src="book.js?v=4" defer></script>
-<script type="module" src="scene.js?v=24"></script>
+<script type="module" src="scene.js?v=29"></script>
 </body></html>

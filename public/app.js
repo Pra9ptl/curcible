@@ -1,4 +1,4 @@
-// Everything here except the 3D: menu, nav state, websites showroom, Prompt Fusion demo.
+// Everything here except the 3D: menu, nav state, scroll reveals, websites showroom, Curcible Sites demo.
 (() => {
   const $ = (s) => document.querySelector(s), root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,12 +9,20 @@
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
-  const behind = $('#behind'), contact = $('#contact');
+  const behind = $('#behind');
   const onScroll = () => {
     root.classList.toggle('past', behind.getBoundingClientRect().top < 70);
-    root.classList.toggle('atcontact', contact.getBoundingClientRect().top < innerHeight * .5);
   };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+  // Content below the 3D film settles in as it scrolls into view; items in a row follow each other.
+  if (!calm && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+    document.querySelectorAll('.head, .rack li, .how .me, .how h3, .steps li, .stage, .info, .flow li, .lab, .contact .hi, .contact li, .cal').forEach((el) => {
+      const i = el.parentElement.matches('.rack, .steps, .flow, .contact ul') ? [...el.parentElement.children].indexOf(el) : 0;
+      el.style.setProperty('--d', `${i * 90}ms`); el.classList.add('rv'); io.observe(el);
+    });
+  }
 
 
   // Websites showroom: pick a concept, turn it round to see the back.
@@ -88,17 +96,9 @@
     for (const k in parts) {
       parts[k].style.backgroundImage = `url(/assets/${c[k]}-${k}.webp)`;
     }
-    said.textContent = `Top from ${NAME[c.top]}, middle from ${NAME[c.mid]}, end from ${NAME[c.end]}. Stacked as they arrive, each still in its own look.`;
+    said.textContent = `Top from ${NAME[c.top]}, middle from ${NAME[c.mid]}, end from ${NAME[c.end]}. Three finished designs, one page. Curcible Sites then draws them into one look.`;
   };
   lab.addEventListener('change', show);
-  lab.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const c = pick();
-    if (!c.top || !c.mid || !c.end) { said.textContent = 'Pick a part from each design first.'; return; }
-    show();
-    said.innerHTML = 'One prompt: <q></q>';
-    said.firstElementChild.textContent = `Build one page. Open with ${LOOK.top[c.top]}. Follow with ${LOOK.mid[c.mid]}. Close on ${LOOK.end[c.end]}. Use one type family, one palette and one accent colour across all three, so it reads as one site.`;
-    said.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
-  });
+  lab.addEventListener('submit', (e) => e.preventDefault());
   show();
 })();
