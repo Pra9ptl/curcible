@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MiniSite } from './MiniSite';
 import { ROWS, DEFAULT_OPTIONS, NAMES, draw } from './labData';
+import { conceptImage } from '../../assets';
 
 const firsts = (options) => Object.fromEntries(ROWS.map(({ key }) => [key, options[key][0]]));
 
@@ -25,7 +26,7 @@ export function Lab() {
             {options[key].map((n) => (
               <label key={n}>
                 <input type="radio" name={key} value={n} checked={choice[key] === n} onChange={() => setChoice((c) => ({ ...c, [key]: n }))} />
-                <img src={`/assets/${n}-${key}.webp`} alt="" width="512" height="320" />
+                <img src={conceptImage(n, key)} alt="" width="512" height="320" />
                 <span>{NAMES[n]}</span>
               </label>
             ))}

@@ -26,3 +26,6 @@ Everything visual comes from `src/styles/tokens.css`. Components use token names
 
 ## Root state classes
 A few states live on `<html>` because CSS across the page reads them: `js` (script running), `boot`/`ready` (entrance), `gl` (3D running), `past` (scrolled past the hero), `night` (dark part of the film). They are set through `src/lib/rootClass.js`.
+
+## Images and video
+Page images and videos live in `src/assets/` (`images/jobs`, `images/mascot`, `images/concepts`, `video`) and are used only through the helpers in `src/assets/index.js` (`jobImage`, `mascotImage`, `conceptImage`, `conceptVideo`). Never write an `/assets/...` path in a component. Anything that needs a fixed public URL (share image, favicon, email logo, brand SVGs) stays in `public/assets/`.

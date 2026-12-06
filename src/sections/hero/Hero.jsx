@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './Hero.css';
+import { conceptImage } from '../../assets';
 
 const BEATS = [
   { title: 'Every website has a back.', text: 'Curcible builds both sides: the page your customers see, and the work that runs behind it.', Heading: 'h1' },
@@ -25,7 +26,7 @@ export function Hero() {
     <>
       <canvas className="film-canvas" ref={canvas} aria-hidden="true" />
       <div className="beats" id="top" ref={film}>
-        <img className="still" src="/assets/stillvik.webp" alt="" width="1200" height="750" />
+        <img className="still" src={conceptImage('stillvik')} alt="" width="1200" height="750" />
         {BEATS.map(({ title, text, Heading = 'h2', side, raised }, i) => (
           <section key={title} className={side}>
             <div className={`in${raised ? ' top' : ''}${active === i ? ' on' : ''}`}>

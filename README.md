@@ -17,9 +17,10 @@ npm test         # booking slot helpers
 | `src/components/` | Shared UI primitives (`ui/`) and layout (`layout/`) |
 | `src/content/` | Copy and data: nav, jobs, steps, the ten concept sites |
 | `src/hooks/`, `src/lib/` | Reveal, in-view, reduced-motion hooks; root-class helper |
+| `src/assets/` | All images and videos used by the page, loaded only through `src/assets/index.js` (fingerprinted; a wrong name fails the build) |
 | `src/styles/` | Design tokens, base, utilities, page entrance |
 | `scripts/prerender.mjs` | Renders the page into `dist/index.html` after the build |
-| `public/` | Served as is: `assets/`, `media/` (social post media, linked from the posts; do not remove), `privacy.html`, `terms.html`, `404.html`, `ga.js` (analytics, skipped under Do Not Track) |
+| `public/` | Served as is: `assets/` (share image, favicon and brand SVGs that need a fixed URL), `media/` (social post media, linked from the posts; do not remove), `privacy.html`, `terms.html`, `404.html`, `ga.js` (analytics, skipped under Do Not Track) |
 | `netlify/edge-functions/hotlink.js` | Stops other sites embedding our `/assets` and `/media` files |
 | `netlify.toml` | Build, redirects, security headers |
 

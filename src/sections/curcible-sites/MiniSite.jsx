@@ -1,10 +1,11 @@
 import { CONCEPT_BY_ID } from '../../content/concepts';
 import { KIND, FACE, NAMES } from './labData';
+import { conceptImage } from '../../assets';
 
 // A rough sketch of one site built from a header, a feature and a footer picked from different designs.
 // Each pick sets its section's layout; the header's colours and type carry through all three; photos are tinted to match.
 const Line = ({ w }) => <i className="ln" style={{ width: `${w}%` }} />;
-const Pic = ({ n, k }) => <span className="mi"><img src={`/assets/${n}-${k}.webp`} alt="" /></span>;
+const Pic = ({ n, k }) => <span className="mi"><img src={conceptImage(n, k)} alt="" /></span>;
 const Nav = () => <nav className="mn"><b>Your name</b><i /><i /><i /><u /></nav>;
 const Cols = () => (
   <div className="mcol">

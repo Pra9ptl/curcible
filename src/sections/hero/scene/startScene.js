@@ -7,6 +7,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { CONCEPTS } from '../../../content/concepts';
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion';
 import { rootClass } from '../../../lib/rootClass';
+import { conceptImage, conceptVideo } from '../../../assets';
 
 const AV1 = 'video/webm; codecs="av01.0.05M.08"';
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -47,7 +48,7 @@ export function startScene({ canvas, film, onBeat }) {
     const loader = new T.TextureLoader();
     const tex = {};
     const loaded = names.map((n) => new Promise((done) => {
-      const t = tex[n] = loader.load(`/assets/${n}.webp`, done, undefined, done);
+      const t = tex[n] = loader.load(conceptImage(n), done, undefined, done);
       t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
     }));
     await Promise.all(loaded.slice(0, 2)); // only the hero's front and back; the other eight fill in while the visitor reads
@@ -68,9 +69,9 @@ export function startScene({ canvas, film, onBeat }) {
 
     // Recorded scroll-throughs on the slab fronts: the still shows until a clip is playing, and a clip plays only while its slab is on screen.
     const clips = [];
-    const clip = (mesh, n) => {
+    const clip = (mesh, id) => {
       const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'none' });
-      for (const [x, t] of [['webm', AV1], ['mp4', 'video/mp4']]) v.append(Object.assign(document.createElement('source'), { src: `/assets/v/${n}.${x}`, type: t }));
+      for (const [x, t] of [['webm', AV1], ['mp4', 'video/mp4']]) v.append(Object.assign(document.createElement('source'), { src: conceptVideo(id, x, { small: true }), type: t }));
       const c = { v, want: false };
       v.addEventListener('error', () => { if (v.currentSrc.endsWith('.webm')) { v.src = v.currentSrc.replace(/\.webm$/, '.mp4'); if (c.want) v.play().catch(() => {}); } }, true);
       v.addEventListener('playing', () => { const t = new T.VideoTexture(v); t.colorSpace = T.SRGBColorSpace; mesh.material.map = t; mesh.material.needsUpdate = true; }, { once: true });
@@ -79,11 +80,11 @@ export function startScene({ canvas, film, onBeat }) {
     const want = (c, yes) => { if (!c || calm || yes === c.want) return; c.want = yes; if (yes) c.v.play().catch(() => {}); else c.v.pause(); };
 
     // The hero slab. Its back carries a second page, so the turn shows a different front.
-    const hero = slab('stillvik'); scene.add(hero); const heroClip = clip(hero.userData.face, 'stillvik-m');
+    const hero = slab('stillvik'); scene.add(hero); const heroClip = clip(hero.userData.face, 'stillvik');
     const back = new T.Group(); back.rotation.y = Math.PI; back.position.z = -.1; hero.add(back);
-    const backFace = face(tex.ridgeway); backFace.position.z = .008; back.add(backFace); const backClip = clip(backFace, 'ridgeway-m');
+    const backFace = face(tex.ridgeway); backFace.position.z = .008; back.add(backFace); const backClip = clip(backFace, 'ridgeway');
     // The other nine.
-    const row = names.slice(1, 10).map((n, i) => { const s = slab(n); s.visible = false; scene.add(s); s.userData.i = i; s.userData.clip = clip(s.userData.face, `${n}-m`); return s; });
+    const row = names.slice(1, 10).map((n, i) => { const s = slab(n); s.visible = false; scene.add(s); s.userData.i = i; s.userData.clip = clip(s.userData.face, n); return s; });
 
     const beats = [...film.querySelectorAll('section')];
 
