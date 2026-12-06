@@ -1,7 +1,10 @@
-# Plain static site: no build step, Netlify serves the public folder as it is.
+# React (Vite) site, prerendered at build time. Static files (assets, media, legal pages) come from public/.
 [build]
-  command = "echo static site, no build"
-  publish = "public"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 # Clean URLs for the two legal pages.
 [[redirects]]

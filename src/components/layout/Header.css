@@ -1,0 +1,14 @@
+.bar{position:fixed;z-index:var(--z-bar);top:12px;left:max(12px,calc((100vw - 1384px)/2));right:max(12px,calc((100vw - 1384px)/2));display:flex;gap:20px;align-items:center;padding:6px 6px 6px 18px;border-radius:var(--r-pill);background:var(--studio);transition:background-color var(--t-base),color var(--t-base)}
+.bar .brand{margin-right:auto}
+.bar .btn{min-height:44px;font-size:15px;padding:0 20px}
+.links{display:flex;gap:26px;font-size:15px;font-weight:500}.links a{text-decoration:none}.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.menu{display:none;position:relative}.menu summary{list-style:none;cursor:pointer;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}.menu summary:hover{background:var(--line)}
+.menu summary svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .25s,opacity var(--t-fast);overflow:visible}.menu summary path{transition:transform .25s,opacity var(--t-fast);transform-origin:12px 12px}
+.menu[open] .l1{transform:translateY(5px) rotate(45deg)}.menu[open] .l2{opacity:0}.menu[open] .l3{transform:translateY(-5px) rotate(-45deg)}.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:54px;background:var(--ink);color:var(--white);border-radius:var(--r-lg);padding:10px;display:grid;min-width:200px}.menu nav a{padding:12px 14px;text-decoration:none;border-radius:var(--r-sm)}.menu nav a:hover{background:var(--ink2)}
+.night .bar{background:var(--ink2)}.past .bar{background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.past .brand i{color:var(--acc-t)}
+/* Over the dark part of the 3D film the bar text turns light (set by the scene's `night` state). */
+.night .bar{color:var(--white)}.night .brand i{color:var(--accent)}
+@media(max-width:1080px){.links{display:none}.menu{display:block}}
+@media(max-width:820px){.bar .brand span{font-size:21px}.bar{gap:8px}}

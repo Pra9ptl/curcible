@@ -2,3 +2,6 @@
 .claude/
 .hallmark/
 .netlify/
+node_modules/
+dist/
+dist-ssr/

@@ -1,0 +1,2 @@
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font:400 23px/1 var(--font-serif);letter-spacing:var(--tracking-snug)}
+.brand svg{height:30px;width:auto}.brand i{font-style:normal;color:var(--acc-t)}

@@ -1,0 +1,7 @@
+/* Page-load choreography: the header drops in and the first beat rises once the 3D is ready (or after 3s). */
+.boot .bar,.boot .still,.boot .beats section:first-of-type .in>*{opacity:0}
+.ready .bar{animation:drop 1s var(--ease-out) .1s both}
+.ready .beats section:first-of-type .in>*{animation:rise 1.3s var(--ease-out) .25s both}.ready .beats section:first-of-type .in>p{animation-delay:.42s}
+.ready .still{animation:fade 1.4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}@keyframes drop{from{opacity:0;transform:translateY(-14px)}}@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ready .bar,.ready .beats .in>*,.ready .still{animation:none}}

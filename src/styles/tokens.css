@@ -1,0 +1,60 @@
+/* Design tokens: the single source for colour, type, space, shape and motion.
+   Components use these names, never raw values. Breakpoints cannot be variables in
+   CSS, so they are fixed in one place: 1080 (menu), 820 (tablet), 640 (phone), 520 (small phone). */
+:root {
+  /* Colour: surfaces */
+  --studio: #ECE9EF;
+  --white: #F8F6FA;
+  --ink: #2B1E33;
+  --ink2: #3C2C47;
+  --night: #1A1220;
+  /* Colour: accent and states */
+  --accent: #B9A3FF;
+  --acc-ink: #2B1E33;
+  --acc-t: #6A4CC8;
+  --ok: #3DF59A;
+  --error-d: #FFB8C6;
+  /* Colour: lines and text */
+  --line: #D3CDD9;
+  --line-d: #8A789C;
+  --field-line-d: #9C8BAE;
+  --mute: #5A5063;
+  --mute-d: #C2B5CC;
+
+  /* Type */
+  --font-sans: Archivo, system-ui, sans-serif;
+  --font-serif: "Young Serif", Georgia, serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --text-base: 18px;
+  --text-sm: 16px;
+  --text-xs: 15px;
+  --fs-display: clamp(46px, 6.9vw, 112px);
+  --fs-h2: clamp(36px, 4.6vw, 76px);
+  --fs-h3: clamp(20px, 1.7vw, 26px);
+  --tracking-tight: -.035em;
+  --tracking-snug: -.02em;
+
+  /* Space and layout */
+  --wrap: 1360px;
+  --gutter: max(24px, calc((100vw - var(--wrap)) / 2));
+  --section-y: clamp(88px, 11vw, 160px);
+  --section-gap: clamp(40px, 5vw, 72px);
+
+  /* Shape */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+  --shadow-card: 0 34px 70px -38px rgba(20, 22, 26, .6);
+  --shadow-pop: 0 8px 20px -8px rgba(20, 22, 26, .6);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: .2s;
+  --t-base: .4s;
+
+  /* Layers */
+  --z-content: 3;
+  --z-bar: 10;
+  --z-skip: 20;
+}

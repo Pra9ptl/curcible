@@ -1,17 +1,26 @@
 # curcible.com
 
-The Curcible website: one static page, deployed by Netlify from `public/` on every push to `master`. There is no build step.
+The Curcible website: a React (Vite) single page, prerendered at build time and deployed by Netlify on every push to `master`.
+
+```powershell
+npm install
+npm run dev      # http://localhost:8080 (an origin the booking workflow allows)
+npm run build    # dist/, prerendered
+npm test         # booking slot helpers
+```
 
 | Path | What it is |
 |---|---|
-| `public/index.html` | The page, with its styles inline |
-| `public/app.js` | Showroom, mix-and-match and scroll behaviour |
-| `public/scene.js` | The 3D opening scene (three.js, served from `public/vendor/three/`) |
-| `public/book.js` | The booking card; free times and bookings go to the n8n workflow at n8n.curcible.com |
-| `public/ga.js` | Google Analytics, skipped under Do Not Track |
-| `public/privacy.html`, `public/terms.html` | Served at /privacy and /terms (see `netlify.toml`) |
+| `index.html` | Vite shell: meta tags, fonts, analytics, the entrance script |
+| `src/App.jsx`, `src/main.jsx` | Page composition; browser entry (hydrates the prerendered HTML) |
+| `src/sections/` | Hero (3D film), Automations, Showroom, Curcible Sites, Contact + booking card |
+| `src/components/` | Shared UI primitives (`ui/`) and layout (`layout/`) |
+| `src/content/` | Copy and data: nav, jobs, steps, the ten concept sites |
+| `src/hooks/`, `src/lib/` | Reveal, in-view, reduced-motion hooks; root-class helper |
+| `src/styles/` | Design tokens, base, utilities, page entrance |
+| `scripts/prerender.mjs` | Renders the page into `dist/index.html` after the build |
+| `public/` | Served as is: `assets/`, `media/` (social post media, linked from the posts; do not remove), `privacy.html`, `terms.html`, `404.html`, `ga.js` (analytics, skipped under Do Not Track) |
 | `netlify/edge-functions/hotlink.js` | Stops other sites embedding our `/assets` and `/media` files |
-| `public/assets/` | Brand files, concept stills and scroll-through videos |
-| `public/media/` | Social post media, linked from the posts themselves; do not remove |
+| `netlify.toml` | Build, redirects, security headers |
 
-To preview locally, serve the folder, for example `python -m http.server 8080 -d public`, and open http://localhost:8080. The booking card only loads free times on origins the n8n workflow allows.
+The booking card reads free times from and writes bookings to the n8n workflow at n8n.curcible.com. Override with `VITE_BOOKING_API`. See `docs/DESIGN-SYSTEM.md` for the design system.
